@@ -313,7 +313,7 @@ body{max-width:none;margin:0;padding:0 36px 48px 268px}
 <div id="veil" hidden><div class="sheet" role="dialog" aria-modal="true" aria-label="Cargar movimiento" id="sheet"></div></div>
 <div id="toast" hidden role="status"></div>
 <div id="viewer" hidden role="dialog" aria-label="Foto"><img alt="Foto del gasto"></div>
-<div class="scan" id="scan" hidden><div>Leyendo el ticket…<br><small style="font-weight:500;opacity:.8">Puede tardar hasta medio minuto</small></div></div>
+<div class="scan" id="scan" hidden><div>Leyendo el ticket…</div></div>
 <div id="lock" hidden role="dialog" aria-modal="true" aria-label="Desbloquear"><div class="lk"><svg class="mk" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="var(--acc)"/><g transform="translate(256 256) scale(.86) translate(-256 -240)"><path d="M166 196L244 380L320 212C348 150 322 110 270 110L254 110" fill="none" stroke="var(--acc-ink)" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 110L254 66L254 154Z" fill="var(--acc-ink)" stroke="var(--acc-ink)" stroke-width="12" stroke-linejoin="round"/></g></svg><p id="lk-t"></p><div class="dots" id="lk-d"><i></i><i></i><i></i><i></i></div><div class="kpad"><button type="button" data-pin="1">1</button><button type="button" data-pin="2">2</button><button type="button" data-pin="3">3</button><button type="button" data-pin="4">4</button><button type="button" data-pin="5">5</button><button type="button" data-pin="6">6</button><button type="button" data-pin="7">7</button><button type="button" data-pin="8">8</button><button type="button" data-pin="9">9</button><button type="button" class="nb" data-pin="x" id="lk-x">✕</button><button type="button" data-pin="0">0</button><button type="button" class="nb" data-pin="del" aria-label="Borrar">⌫</button></div><button type="button" class="lnk" id="lk-f" data-pin="forgot">Olvidé el PIN</button></div></div>
 
 <script>
@@ -772,11 +772,11 @@ function priceHint(){const h=$('#f-price');if(!h||!D||D.t!=='g'||(D.items||[]).l
   const x=n&&amt?priceDiff(pkey(D.shop||'','#'+n),amt,D.d||today(),D.id):null;if(!x||Math.abs(x.pct)<.5){h.className='hint';h.textContent='';return}
   const dd=pD(x.d);h.className='hint '+(x.df>0?'up':'dn');h.textContent='La última vez ('+dd.getDate()+'/'+(dd.getMonth()+1)+(D.shop?' en '+D.shop:'')+') pagaste '+fmtC(x.prev,D.cur)+': '+(x.df>0?'subió ':'bajó ')+fmtC(Math.abs(x.df),D.cur)+' ('+Math.abs(Math.round(x.pct))+'%).'}
 async function addPhoto(scan){if(!API)return toast('Conectá la app a tu planilla para guardar fotos.');const f=await pickImg(scan);if(!f||!D)return;const sc=$('#scan');
-  try{if(scan)sc.hidden=false;const b64=await shrink(f,scan?1800:1400);const j=await api(scan?'ticket':'foto',{img:b64});if(!D)return;D.fotos=(D.fotos||[]).concat(j.id);
-    if(scan){const r=parseTicket(j.text||'');keepFijo();readExtra();
+  try{if(scan)sc.hidden=false;const b64=await shrink(f,scan?1800:1400);const j=await api(scan?'ticket':'foto',scan?{img:b64,cats:C().cats.map(c=>({id:c.id,n:c.n,s:subsFor(c.id)}))}:{img:b64});if(!D)return;D.fotos=(D.fotos||[]).concat(j.id);
+    if(scan){const tk=j.ticket,r=tk?{total:+tk.total||0,d:/^\d{4}-\d{2}-\d{2}$/.test(tk.fecha||'')?tk.fecha:'',shop:String(tk.comercio||'').trim().slice(0,40).toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()),items:(tk.productos||[]).filter(x=>x&&x.n&&+x.p>0).slice(0,60).map(x=>({n:String(x.n).slice(0,48),p:+x.p,q:Math.max(1,+x.q||1)}))}:parseTicket(j.text||'');keepFijo();readExtra();
       if(r.total>0){D.amt=nf(r.total);$('#f-amt').value=D.amt}if(r.d&&Math.abs(pD(r.d)-pD(today()))<400*864e5){D.d=r.d;$('#f-date').value=r.d}
       if(r.shop&&!String(D.shop||'').trim()){D.shop=r.shop;$('#f-shop').value=r.shop}if(r.items.length)D.items=r.items;
-      if(!D.man){D.cat=guessCat(D.note,D.shop)||(r.items.length>3?'super':D.cat)}drawDyn();
+      if(!D.man){D.cat=guessCat(D.note,D.shop)||(tk&&cat(tk.categoria).id?tk.categoria:'')||(r.items.length>3?'super':D.cat);if(tk&&tk.subcategoria&&D.cat===tk.categoria)D.sub=tk.subcategoria}drawDyn();
       toast(r.total>0?'Leí '+fmtC(r.total,D.cur)+(r.items.length?' y '+r.items.length+' productos':'')+'. Revisá y guardá.':'No pude leer el total. Cargalo a mano; la foto queda guardada.')}
     drawExtra();priceHint()}catch(e){toast(scan?'No se pudo leer el ticket. Probá con más luz y el ticket derecho.':'No se pudo subir la foto.')}finally{sc.hidden=true}}
 function readExtra(){const t=$('#f-det');if(t&&D)D.det=t.value}
