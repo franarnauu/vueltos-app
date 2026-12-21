@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vueltos · Tu plata, clara</title>
+<meta name="description" content="La app de gastos hecha para Argentina: dictás el gasto, sacás foto al ticket, ves el dólar más barato y sabés cuánto pagás de verdad en cuotas.">
+<meta name="theme-color" content="#07100C">
+<link rel="icon" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07100C;--bg2:#0C1712;--card:#101D17;--line:#1E2F27;--ink:#EEF6F1;--mute:#93AA9F;--acc:#3DDC97;--acc-ink:#04170E;--gold:linear-gradient(135deg,#F3DFA2 0%,#CDA756 38%,#9C7A2E 70%,#E9CF85 100%);--disp:'Bricolage Grotesque',Inter,system-ui,sans-serif;--body:Inter,system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+nav .w{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 22px var(--disp);letter-spacing:-.03em}.brand svg{width:34px;height:34px}
+nav .links{display:flex;gap:26px;font-weight:600;font-size:14.5px;color:var(--mute)}nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:99px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.pri{background:var(--acc);color:var(--acc-ink);box-shadow:0 10px 30px -10px color-mix(in srgb,var(--acc) 70%,transparent)}
+.btn.pri:hover{box-shadow:0 14px 40px -10px var(--acc)}
+.btn.sec{border:1px solid var(--line);background:color-mix(in srgb,var(--card) 70%,transparent)}
+.btn.sm{height:40px;padding:0 16px;font-size:14px}
+header{position:relative;padding:72px 0 40px;overflow:hidden}
+header::before{content:'';position:absolute;inset:-30% -10% auto;height:720px;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%);filter:blur(10px);pointer-events:none}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;position:relative}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 8px;border-radius:99px;border:1px solid var(--line);background:var(--bg2);font-size:13px;font-weight:600;color:var(--mute)}
+.pill b{background:var(--acc);color:var(--acc-ink);border-radius:99px;padding:2px 8px;font-size:11.5px}
+h1{font:800 clamp(42px,6.4vw,76px)/1 var(--disp);letter-spacing:-.045em;margin:20px 0 18px}
+h1 em{font-style:normal;background:linear-gradient(120deg,var(--acc),#B6F5D8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:clamp(17px,1.6vw,19.5px);color:var(--mute);max-width:560px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;color:var(--mute)}.trust span::before{content:'✓ ';color:var(--acc);font-weight:800}
+/* teléfono */
+.phone{position:relative;width:300px;height:610px;margin:0 auto;border-radius:52px;padding:12px;background:linear-gradient(160deg,#2A3A33,#0A120E);box-shadow:0 50px 120px -40px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06) inset;transform:rotate(-3deg)}
+.scr{height:100%;border-radius:41px;background:#0A110E;overflow:hidden;padding:46px 16px 16px;position:relative}
+.scr::before{content:'';position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:99px;background:#000}
+.ph-h{display:flex;justify-content:space-between;align-items:center;font:800 18px var(--disp)}.ph-h small{font:600 11px var(--body);color:var(--mute)}
+.ph-hero{margin-top:12px;border-radius:22px;padding:16px;background:linear-gradient(150deg,#14402F,#0E281D)}
+.ph-hero small{font-size:11px;color:#9FD6BC;font-weight:600}.ph-hero div{font:800 34px var(--disp);letter-spacing:-.03em}
+.bars{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:8px}.bars i{flex:1;border-radius:4px;background:color-mix(in srgb,var(--acc) 55%,transparent)}.bars i:nth-child(5){background:var(--acc)}
+.ph-row{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line);font-size:12.5px}
+.ph-row i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-style:normal;background:color-mix(in srgb,var(--acc) 15%,transparent);font-size:16px}
+.ph-row b{display:block;font-size:13px}.ph-row small{color:var(--mute)}.ph-row span{font:700 13px var(--disp)}
+.ph-dic{position:absolute;left:16px;right:16px;bottom:16px;border-radius:20px;padding:12px 14px;background:#132019;border:1px solid var(--line);font-size:12px}
+.ph-dic .mic{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:99px;background:#FF6B74;color:#fff;margin-right:8px;vertical-align:middle;animation:pul 1.4s infinite}
+@keyframes pul{50%{box-shadow:0 0 0 8px transparent}0%{box-shadow:0 0 0 0 rgba(255,107,116,.6)}}
+.ph-dic p{color:var(--mute);margin-top:6px}
+.float{position:absolute;border-radius:16px;padding:10px 14px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);backdrop-filter:blur(10px);font-size:13px;font-weight:600;box-shadow:0 20px 40px -20px rgba(0,0,0,.7)}
+.float small{display:block;color:var(--mute);font-weight:500;font-size:11.5px}
+.f1{top:90px;left:-40px}.f2{bottom:150px;right:-34px}
+section{padding:84px 0}
+.kick{color:var(--acc);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+h2{font:800 clamp(32px,4.2vw,50px)/1.05 var(--disp);letter-spacing:-.04em;margin:10px 0 14px;max-width:760px}
+.sub{color:var(--mute);max-width:640px;font-size:17.5px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.f{background:linear-gradient(165deg,rgba(255,255,255,.05),rgba(255,255,255,0) 50%),var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;position:relative;overflow:hidden}
+.f .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);margin-bottom:16px}
+.f h3{font:700 19px/1.25 var(--disp);letter-spacing:-.02em;margin-bottom:6px}.f p{color:var(--mute);font-size:15px}
+.f.big{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}
+.quote{background:#0A140F;border:1px dashed var(--line);border-radius:18px;padding:14px 16px;font-size:14px}
+.quote .q{color:var(--mute);font-style:italic}.quote .a{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}.quote .a span{background:var(--bg2);border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.vs>div{border-radius:24px;padding:26px;border:1px solid var(--line)}
+.vs .them{background:var(--bg2)}.vs .us{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card));border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}
+.vs h3{font:700 18px var(--disp);margin-bottom:12px}.vs li{list-style:none;padding:8px 0;border-top:1px solid var(--line);font-size:15px}.vs li:first-child{border-top:0}
+.vs .them li::before{content:'—  ';color:var(--mute)}.vs .us li::before{content:'✓  ';color:var(--acc);font-weight:800}
+.vs ul{padding:0}
+/* planes */
+.toggle{display:inline-flex;margin-top:26px;padding:4px;border-radius:99px;background:var(--bg2);border:1px solid var(--line)}
+.toggle button{border:0;background:none;color:var(--mute);font:700 14px var(--body);height:38px;padding:0 18px;border-radius:99px;cursor:pointer}
+.toggle button.on{background:var(--ink);color:var(--bg)}.toggle em{font-style:normal;color:var(--acc);font-size:12px;margin-left:4px}
+.toggle button.on em{color:#0E8A5A}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;align-items:stretch}
+.p{border-radius:28px;padding:28px 24px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;position:relative}
+.p h3{font:800 22px var(--disp);letter-spacing:-.02em}.p .d{color:var(--mute);font-size:14px;margin-top:4px;min-height:42px}
+.price{margin:18px 0 4px;font:800 44px/1 var(--disp);letter-spacing:-.04em}.price small{font:600 15px var(--body);color:var(--mute);letter-spacing:0}
+.per{color:var(--mute);font-size:13px;min-height:20px}
+.p ul{padding:0;margin:20px 0 24px;flex:1}.p li{list-style:none;padding:7px 0 7px 26px;position:relative;font-size:14.5px}
+.p li::before{content:'';position:absolute;left:0;top:11px;width:16px;height:16px;border-radius:99px;background:color-mix(in srgb,var(--acc) 18%,transparent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%233DDC97' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.p li.no{color:#5C7268}.p li.no::before{background:var(--bg2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5.5 5.5l5 5M10.5 5.5l-5 5' stroke='%235C7268' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.p .btn{width:100%}
+.p.star{background:linear-gradient(170deg,#1B2A1F 0%,#101D17 45%),var(--card);border:1px solid transparent;transform:translateY(-12px);box-shadow:0 40px 80px -40px rgba(205,167,86,.45)}
+.p.star::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--gold);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.p.star .price{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.p.star .btn{background:var(--gold);color:#1B1404;box-shadow:0 12px 30px -12px rgba(205,167,86,.8)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--gold);color:#1B1404;font-weight:800;font-size:12px;letter-spacing:.04em;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.free{margin-top:20px;border-radius:20px;border:1px dashed var(--line);padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:15px}.free b{color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px;counter-reset:s}
+.st{padding:26px;border-radius:24px;background:var(--card);border:1px solid var(--line);counter-increment:s}
+.st::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font:800 17px var(--disp);margin-bottom:14px}
+.st h3{font:700 18px var(--disp);margin-bottom:6px}.st p{color:var(--mute);font-size:15px}
+.faq{margin-top:30px;max-width:820px}
+details{border-bottom:1px solid var(--line);padding:18px 0}summary{cursor:pointer;font:700 17px var(--disp);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';color:var(--acc);font-size:22px;line-height:1;transition:transform .2s}details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mute);margin-top:10px;font-size:15.5px}
+.final{margin:20px auto 0;border-radius:36px;padding:56px 32px;text-align:center;background:radial-gradient(120% 140% at 50% 0%,color-mix(in srgb,var(--acc) 26%,transparent),transparent 60%),var(--card);border:1px solid var(--line)}
+.final h2{margin-inline:auto}.final .sub{margin:0 auto}.final .ctas{justify-content:center}
+footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media (max-width:900px){.hero{grid-template-columns:1fr}.phone{transform:none;margin-top:20px}.f1{left:-6px}.f2{right:-6px}.feats,.plans,.steps{grid-template-columns:1fr}.f.big,.f[style]{grid-column:auto!important;grid-template-columns:1fr}.vs{grid-template-columns:1fr}.p.star{transform:none;order:-1}nav .links{display:none}section{padding:64px 0}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="w"><a class="brand" href="#"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#3DDC97"/><g transform="translate(256 256) scale(.86) translate(-256 -240)"><path d="M166 196L244 380L320 212C348 150 322 110 270 110L254 110" fill="none" stroke="#04170E" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 110L254 66L254 154Z" fill="#04170E" stroke="#04170E" stroke-width="12" stroke-linejoin="round"/></g></svg>vueltos</a>
+<div class="links"><a href="#funciones">Funciones</a><a href="#diferencia">Por qué Vueltos</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
+<a class="btn pri sm" href="#planes">Probar gratis</a></div></nav>
+
+<header><div class="w hero">
+ <div>
+  <span class="pill"><b>Nuevo</b> Dictás el gasto y se anota solo</span>
+  <h1>Tu plata, <em>clara.</em><br>En pesos de verdad.</h1>
+  <p class="lead">La app de gastos hecha para Argentina. Decís “ayer 20 lucas de nafta en YPF con Tomi” y queda anotado, con categoría, cuenta y fecha. Sabés cuánto gastás, con quién, cuánto pagás en cuotas y dónde está el dólar más barato hoy.</p>
+  <div class="ctas"><a class="btn pri" href="#planes">Probar 7 días gratis</a><a class="btn sec" href="#funciones">Ver cómo funciona</a></div>
+  <div class="trust"><span>Sin tarjeta para probar</span><span>Tus datos, solo tuyos</span><span>Hecha en San Juan</span></div>
+ </div>
+ <div style="position:relative">
+  <div class="phone" aria-hidden="true"><div class="scr">
+   <div class="ph-h">vueltos<small>Diciembre</small></div>
+   <div class="ph-hero"><small>Gastaste en diciembre</small><div>$ 412.300</div><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:35%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:52%"></i><i style="height:44%"></i><i style="height:70%"></i></div></div>
+   <div class="ph-row"><i>⛽</i><div><b>Nafta · YPF</b><small>Auto · con Tomi</small></div><span>$ 20.000</span></div>
+   <div class="ph-row"><i>🍣</i><div><b>Sushi Club</b><small>Comida afuera · Sol te debe</small></div><span>$ 45.000</span></div>
+   <div class="ph-row"><i>👟</i><div><b>Zapatillas</b><small>Crédito · cuota 1 de 12</small></div><span>$ 15.000</span></div>
+   <div class="ph-dic"><span class="mic">●</span><b>Te escucho…</b><p>“ayer veinte lucas de nafta en la YPF con Tomi”</p></div>
+  </div></div>
+  <div class="float f1">💵 Dólar más barato hoy<small>Prex · $ 1.630</small></div>
+  <div class="float f2">📅 Vence tu Visa el 5<small>Pagás $ 182.400</small></div>
+ </div>
+</div></header>
+
+<section id="funciones"><div class="w">
+ <div class="kick rv">Funciones</div>
+ <h2 class="rv">Anotar un gasto te lleva 3 segundos. Entenderlo, cero.</h2>
+ <p class="sub rv">Todo lo que necesitás para saber a dónde se va tu plata, sin planillas ni vueltas.</p>
+ <div class="feats">
+  <div class="f big rv"><div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><h3>Dictalo como lo decís</h3><p>Hablás normal, con muletillas y todo. Vueltos entiende el monto, el lugar, la categoría, la fecha, con qué pagaste y con quién estabas.</p></div>
+   <div class="quote"><div class="q">“eh bueno, el viernes fuimos a comer sushi con Sol, salió 45 lucas, Sol me pasa la mitad”</div><div class="a"><span>$ 45.000</span><span>Comida afuera</span><span>Viernes 18</span><span>Con Sol</span><span>Sol te debe $ 22.500</span></div></div></div>
+  <div class="f rv"><div class="ic">🧾</div><h3>Foto al ticket</h3><p>Lee el total, el comercio y cada producto. Te avisa si algo subió de precio o si otra marca te salía más barata por kilo.</p></div>
+  <div class="f rv"><div class="ic">💳</div><h3>Tarjetas y cuotas</h3><p>Cargás “zapatillas en 12 cuotas de $ 15.000” y ves en qué resumen cae cada una y cuánto pagás el mes que viene.</p></div>
+  <div class="f rv"><div class="ic">💵</div><h3>Dólar en tiempo real</h3><p>Dónde está más barato hoy, avisos cuando baja y tus metas de ahorro en dólares pasadas a pesos.</p></div>
+  <div class="f rv"><div class="ic">👥</div><h3>Juntadas y deudas</h3><p>Dividís el asado entre todos, ves quién le debe a quién y mandás el pedido por WhatsApp con un toque.</p></div>
+  <div class="f rv"><div class="ic">📺</div><h3>Suscripciones más baratas</h3><p>Netflix, Spotify, ChatGPT: te muestra cuánto pagás por año y con qué tarjeta te sale menos.</p></div>
+  <div class="f rv" style="grid-column:span 2"><div class="ic">🔒</div><h3>Privada de verdad</h3><p>Face ID para entrar, gastos ocultos que suman pero no se ven y un botón para borrar todo cuando quieras.</p></div>
+ </div>
+</div></section>
+
+<section id="diferencia" style="background:var(--bg2)"><div class="w">
+ <div class="kick rv">Por qué Vueltos</div>
+ <h2 class="rv">Las otras apps de gastos no conocen la Argentina.</h2>
+ <p class="sub rv">Están pensadas para un país sin cuotas, sin dólar blue y sin inflación. Vueltos nació acá.</p>
+ <div class="vs">
+  <div class="them rv"><h3>Apps genéricas</h3><ul><li>Cargás todo a mano, campo por campo</li><li>Un solo tipo de cambio, o ninguno</li><li>Las cuotas son un gasto más, sin resumen</li><li>Los precios no se comparan con la inflación</li><li>Dividir gastos es otra app aparte</li><li>En inglés o en español neutro</li></ul></div>
+  <div class="us rv"><h3>Vueltos</h3><ul><li>Lo dictás o le sacás foto y se completa solo</li><li>Oficial, blue, MEP y cripto en vivo</li><li>Cada cuota en su resumen, con vencimiento</li><li>Cuotas o contado, plazo fijo y alquiler con el INDEC</li><li>Juntadas, deudas y gastos con tu pareja adentro</li><li>Habla como vos: lucas, verdes, el viernes</li></ul></div>
+ </div>
+</div></section>
+
+<section id="planes"><div class="w" style="text-align:center">
+ <div class="kick rv">Planes</div>
+ <h2 class="rv" style="margin-inline:auto">Probá Plus 7 días gratis.</h2>
+ <p class="sub rv" style="margin:0 auto">Sin tarjeta. Si no te convence, seguís gratis con lo básico y no perdés nada de lo que cargaste.</p>
+ <div class="toggle rv" role="tablist"><button class="on" data-per="m">Mensual</button><button data-per="a">Anual <em>2 meses gratis</em></button></div>
+ <div class="plans" style="text-align:left">
+  <div class="p rv"><h3>Básico</h3><div class="d">Para empezar a ordenarte.</div><div class="price" data-m="2.999" data-a="29.990">$ 2.999<small> /mes</small></div><div class="per"></div>
+   <ul><li>Gastos e ingresos ilimitados</li><li>Categorías y presupuesto del mes</li><li>Cuentas y billeteras</li><li>Dólar del día</li><li class="no">Dictado inteligente</li><li class="no">Foto al ticket</li><li class="no">Tarjetas y cuotas</li><li class="no">Herramientas y avisos</li></ul>
+   <a class="btn sec" href="#" data-plan="Básico">Elegir Básico</a></div>
+  <div class="p star rv"><span class="badge">EL MÁS ELEGIDO</span><h3>Plus</h3><div class="d">Todo lo que hace a Vueltos distinta.</div><div class="price" data-m="3.499" data-a="34.990">$ 3.499<small> /mes</small></div><div class="per">Solo $ 500 más que Básico</div>
+   <ul><li>Todo lo de Básico</li><li>Dictado inteligente con IA</li><li>Foto al ticket y precios por producto</li><li>Tarjetas, cuotas y vencimientos</li><li>Dólar más barato y avisos por mail</li><li>Juntadas, deudas y gastos con personas</li><li>Suscripciones, calculadoras y nafta</li><li>Face ID y gastos ocultos</li><li>Temas Negro y oro, Platino, Zafiro, Oro rosa</li></ul>
+   <a class="btn" href="#" data-plan="Plus">Probar 7 días gratis</a></div>
+  <div class="p rv"><h3>Pro</h3><div class="d">Para los que tienen negocio o comparten la plata.</div><div class="price" data-m="6.999" data-a="69.990">$ 6.999<small> /mes</small></div><div class="per"></div>
+   <ul><li>Todo lo de Plus</li><li>Caja del negocio separada de lo personal</li><li>Retiros y gastos del negocio</li><li>Cuenta compartida con tu pareja o familia</li><li>Reportes mensuales para tu contador</li><li>Atención prioritaria por WhatsApp</li></ul>
+   <a class="btn sec" href="#" data-plan="Pro">Elegir Pro</a></div>
+ </div>
+ <div class="free rv"><span><b>¿Solo querés anotar?</b> Vueltos Gratis te deja cargar gastos a mano y ver el mes, sin pagar nunca.</span><a class="btn sec sm" href="../">Usar gratis</a></div>
+</div></section>
+
+<section style="background:var(--bg2)"><div class="w">
+ <div class="kick rv">Cómo empezar</div>
+ <h2 class="rv">En dos minutos estás usándola.</h2>
+ <div class="steps">
+  <div class="st rv"><h3>Elegí tu plan</h3><p>Empezás con 7 días de Plus gratis. No te pedimos tarjeta.</p></div>
+  <div class="st rv"><h3>Creá tu cuenta</h3><p>Con tu correo y una contraseña, o con un toque usando Google.</p></div>
+  <div class="st rv"><h3>Agregala al inicio</h3><p>Se instala como cualquier app. ¿Venías de otra? Traés todos tus gastos con un archivo.</p></div>
+ </div>
+</div></section>
+
+<section id="preguntas"><div class="w">
+ <div class="kick rv">Preguntas</div>
+ <h2 class="rv">Lo que nos preguntan siempre.</h2>
+ <div class="faq">
+  <details class="rv"><summary>¿Qué pasa cuando terminan los 7 días gratis?</summary><p>Elegís si pagar Plus o seguir con Vueltos Gratis. Si no pagás, la app vuelve al plan gratis: tus gastos quedan todos, solo se apagan las funciones pagas.</p></details>
+  <details class="rv"><summary>¿Cómo pago?</summary><p>Por transferencia al alias de Vueltos. Mandás el comprobante y te activamos el plan en el día. Pronto vas a poder pagar también con Mercado Pago y desde las tiendas.</p></details>
+  <details class="rv"><summary>¿Vengo de otra app, pierdo todo?</summary><p>No. Exportás tus movimientos desde Money Manager, Monefy, Spendee, Wallet o una planilla, y Vueltos los trae con sus categorías.</p></details>
+  <details class="rv"><summary>¿Mis datos están seguros?</summary><p>Tus datos son tuyos: nadie más los ve. Podés poner Face ID o PIN, ocultar gastos y borrar todo con un botón cuando quieras.</p></details>
+  <details class="rv"><summary>¿Funciona en iPhone y en Android?</summary><p>Sí. Se usa desde el navegador y se agrega a la pantalla de inicio como una app. Muy pronto también en App Store y Google Play.</p></details>
+  <details class="rv"><summary>¿Puedo cancelar cuando quiera?</summary><p>Sí, sin permanencia. Dejás de pagar y listo.</p></details>
+ </div>
+ <div class="final rv"><h2>Dejá de preguntarte a dónde se fue la plata.</h2><p class="sub">Probá Plus 7 días gratis. Sin tarjeta, sin compromiso.</p><div class="ctas"><a class="btn pri" href="#planes">Empezar gratis</a></div></div>
+</div></section>
+
+<footer><div class="w"><span>© 2026 Vueltos · Hecho en San Juan, Argentina</span><a href="https://instagram.com/vueltos.app">@vueltos.app</a></div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*60+'ms';io.observe(el)});
+document.querySelectorAll('.toggle button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.toggle button').forEach(x=>x.classList.toggle('on',x===b));const a=b.dataset.per==='a';
+  document.querySelectorAll('.price').forEach(p=>{p.innerHTML='$ '+(a?p.dataset.a:p.dataset.m)+'<small> /'+(a?'año':'mes')+'</small>'});
+  document.querySelector('.p.star .per').textContent=a?'Equivale a $ 2.916 por mes':'Solo $ 500 más que Básico'});
+/* Por ahora el pago es por transferencia: el botón abre la app y la activación la hace el administrador. */
+document.querySelectorAll('[data-plan]').forEach(a=>a.onclick=e=>{e.preventDefault();location.href='../?plan='+encodeURIComponent(a.dataset.plan)});
+</script>
+</body>
+</html>
