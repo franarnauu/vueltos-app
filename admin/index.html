@@ -88,11 +88,11 @@ label.f{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin:
 /* ==== Configuración ====
    FB: se completa con la configuración web del proyecto de Firebase de Vueltos.
    ADMINS: correos que pueden entrar al panel (las reglas de Firestore repiten esta lista). */
-const FB=null;
-const ADMINS=['vueltos.app@gmail.com','franciscoarnaucamporro39@gmail.com'];
+const FB={apiKey:"AIzaSyC7K39wI4M-HKRnVfeu1wIhH_2eZEkRdI0",authDomain:"vueltos-ef11f.firebaseapp.com",projectId:"vueltos-ef11f",storageBucket:"vueltos-ef11f.firebasestorage.app",messagingSenderId:"592438390716",appId:"1:592438390716:web:09d5204124c0c6b83ec5b9"};
+const ADMINS=['vueltosapp@gmail.com','franciscoarnaucamporro39@gmail.com'];
 const DEMO=!FB||new URLSearchParams(location.search).has('demo');
 const DAY=864e5,now=()=>Date.now();
-const DEFCFG={precios:{basico:{m:2999,a:29990},plus:{m:3499,a:34990},pro:{m:6999,a:69990}},pruebaDias:7,alias:'vueltos.app',titular:'',cvu:'',whatsapp:'',email:'vueltos.app@gmail.com'};
+const DEFCFG={precios:{basico:{m:2999,a:29990},plus:{m:3499,a:34990},pro:{m:6999,a:69990}},pruebaDias:7,alias:'vueltos.app',titular:'',cvu:'',whatsapp:'',email:'vueltosapp@gmail.com'};
 const PLANES={gratis:'Gratis',basico:'Básico',plus:'Plus',pro:'Pro'},PCOL={gratis:'#5C7268',basico:'#6E9BFF',plus:'#3DDC97',pro:'#CDA756'};
 const EST={activo:'Pagando',prueba:'En prueba',vencido:'Vencido',gratis:'Gratis',suspendido:'Suspendido'};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -146,7 +146,7 @@ const firebase={async init(cb){const V='10.12.2',B='https://www.gstatic.com/fire
   async log(txt){await fb.F.addDoc(fb.F.collection(fb.db,'logs'),{t:now(),quien:S.me.email,txt})},
   async login(){await fb.A.signInWithPopup(fb.auth,new fb.A.GoogleAuthProvider())},
   async logout(){await fb.A.signOut(fb.auth)}};
-const DB=DEMO?demo:firebase;
+const DB=DEMO?demo:firebase;if(!DEMO)$('#root').innerHTML='<div class="login"><div class="card"><p>Cargando…</p></div></div>';
 
 /* ==== Acciones ==== */
 async function aprobar(pid){const p=S.pays.find(x=>x.id===pid);if(!p)return;const u=S.users.find(x=>x.id===p.uid);const dur=(p.periodo==='a'?365:30)*DAY,base=Math.max(now(),u&&u.pagoHasta||0);
@@ -226,7 +226,7 @@ function vPlanes(){const c=S.cfg,P=c.precios||DEFCFG.precios;
 function vAct(){return top('Actividad','Todo lo que se hizo desde el panel.')+'<div class="card"><div class="list">'+(S.logs.map(l=>'<div class="it"><span class="av" style="background:var(--soft);color:var(--mute)">'+ic('act')+'</span><div><b style="font-weight:600">'+esc(l.txt)+'</b><div style="font-size:12px;color:var(--mute)">'+esc((l.quien||'').split('@')[0])+' · '+new Date(l.t).toLocaleString('es-AR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+'</div></div></div>').join('')||'<div class="empty">Todavía no hay movimientos.</div>')+'</div></div>'}
 function render(){if(!S.me)return;const V={resumen:vResumen,pagos:vPagos,clientes:vClientes,vencimientos:vVenc,planes:vPlanes,actividad:vAct}[S.tab]||vResumen;const sc=scrollY,foc=document.activeElement&&document.activeElement.id,pos=foc&&document.activeElement.selectionStart;
   $('#root').innerHTML=shell(V());if(foc){const f=document.getElementById(foc);if(f){f.focus();try{f.setSelectionRange(pos,pos)}catch(e){}}}window.scrollTo(0,sc);if(S.open)openUser(S.open,true)}
-function renderLogin(err){$('#root').innerHTML='<div class="login"><div class="card">'+LOGO+'<h1>Administración</h1><p>Entrá con la cuenta de Google de Vueltos.</p>'+(err?'<p style="color:var(--bad)">'+esc(err)+'</p>':'')+'<button class="btn pri" data-act="login" style="width:100%;height:46px">Entrar con Google</button></div></div>'}
+function renderLogin(err){$('#root').innerHTML='<div class="login"><div class="card">'+LOGO+'<h1>Administración</h1><p>Entrá con la cuenta de Google de Vueltos.</p>'+(err?'<p style="color:var(--bad)">'+esc(err)+'</p>':'')+'<button class="btn pri" data-act="login" style="width:100%;height:46px">Entrar con Google</button><a href="?demo" style="display:block;margin-top:14px;color:var(--mute);font-size:13px">Ver el panel con datos de ejemplo</a></div></div>'}
 function openUser(uid,keep){const u=S.users.find(x=>x.id===uid);if(!u)return;S.open=uid;const e=estado(u),P=S.pays.filter(p=>p.uid===uid).sort((a,b)=>b.creado-a.creado),tot=P.filter(p=>p.estado==='aprobado').reduce((a,p)=>a+(p.informado||p.monto),0),n=u.nombre+' '+u.apellido;
   const d=$('#drawer');d.innerHTML='<button class="btn sm xbtn" data-act="close">'+ic('x')+'</button><div class="dh"><span class="av" style="background:'+avc(u.id)+'22;color:'+avc(u.id)+'">'+esc(ini(n))+'</span><div><h2>'+esc(n)+'</h2><p><span class="chip s-'+e+'">'+EST[e]+'</span> &nbsp;<span class="plan p-'+planEf(u)+'">'+PLANES[planEf(u)]+'</span></p></div></div>'
   +'<dl class="dl"><dt>Correo</dt><dd>'+esc(u.email)+'</dd><dt>Teléfono</dt><dd>'+esc(u.tel||'—')+'</dd><dt>'+(e==='prueba'?'Prueba':'Plan pago')+'</dt><dd>'+(e==='prueba'?left(u.pruebaHasta)+' ('+fd(u.pruebaHasta)+')':u.pagoHasta?(e==='activo'?'Hasta el ':'Venció el ')+fd(u.pagoHasta):'Nunca pagó')+'</dd><dt>Alta</dt><dd>'+fd(u.alta)+(u.origen?' · vino por '+esc(u.origen):'')+'</dd><dt>Último uso</dt><dd>'+rel(u.ultimo)+'</dd><dt>Gastos cargados</dt><dd>'+(u.gastos??'—')+'</dd><dt>Pagó en total</dt><dd>'+money(tot)+' en '+P.filter(p=>p.estado==='aprobado').length+' pagos</dd></dl>'
