@@ -117,21 +117,22 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer .w{display:fl
 .out .save{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:16px}.out .save b{color:var(--acc);font:800 22px var(--disp)}
 .out .btn{margin-top:20px}
 .vs .them li::before{content:'✕  ';color:var(--bad);font-weight:800}
-@media (max-width:900px){.pains,.calc{grid-template-columns:1fr}}
+.grows{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}.gw{border-radius:24px;padding:24px;background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line))}.gw .gk{color:var(--mute);font-size:13.5px;font-weight:600}.gw b{display:block;font:800 34px/1.1 var(--disp);letter-spacing:-.03em;color:var(--acc);margin:6px 0 10px}.gw p{color:var(--mute);font-size:15px}
+@media (max-width:900px){.pains,.calc,.grows{grid-template-columns:1fr}}
 @media (max-width:900px){.hero{grid-template-columns:1fr}.phone{transform:none;margin-top:20px}.f1{left:-6px}.f2{right:-6px}.feats,.plans,.steps{grid-template-columns:1fr}.f.big,.f[style]{grid-column:auto!important;grid-template-columns:1fr}.vs{grid-template-columns:1fr}.p.star{transform:none;order:-1}nav .links{display:none}section{padding:64px 0}}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
 </style>
 </head>
 <body>
 <nav><div class="w"><a class="brand" href="#"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="115" fill="#3DDC97"/><g transform="translate(256 256) scale(.86) translate(-256 -240)"><path d="M166 196L244 380L320 212C348 150 322 110 270 110L254 110" fill="none" stroke="#04170E" stroke-width="50" stroke-linecap="round" stroke-linejoin="round"/><path d="M196 110L254 66L254 154Z" fill="#04170E" stroke="#04170E" stroke-width="12" stroke-linejoin="round"/></g></svg>vueltos</a>
-<div class="links"><a href="#problema">El problema</a><a href="#calculadora">Calculá lo tuyo</a><a href="#funciones">Cómo te ayuda</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
+<div class="links"><a href="#problema">El problema</a><a href="#calculadora">Calculá lo tuyo</a><a href="#funciones">Cómo te ayuda</a><a href="#crece">Hacé crecer tu plata</a><a href="#planes">Planes</a><a href="#preguntas">Preguntas</a></div>
 <a class="btn pri sm" href="#planes">Probar gratis</a></div></nav>
 
 <header><div class="w hero">
  <div>
   <span class="pill"><b>Para Argentina</b> Todas tus finanzas en un solo lugar</span>
   <h1>¿A dónde se te <em>fue la plata</em> este mes?</h1>
-  <p class="lead">Un café, un delivery, una cuota, una suscripción que ni usás. Sueltas no son nada; juntas se comen tu sueldo. Vueltos junta tus cuentas, tarjetas, cuotas y dólares en un solo lugar, te muestra cuánto se te escapa y te ayuda a recuperarlo.</p>
+  <p class="lead">Un café, un delivery, una cuota, una suscripción que ni usás. Sueltas no son nada; juntas se comen tu sueldo. Vueltos junta tus cuentas, tarjetas, cuotas y dólares en un solo lugar, te muestra cuánto se te escapa, te ayuda a recuperarlo y a hacer crecer tu plata.</p>
   <div class="ctas"><a class="btn pri" href="#calculadora">Calcular cuánto se me escapa</a><a class="btn sec" href="#planes">Probar 7 días gratis</a></div>
   <div class="trust"><span>Sin tarjeta para probar</span><span>Tus datos, solo tuyos</span><span>Hecha en San Juan</span></div>
  </div>
@@ -198,6 +199,18 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer .w{display:fl
  </div>
 </div></section>
 
+<section id="crece"><div class="w">
+ <div class="kick rv">Hacé crecer tu plata</div>
+ <h2 class="rv">No solo dejás de perder. Tu plata empieza a crecer.</h2>
+ <p class="sub rv">Ahorrar sin ver el resultado no dura. Por eso Vueltos te muestra cada peso que recuperás y qué podés hacer con él.</p>
+ <div class="grows">
+  <div class="gw rv"><span class="gk">Plata recuperada</span><b>$ 184.300</b><p>Lo que gastaste de menos frente a tu promedio, mes a mes. Lo ves crecer desde el primer mes.</p></div>
+  <div class="gw rv"><span class="gk">Tu patrimonio hoy</span><b>$ 4.812.000</b><p>Todo lo que tenés en pesos y dólares, menos las cuotas que te faltan pagar, más lo que te deben. Un solo número.</p></div>
+  <div class="gw rv"><span class="gk">Si lo ponés a rendir</span><b>+ $ 58.000</b><p>Te muestra dónde rinden más tus pesos hoy: plazo fijo, billeteras o dólares, comparados con la inflación.</p></div>
+ </div>
+ <p class="note rv">Números de ejemplo. Vueltos no maneja tu plata ni te vende inversiones: te muestra las opciones con datos públicos para que decidas vos.</p>
+</div></section>
+
 <section id="diferencia" style="background:var(--bg2)"><div class="w">
  <div class="kick rv">Antes y después</div>
  <h2 class="rv">Mismo sueldo. Otro fin de mes.</h2>
@@ -210,12 +223,12 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer .w{display:fl
 
 <section id="planes"><div class="w" style="text-align:center">
  <div class="kick rv">Planes</div>
- <h2 class="rv" style="margin-inline:auto">Cuesta menos que un café por semana.</h2>
- <p class="sub rv" style="margin:0 auto">Probás Plus 7 días gratis, sin tarjeta. Si no te convence, seguís gratis con lo básico y no perdés nada de lo que cargaste.</p>
+ <h2 class="rv" style="margin-inline:auto">Menos de $ 120 por día.</h2>
+ <p class="sub rv" style="margin:0 auto">Plus sale $ 3.499 por mes: lo mismo que un café, una vez al mes. Lo probás 7 días gratis, sin tarjeta, y si no te convence seguís gratis sin perder nada.</p>
  <div class="toggle rv" role="tablist"><button class="on" data-per="m">Mensual</button><button data-per="a">Anual <em>2 meses gratis</em></button></div>
  <div class="plans" style="text-align:left">
   <div class="p rv"><h3>Básico</h3><div class="d">Para empezar a ordenarte.</div><div class="price" data-m="2.999" data-a="29.990">$ 2.999<small> /mes</small></div><div class="per"></div>
-   <ul><li>Gastos e ingresos ilimitados</li><li>Cuánto se te escapa por año</li><li>Categorías y presupuesto del mes</li><li>Cuentas y billeteras</li><li>Dólar del día</li><li class="no">Dictado inteligente</li><li class="no">Foto al ticket</li><li class="no">Tarjetas y cuotas</li><li class="no">Herramientas y avisos</li></ul>
+   <ul><li>Gastos e ingresos ilimitados</li><li>Cuánto se te escapa por año</li><li>Plata recuperada y patrimonio</li><li>Categorías y presupuesto del mes</li><li>Cuentas y billeteras</li><li>Dólar del día</li><li class="no">Dictado inteligente</li><li class="no">Foto al ticket</li><li class="no">Tarjetas y cuotas</li><li class="no">Herramientas y avisos</li></ul>
    <a class="btn sec" href="#" data-plan="Básico">Elegir Básico</a></div>
   <div class="p star rv"><span class="badge">EL QUE MÁS CONVIENE</span><h3>Plus</h3><div class="d">Todo lo que hace a Vueltos distinta.</div><div class="price" data-m="3.499" data-a="34.990">$ 3.499<small> /mes</small></div><div class="per">Solo $ 500 más que Básico</div>
    <ul><li>Todo lo de Básico</li><li>Dictado inteligente con IA</li><li>Foto al ticket y precios por producto</li><li>Tarjetas, cuotas y vencimientos</li><li>Dólar más barato y avisos por mail</li><li>Juntadas, deudas y gastos con personas</li><li>Suscripciones, calculadoras y nafta</li><li>Face ID y gastos ocultos</li><li>Temas Negro y oro, Platino, Zafiro, Oro rosa</li></ul>
@@ -233,7 +246,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer .w{display:fl
  <div class="steps">
   <div class="st rv"><h3>Elegí tu plan</h3><p>Empezás con 7 días de Plus gratis. No te pedimos tarjeta.</p></div>
   <div class="st rv"><h3>Creá tu cuenta</h3><p>Con tu correo y una contraseña, o con un toque usando Google.</p></div>
-  <div class="st rv"><h3>Agregala al inicio</h3><p>Se instala como cualquier app. ¿Venías de otra? Traés todos tus gastos con un archivo.</p></div>
+  <div class="st rv"><h3>Agregala al inicio</h3><p>La app te muestra paso a paso, con dibujos, cómo dejarla en tu pantalla de inicio. En Android, con un solo botón.</p></div>
  </div>
 </div></section>
 
@@ -242,7 +255,7 @@ footer{padding:40px 0 60px;color:var(--mute);font-size:14px}footer .w{display:fl
  <h2 class="rv">Lo que nos preguntan siempre.</h2>
  <div class="faq">
   <details class="rv"><summary>¿Qué pasa cuando terminan los 7 días gratis?</summary><p>Elegís si pagar Plus o seguir con Vueltos Gratis. Si no pagás, la app vuelve al plan gratis: tus gastos quedan todos, solo se apagan las funciones pagas.</p></details>
-  <details class="rv"><summary>¿Cómo pago?</summary><p>Por transferencia al alias <b>vueltos.app</b>, desde cualquier banco o billetera. Tocás «Ya transferí» en la app y te activamos el plan en el día. Pronto también con Mercado Pago y desde las tiendas.</p></details>
+  <details class="rv"><summary>¿Cómo pago?</summary><p>Por transferencia al alias <b>vueltos.app</b>, desde cualquier banco o billetera. En la app tocás «Ya transferí», subís la captura del comprobante y te activamos el plan en el día. Pronto también con Mercado Pago y desde las tiendas.</p></details>
   <details class="rv"><summary>¿Vengo de otra app, pierdo todo?</summary><p>No. Exportás tus movimientos desde Money Manager, Monefy, Spendee, Wallet o una planilla, y Vueltos los trae con sus categorías.</p></details>
   <details class="rv"><summary>¿Mis datos están seguros?</summary><p>Tus datos son tuyos: nadie más los ve. Podés poner Face ID o PIN, ocultar gastos y borrar todo con un botón cuando quieras.</p></details>
   <details class="rv"><summary>¿Funciona en iPhone y en Android?</summary><p>Sí. Se usa desde el navegador y se agrega a la pantalla de inicio como una app. Muy pronto también en App Store y Google Play.</p></details>
