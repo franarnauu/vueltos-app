@@ -793,7 +793,7 @@ async function onAuth(u){const{F,db}=FB;FB.user=u;FB.ready=true;if(FB.unsub){FB.
       await F.setDoc(ref,{nombre:capName(nm||''),apellido:capName(AF.apellido||ap.join(' ')),email:String(u.email||'').toLowerCase(),tel:'',plan:'gratis',periodo:'m',pagoHasta:0,suspendido:false,pruebaHasta:t+7*DAYMS,alta:t,ultimo:t,gastos:0,origen:AF.origen||(S.wantPlan?'Página web':'App')});S.instAsk=true;if(!S.wantPlan)S.fqAsk=true}}catch(e){}AF={m:'in'};
   let first=true;FB.unsub=F.onSnapshot(ref,d=>{const was=first?null:planNow();first=false;S.acct=d.exists()?{uid:u.uid,...d.data()}:{uid:u.uid,email:u.email};try{localStorage.setItem(LS+'.acct',JSON.stringify(S.acct))}catch(e){}if(was&&was!==planNow()){toast('Tu plan ahora es '+PLN[planNow()]+'.');loadPays()}render(true)},()=>{});
   loadPays();hideAuth();if(!API){S.sync='off';queueSync(0)}
-  if(S.wantPlan){const w=S.wantPlan;S.wantPlan=null;setTimeout(()=>paywall('',w),600)}}
+  if(S.wantPlan){const w=S.wantPlan;S.wantPlan=null;S.payPend=true;setTimeout(()=>{S.payPend=false;paywall('',w)},600)}}
 async function loadPays(){if(!FB||!FB.user)return;const{F,db}=FB;try{const q=await F.getDocs(F.query(F.collection(db,'payments'),F.where('uid','==',FB.user.uid)));S.pays=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.creado||0)-(a.creado||0));render(true)}catch(e){}}
 /* ---------- pantalla de cuenta ---------- */
 let AF={m:'alta'};
@@ -986,7 +986,7 @@ function weekHTML(){if(S.demo)return'';const td=today(),dow=(pD(td).getDay()+6)%
 function fijosPend(st){if(!st.isCur||S.demo)return[];const prev=shiftM(st.mo,-1),k=m=>m.cat+'|'+(m.note||'').toLowerCase(),have=new Set(S.movs.filter(m=>ym(m.d)===st.mo).map(k));
   return S.movs.filter(m=>(m.t==='g'||m.t==='i')&&m.fijo&&ym(m.d)===prev&&!have.has(k(m)))}
 const V={};
-V.inicio=()=>{if(S.fqAsk&&!C().fq&&$('#veil').hidden){S.fqAsk=false;S.fqPend=true;setTimeout(openFq,500)}else if(S.instAsk&&!S.fqAsk&&!S.fqPend&&$('#veil').hidden){S.instAsk=false;if(!envInfo().solo)setTimeout(openInstall,500)}const st=stats(S.mo=S.month),mx=Math.max(1,...st.byDay),nm=mName(st.mo);
+V.inicio=()=>{if(S.fqAsk&&!C().fq&&$('#veil').hidden){S.fqAsk=false;S.fqPend=true;setTimeout(openFq,500)}else if(S.instAsk&&!S.fqAsk&&!S.fqPend&&!S.payPend&&$('#veil').hidden){S.instAsk=false;if(!envInfo().solo)setTimeout(openInstall,500)}const st=stats(S.mo=S.month),mx=Math.max(1,...st.byDay),nm=mName(st.mo);
   const bars=st.byDay.map((v,i)=>'<span class="'+(i+1>st.dayN&&!v?'f':!v?'z':'')+(st.isCur&&i+1===st.dayN?' t':'')+'" style="--i:'+i+';height:'+Math.max(5,Math.sqrt(v/mx)*100).toFixed(0)+'%" data-tip="'+esc((i+1)+' de '+nm+' · '+fmt(v))+'"></span>').join('');
   let msg='';
   if(st.B>0){const p=Math.min(100,st.total/st.B*100);msg='<div class="bud"><i style="width:'+p.toFixed(1)+'%"></i></div><p>';
@@ -1138,7 +1138,7 @@ let closeT=0;
 function lockBody(){const b=document.body;if(b.classList.contains('lock'))return;const y=window.scrollY||0;b.dataset.y=y;b.style.top=-y+'px';b.classList.add('lock')}
 function unlockBody(){const b=document.body;if(!b.classList.contains('lock'))return;const y=+b.dataset.y||0;b.classList.remove('lock');b.style.top='';window.scrollTo(0,y)}
 function showSheet(){clearTimeout(closeT);const v=$('#veil'),sh=$('#sheet');v.classList.remove('out');sh.style.transform='';sh.scrollTop=0;v.hidden=false;lockBody()}
-function closeSheet(){const v=$('#veil');D=null;P=null;G=null;J=null;PS=null;SH=null;OB=null;if(REC){try{REC.abort()}catch(e){}REC=null}if(RECM){RECM._x=1;try{RECM.stop()}catch(e){}}if(!LK)unlockBody();if(v.hidden||v.classList.contains('out'))return;const a=document.activeElement;if(a&&a.blur&&v.contains(a))a.blur();
+function closeSheet(){if(S.instAsk||S.fqAsk)setTimeout(()=>{if($('#veil').hidden&&S.tab==='inicio')render(true)},480);const v=$('#veil');D=null;P=null;G=null;J=null;PS=null;SH=null;OB=null;if(REC){try{REC.abort()}catch(e){}REC=null}if(RECM){RECM._x=1;try{RECM.stop()}catch(e){}}if(!LK)unlockBody();if(v.hidden||v.classList.contains('out'))return;const a=document.activeElement;if(a&&a.blur&&v.contains(a))a.blur();
   v.classList.add('out');clearTimeout(closeT);closeT=setTimeout(()=>{v.hidden=true;v.classList.remove('out');$('#sheet').style.transform=''},220)}
 function enter(){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}
 const wiz=()=>!!(D&&!D.id&&D.t!=='j');
