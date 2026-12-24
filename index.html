@@ -892,7 +892,7 @@ function catRows(st,limit){const rows=Object.entries(st.byCat).sort((a,b)=>b[1]-
     return'<div class="catrow" style="--c:'+esc(c.c)+'" data-act="gocat" data-id="'+esc(id)+'"><span class="ico">'+ic(c.i)+'</span><div><div class="n"><span>'+esc(c.n)+'</span><span>'+M(v)+'</span></div><div class="bar"><i style="width:'+p.toFixed(1)+'%'+(ov?';background:var(--bad)':'')+'"></i></div>'+(b?'<small class="'+(ov?'over':'')+'">'+(ov?'Te pasaste '+fmt(v-b):'Quedan '+fmt(b-v))+' de '+fmt(b)+'</small>':'')+subLine(st,id)+'</div></div>'}).join('')}
 function subLine(st,id){const o={};for(const e of st.ex)if(e.cat===id&&e.sub)o[e.sub]=(o[e.sub]||0)+val(e);const r=Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,3);return r.length?'<small>'+r.map(x=>esc(x[0])+' '+fmt(x[1])).join(' · ')+'</small>':''}
 /* "Se te escapa": proyecta al año lo que se va sin que lo notes */
-function fugasHTML(st){if(!st.isCur&&!st.past)return'';const d=st.isCur?st.dayN:st.n;if(d<5)return'';const k=365/d,hasta=e=>e.d<=st.td;
+function fugasHTML(st){if(!st.isCur&&!st.past||(S.demo&&C().fq))return'';const d=st.isCur?st.dayN:st.n;if(d<5)return'';const k=365/d,hasta=e=>e.d<=st.td;
   const h=sum(st.horm.filter(hasta)),c=sum(st.ex.filter(e=>hasta(e)&&e.cat==='comida'&&!e.cn&&val(e)>=st.thr)),sb=sum(st.ex.filter(e=>hasta(e)&&e.cat==='suscripciones'));
   const L=[[h*k,'Gastos chicos','kiosco, café, antojos'],[c*k,'Comer afuera y delivery',''],[sb*12,'Suscripciones','lo que pagás todos los meses']].filter(x=>x[0]>=1000);
   const tot=L.reduce((t,x)=>t+x[0],0);if(!L.length||tot<20000)return'';
@@ -959,7 +959,7 @@ function openFq(){S.fqPend=false;D=null;P=null;G=null;J=null;PS=null;SH=null;TL=
 function fqCalc(){const g=k=>+(($('#fq-'+k)||{}).value||0),q={a:g('a'),b:g('b'),c:g('c')},y=fqYear(q),f=n=>'$\u00a0'+Math.round(n).toLocaleString('es-AR');
   ['a','b','c'].forEach(k=>{const e=$('#fqv-'+k);if(e)e.textContent=f(q[k])});$('#fq-y').textContent=f(y);$('#fq-5').textContent='En 5 años: '+f(y*5);
   $('#fq-s').innerHTML='Recortando un tercio recuperás <b>'+f(y/3)+'</b> por año. Desde hoy, Vueltos te lo va contando.'}
-function fqSave(){const g=k=>+(($('#fq-'+k)||{}).value||0);patchCfg({fq:{a:g('a'),b:g('b'),c:g('c'),t:Date.now()}},true);closeSheet();render(true);toast('Listo. Cargá tus gastos y vas a ver cuánto recuperás.')}
+function fqSave(){const g=k=>+(($('#fq-'+k)||{}).value||0);patchCfg({fq:{a:g('a'),b:g('b'),c:g('c'),t:Date.now()}},true);closeSheet();render(true)}
 function varM(mo){const td=today();return sum((EM()[mo]||[]).filter(e=>e.t==='g'&&!e.pend&&!e.cn&&!e.fijo&&e.d<=td))}
 function recup(){return mz('rec'+S.demo+today(),()=>{const td=today(),cur=ym(td),ks=Object.keys(EM()).filter(k=>k<=cur&&varM(k)>0).sort();if(!ks.length)return null;
   const base=i=>{const pr=ks.slice(Math.max(0,i-3),i).filter(k=>k<cur);return pr.length?sum(pr,varM)/pr.length:0};
@@ -968,7 +968,7 @@ function recup(){return mz('rec'+S.demo+today(),()=>{const td=today(),cur=ym(td)
 function bestPF(){try{const c=JSON.parse(localStorage.getItem(LS+'.datos')||'null'),L=c&&c.d&&c.d.plazoFijo||[];let b=null;for(const x of L){const t=+(x.t||x.tna||0);if(t>0&&(!b||t>b.t))b={n:String(x.b||x.n||'').replace(/^BANCO (DE LA |DEL |DE )?/i,''),t}}return b}catch(e){return null}}
 function patrim(){const b=balances(),v=C().view,cv=(x,c)=>c===v?x:(v==='ARS'?x*TC():x/TC());let cash=0;for(const a of accts())cash+=cv(b[a.id]||0,a.cur);
   const td=today(),deuda=sum(E.filter(e=>e.t==='g'&&e.cn&&e.d>td)),meDeben=owedList().reduce((t,x)=>t+val({...x.g,amt:x.left}),0);return{cash,deuda,meDeben,net:cash-deuda+meDeben}}
-function growHTML(){if(S.demo)return'';const r=recup(),p=patrim(),fq=C().fq,pf=bestPF();if(!pf&&r&&r.tot>0&&!S.dReq){S.dReq=1;datos().then(d=>{if(d)render(true)})}let h='';
+function growHTML(){if(S.demo){const q=C().fq;return q?'<section class="blk"><div class="grow" style="border-color:color-mix(in srgb,var(--bad) 30%,transparent)"><div class="lbl">Tu punto de partida</div><div class="big money bad">'+fmt(toV(fqYear(q)))+'</div><p class="mute gsub">Es lo que nos contaste que se te escapa por año. Cargá tus gastos y desde el mes que viene te mostramos cuánto recuperás.</p></div></section>':''}const r=recup(),p=patrim(),fq=C().fq,pf=bestPF();if(!pf&&r&&r.tot>0&&!S.dReq){S.dReq=1;datos().then(d=>{if(d)render(true)})}let h='';
   if(r&&(r.months||r.mon)){const good=r.tot>=0;h+='<div class="lbl">'+(good?'Plata recuperada':'Plata recuperada')+'</div><div class="big money '+(good?'good':'')+'">'+fmt(Math.max(0,r.tot))+'</div>'
     +'<p class="mute gsub">'+(good?'Es lo que gastaste de menos frente a tu promedio'+(r.months?', en '+(r.months+(r.mon?1:0))+(r.months+(r.mon?1:0)===1?' mes':' meses'):' este mes')+'.':'Todavía vas '+fmt(-r.tot)+' arriba de tu promedio. Mirá abajo dónde se te va.')+'</p>';
     if(r.mon)h+='<div class="frow"><span>Este mes<small>contra tu promedio de '+fmt(r.mon.b)+' por mes</small></span><b class="money '+(r.mon.diff>=0?'good':'bad')+'">'+fmt(Math.abs(r.mon.diff))+(r.mon.diff>=0?' menos':' más')+'</b></div>';
