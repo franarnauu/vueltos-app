@@ -90,6 +90,13 @@ body.hide .money{filter:blur(9px)}
 @media (prefers-reduced-motion:reduce){.il .pulse{animation:none}}
 .upl{display:flex;align-items:center;gap:12px;padding:12px;border-radius:var(--r);border:1.5px dashed var(--line);background:var(--card);cursor:pointer;margin-bottom:4px}.upl.ok{border-style:solid;border-color:var(--good)}.upl img{width:54px;height:54px;object-fit:cover;border-radius:10px}.upl .ui{width:54px;height:54px;border-radius:10px;display:grid;place-items:center;background:var(--bg);font-size:24px;flex-shrink:0}.upl b{display:block;font-size:14.5px;word-break:break-all}.upl small{display:block;opacity:.7;font-size:12.5px;margin-top:2px}
 .iosf .isteps{text-align:left}.iosf .isteps li{border-color:var(--line)}.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+.hero{transform:perspective(1000px) rotateX(var(--hrx,0deg)) rotateY(var(--hry,0deg));transition:transform .25s ease-out;transform-style:preserve-3d}
+.hero::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--hgx,30%) var(--hgy,0%),rgba(255,255,255,.16),transparent 50%);z-index:0}
+.blkin{animation:blkin .55s cubic-bezier(.2,.9,.3,1.1) both;animation-delay:calc(var(--n,0)*55ms)}
+@keyframes blkin{from{opacity:0;transform:perspective(900px) translateY(26px) rotateX(14deg)}to{opacity:1;transform:none}}
+.cburst{position:fixed;z-index:200;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 28%,#D2FAE6,var(--acc) 50%,color-mix(in srgb,var(--acc) 60%,#000));box-shadow:inset 0 -2px 0 rgba(0,0,0,.18);animation:cb 1.1s cubic-bezier(.2,.8,.3,1) both}
+@keyframes cb{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:0}15%{opacity:1}70%{opacity:1}100%{transform:translate(var(--tx),calc(var(--ty) + 60px)) scale(.9) rotate(var(--rz));opacity:0}}
+@media (prefers-reduced-motion:reduce){.hero{transform:none}.blkin{animation:none}}
 </style>
 </head>
 <body>
@@ -737,7 +744,7 @@ function loadCache(){try{for(const k of ['','.code','.src','.caja','.pin','.pins
 function setCode(code,quiet){code=String(code||'').trim();{const h=code.indexOf('#c=');if(h>=0)code=decodeURIComponent(code.slice(h+3)).trim()}const i=code.lastIndexOf('.');if(i<20||code.length-i<10){if(!quiet){API='';KEY=''}return false}
   API=code.slice(0,4)==='http'?code.slice(0,i):'https://script.google.com/macros/s/'+code.slice(0,i)+'/exec';KEY=code.slice(i+1);if(!quiet)try{localStorage.setItem(LS+'.code',code)}catch(e){}return true}
 const clean=m=>{const o={...m};delete o.id;delete o._l;return o};
-function saveMov(m){m.u=Date.now();delete m._l;const i=S.movs.findIndex(x=>x.id===m.id);if(i>=0)S.movs[i]=m;else S.movs.push(m);store.dirty[m.id]={u:m.u};touch();
+function saveMov(m){m.u=Date.now();delete m._l;const i=S.movs.findIndex(x=>x.id===m.id);if(i<0&&m.t==='g')setTimeout(coinBurst,350);if(i>=0)S.movs[i]=m;else S.movs.push(m);store.dirty[m.id]={u:m.u};touch();
   if(!S.cfg.started){S.cfg.started=true;S.cfg.u=m.u;store.cfgDirty=true}cache();render();queueSync()}
 function delMov(id){const m=S.movs.find(x=>x.id===id);if(!m)return;S.movs=S.movs.filter(x=>x.id!==id);store.dirty[id]={u:Date.now(),del:1};touch();cache();render();queueSync();
   toast('Movimiento borrado','Deshacer',()=>saveMov({...m}))}
@@ -899,6 +906,17 @@ function fugasHTML(st){if(!st.isCur&&!st.past||(S.demo&&C().fq))return'';const d
   return'<section class="blk"><div class="fuga"><div class="lbl">Se te escapa por año</div><div class="big money bad">'+fmt(tot)+'</div><p class="mute" style="margin:2px 0 10px;font-size:13.5px">Si seguís gastando como '+(st.isCur?'este mes':'en '+mName(st.mo))+', esto se va en un año en cosas que casi no se notan.</p>'
    +L.map(x=>'<div class="frow"><span>'+x[1]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span><b class="money">'+fmt(x[0])+'</b></div>').join('')
    +'<p class="fgood">Recortando a la mitad, te quedan <b class="money">'+fmt(tot/2)+'</b> más por año.</p></div></section>'}
+/* ---------- movimiento: número que corre, tarjeta 3D, bloques que entran, monedas al guardar ---------- */
+const RMO=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function appFx(){if(RMO)return;const h=$('.hero');if(!h)return;
+  const big=h.querySelector('.big'),key=S.month+'|'+S.tab;if(big&&S.fxKey!==key){S.fxKey=key;const txt=big.textContent,m=txt.match(/^(\D*)([\d.]+)(.*)$/);if(m){const to=+m[2].replace(/\./g,''),t0=performance.now(),pre=m[1],suf=m[3];
+    const st=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,4);big.textContent=pre+Math.round(to*e).toLocaleString('es-AR')+suf;if(k<1&&big.isConnected)requestAnimationFrame(st);else big.textContent=txt};requestAnimationFrame(st)}
+    document.querySelectorAll('#view .blk').forEach((b,i)=>{b.style.setProperty('--n',Math.min(i,8));b.classList.remove('blkin');void b.offsetWidth;b.classList.add('blkin')})}
+  if(!h._fx){h._fx=1;const mv=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--hrx',(-y*9).toFixed(1)+'deg');h.style.setProperty('--hry',(x*11).toFixed(1)+'deg');h.style.setProperty('--hgx',(x+.5)*100+'%');h.style.setProperty('--hgy',(y+.5)*100+'%')};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerleave',()=>{h.style.setProperty('--hrx','0deg');h.style.setProperty('--hry','0deg')});h.addEventListener('pointerup',()=>{h.style.setProperty('--hrx','0deg');h.style.setProperty('--hry','0deg')})}}
+function coinBurst(){if(RMO)return;const b=document.querySelector('[data-act=add]'),r=b?b.getBoundingClientRect():{left:innerWidth/2,top:innerHeight-60,width:0,height:0},cx=r.left+r.width/2,cy=r.top+r.height/2;
+  for(let i=0;i<12;i++){const c=document.createElement('i');c.className='cburst';const a=-Math.PI/2+(Math.random()-.5)*1.9,d=90+Math.random()*130;c.style.left=cx+'px';c.style.top=cy+'px';c.style.setProperty('--tx',Math.cos(a)*d+'px');c.style.setProperty('--ty',Math.sin(a)*d+'px');c.style.setProperty('--rz',(Math.random()*720-360)+'deg');c.style.animationDelay=(i*18)+'ms';document.body.appendChild(c);setTimeout(()=>c.remove(),1300)}
+  if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
 /* ---------- guía para instalar en la pantalla de inicio ---------- */
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.bip=e;if($('.inst'))drawInstall()});
 window.addEventListener('appinstalled',()=>{S.bip=null;if($('.inst')){closeSheet();toast('¡Listo! Vueltos ya está en tu pantalla de inicio.')}});
@@ -992,7 +1010,7 @@ function weekHTML(){if(S.demo)return'';const td=today(),dow=(pD(td).getDay()+6)%
 function fijosPend(st){if(!st.isCur||S.demo)return[];const prev=shiftM(st.mo,-1),k=m=>m.cat+'|'+(m.note||'').toLowerCase(),have=new Set(S.movs.filter(m=>ym(m.d)===st.mo).map(k));
   return S.movs.filter(m=>(m.t==='g'||m.t==='i')&&m.fijo&&ym(m.d)===prev&&!have.has(k(m)))}
 const V={};
-V.inicio=()=>{if(S.fqAsk&&!C().fq&&$('#veil').hidden){S.fqAsk=false;S.fqPend=true;setTimeout(openFq,500)}else if(S.instAsk&&!S.fqAsk&&!S.fqPend&&!S.payPend&&$('#veil').hidden){S.instAsk=false;if(!envInfo().solo)setTimeout(openInstall,500)}const st=stats(S.mo=S.month),mx=Math.max(1,...st.byDay),nm=mName(st.mo);
+V.inicio=()=>{setTimeout(appFx,0);if(S.fqAsk&&!C().fq&&$('#veil').hidden){S.fqAsk=false;S.fqPend=true;setTimeout(openFq,500)}else if(S.instAsk&&!S.fqAsk&&!S.fqPend&&!S.payPend&&$('#veil').hidden){S.instAsk=false;if(!envInfo().solo)setTimeout(openInstall,500)}const st=stats(S.mo=S.month),mx=Math.max(1,...st.byDay),nm=mName(st.mo);
   const bars=st.byDay.map((v,i)=>'<span class="'+(i+1>st.dayN&&!v?'f':!v?'z':'')+(st.isCur&&i+1===st.dayN?' t':'')+'" style="--i:'+i+';height:'+Math.max(5,Math.sqrt(v/mx)*100).toFixed(0)+'%" data-tip="'+esc((i+1)+' de '+nm+' · '+fmt(v))+'"></span>').join('');
   let msg='';
   if(st.B>0){const p=Math.min(100,st.total/st.B*100);msg='<div class="bud"><i style="width:'+p.toFixed(1)+'%"></i></div><p>';
