@@ -186,13 +186,13 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 /* ---------- todo en un lugar ---------- */
 .all{background:var(--paper2)}
 .feat{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:48px}
-.ft2{background:var(--white);border-radius:24px;padding:24px;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s,opacity .5s;transform-style:preserve-3d;min-height:190px;display:flex;flex-direction:column}
+.ft2{background:var(--white);border-radius:24px;padding:24px;transition:transform .5s cubic-bezier(.2,.9,.3,1.2),box-shadow .3s,opacity .5s;transform-style:preserve-3d;display:flex;flex-direction:column;justify-content:flex-start}
 .ft2.rv:not(.in){opacity:0;transform:perspective(800px) rotateX(38deg) translateY(30px)}
 
 .ft2 .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--mint),var(--green));box-shadow:0 10px 20px -10px rgba(14,138,90,.8),inset 0 1px 0 rgba(255,255,255,.4);transform:translateZ(34px)}
 .ft2 h3,.ft2 p{transform:translateZ(18px)}
 .ft2.big .ic,.ft2.dk .ic{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
-.ft2 h3{margin-top:auto;padding-top:18px;font-size:19px}
+.ft2 h3{margin-top:0;padding-top:18px;font-size:19px}
 .ft2 p{color:var(--ink2);font-size:15px;margin-top:6px}
 .ft2.big{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#12A06A,var(--green) 60%,#0A6B45);color:#fff}
 .ft2.big h3{font-size:28px}.ft2.big p{font-size:17px}
@@ -216,9 +216,10 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .cmp input{position:absolute;inset:0;opacity:0;cursor:ew-resize;z-index:3;width:100%;height:100%}
 
 /* ---------- tarjeta que se da vuelta ---------- */
-.flip{perspective:1600px;margin-top:44px;max-width:780px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.flip{perspective:1600px;margin-top:44px;max-width:780px;cursor:grab;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.flip.drag .fc{transition:none}
 .fc{display:grid;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,1.25,.45,1)}
-.flip.on .fc{transform:rotateY(180deg)}
+.fc{transform:rotateY(var(--ry,0deg))}
 .face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:30px;padding:clamp(28px,4.5vw,48px);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
 .face.no{background:var(--white);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -40px rgba(15,43,32,.5)}
 .face.si{background:linear-gradient(150deg,#12A06A,var(--green) 55%,#0A6B45);color:#fff;transform:rotateY(180deg);box-shadow:0 40px 70px -40px rgba(14,138,90,.8)}
@@ -231,7 +232,8 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .no li::before{content:'✕';display:inline-block;width:24px;color:var(--ink2);font-weight:800}
 .si li::before{content:'✓';display:inline-block;width:24px;font-weight:800}
 .fh{margin-top:auto;font-weight:600;font-size:14px;opacity:.7;display:flex;align-items:center;gap:8px}
-.fh::before{content:'↻';font-size:18px}
+.fh::after{content:'→';font-size:18px;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(6px)}}
 /* ---------- planes ---------- */
 .per-t{display:inline-flex;margin-top:30px;background:var(--paper2);border-radius:999px;padding:5px}
 .per-t button{border:0;background:none;font:600 15px var(--body);padding:10px 18px;border-radius:999px;cursor:pointer;color:var(--ink2);transition:background .2s,color .2s}
@@ -355,7 +357,7 @@ html.gl .coins{display:none}
   body{font-size:16px}.drag{display:none}
   .ctas .btn{flex:1 1 100%}
   .nav .btn{display:none}
-  .feat{grid-template-columns:1fr 1fr;gap:10px}.ft2.big h3{font-size:18px}.ft2.big p{font-size:14px}.ft2{padding:16px;min-height:150px;border-radius:20px}.ft2 h3{font-size:15.5px;padding-top:12px}.ft2 p{font-size:13px;margin-top:4px}.ft2 .ic{width:42px;height:42px;border-radius:13px}.ft2 .ic svg{width:22px;height:22px}.ft2.big,.ft2.dk{min-height:0}
+  .feat{grid-template-columns:1fr 1fr;gap:10px}.ft2.big h3{font-size:18px}.ft2.big p{font-size:14px}.ft2{padding:16px;border-radius:20px}.ft2 h3{font-size:15.5px;padding-top:12px}.ft2 p{font-size:13px;margin-top:4px}.ft2 .ic{width:42px;height:42px;border-radius:13px}.ft2 .ic svg{width:22px;height:22px}.ft2.big,.ft2.dk{min-height:0}
   .lk{grid-template-columns:52px 1fr;gap:14px;padding:26px 0}.lk .e{width:52px;height:52px;font-size:26px;border-radius:16px}
   .cmp{min-height:0;display:grid;box-shadow:none;border-radius:24px;gap:12px;overflow:visible}.cmp .side{position:relative;border-radius:24px;padding:24px}.cmp .si{clip-path:none}.cmp .in{max-width:none}.cmp .knob,.cmp input{display:none}.cmp ul{font-size:15.5px}
   .band .tr{font-size:18px}
@@ -492,11 +494,11 @@ html.gl .coins{display:none}
 
 <section><div class="w">
  <h2 class="rv">Mismo sueldo. Otro fin de mes.</h2>
- <p class="sub rv">Tocá la tarjeta para darla vuelta.</p>
+ <p class="sub rv">Deslizá la tarjeta para darla vuelta.</p>
  <div class="flip t3" id="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Dar vuelta la tarjeta: sin Vueltos y con Vueltos">
   <div class="fc">
-   <div class="face no"><span class="fk">Sin Vueltos</span><h3>Llegás a fin de mes preguntándote en qué se fue.</h3><ul><li>Cuotas que te enterás en el resumen</li><li>Suscripciones que ni usás</li><li>Pesos quietos perdiendo valor</li></ul><span class="fh">Tocá para ver con Vueltos</span></div>
-   <div class="face si"><span class="fk">Con Vueltos</span><h3>Sabés a dónde va cada peso.</h3><ul><li>Ves hoy lo que pagás el mes que viene</li><li>Cortás lo que no usás</li><li>Tu plata recuperada, rindiendo</li></ul><span class="fh">Volver a sin Vueltos</span></div>
+   <div class="face no"><span class="fk">Sin Vueltos</span><h3>Llegás a fin de mes preguntándote en qué se fue.</h3><ul><li>Cuotas que te enterás en el resumen</li><li>Suscripciones que ni usás</li><li>Pesos quietos perdiendo valor</li></ul><span class="fh">Deslizá para ver con Vueltos</span></div>
+   <div class="face si"><span class="fk">Con Vueltos</span><h3>Sabés a dónde va cada peso.</h3><ul><li>Ves hoy lo que pagás el mes que viene</li><li>Cortás lo que no usás</li><li>Tu plata recuperada, rindiendo</li></ul><span class="fh">Deslizá para volver</span></div>
   </div>
  </div>
 </div></section>
@@ -584,10 +586,20 @@ function calc(){const a=+$('c1').value,b=+$('c2').value,c=+$('c3').value;
 ['c1','c2','c3'].forEach(i=>$(i).addEventListener('input',()=>calc()));
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){calc();o.disconnect()}},{threshold:.3}).observe($('calculadora'));
 
-/* antes y después: la tarjeta se da vuelta sola una vez y después con un toque */
-const flip=$('flip');function doFlip(){flip.classList.toggle('on');flip.setAttribute('aria-pressed',flip.classList.contains('on'))}
-flip.addEventListener('click',doFlip);flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();doFlip()}});
-new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!flip.classList.contains('on'))doFlip()},RM?0:900)}},{threshold:.65}).observe(flip);
+/* antes y después: se da vuelta deslizando con el dedo (o tocando) */
+const flip=$('flip'),fc=flip.querySelector('.fc');let ang=0,sx=0,sy=0,dx=0,dragging=false,moved=false;
+function setA(a,anim){ang=a;flip.classList.toggle('drag',!anim);fc.style.setProperty('--ry',a+'deg');const on=Math.round(a/180)%2!==0;flip.classList.toggle('on',on);flip.setAttribute('aria-pressed',on)}
+function doFlip(dir){setA(Math.round(ang/180)*180+(dir||1)*180,true)}
+flip.addEventListener('pointerdown',e=>{dragging=true;moved=false;sx=e.clientX;sy=e.clientY;dx=0});
+flip.addEventListener('pointermove',e=>{if(!dragging)return;dx=e.clientX-sx;const dy=e.clientY-sy;
+  if(!moved){if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){dragging=false;return}if(Math.abs(dx)<8)return;moved=true;try{flip.setPointerCapture(e.pointerId)}catch(_){} }
+  const base=Math.round(ang/180)*180;fc.style.setProperty('--ry',(base+dx*.6)+'deg');flip.classList.add('drag')});
+function endDrag(){if(!dragging)return;dragging=false;if(!moved)return;flip.classList.remove('drag');
+  if(Math.abs(dx)>45)doFlip(dx>0?1:-1);else setA(Math.round(ang/180)*180,true)}
+flip.addEventListener('pointerup',endDrag);flip.addEventListener('pointercancel',endDrag);
+flip.addEventListener('click',e=>{if(moved){moved=false;return}doFlip(1)});
+flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();doFlip(1)}else if(e.key==='ArrowLeft'){e.preventDefault();doFlip(-1)}});
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();setTimeout(()=>{if(!flip.classList.contains('on')&&!dragging)doFlip(1)},RM?0:900)}},{threshold:.65}).observe(flip);
 
 /* plan Plus que se inclina con el mouse */
 const star=$('star');if(!RM&&matchMedia('(hover:hover)').matches){star.addEventListener('pointermove',e=>{const r=star.getBoundingClientRect();star.style.setProperty('--rx',(-((e.clientY-r.top)/r.height-.5)*10).toFixed(1)+'deg');star.style.setProperty('--ry',(((e.clientX-r.left)/r.width-.5)*12).toFixed(1)+'deg')});star.addEventListener('pointerleave',()=>{star.style.setProperty('--rx','0deg');star.style.setProperty('--ry','0deg')})}
