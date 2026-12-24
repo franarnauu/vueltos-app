@@ -309,18 +309,20 @@ html.gl .coins{display:none}
 /* pilas de monedas */
 .stacks{display:flex;gap:28px;align-items:flex-end;margin-top:34px;padding:22px 20px 16px;border-radius:24px;background:rgba(242,245,238,.06);box-shadow:inset 0 0 0 1px rgba(242,245,238,.1)}
 .stk{flex:1;display:flex;flex-direction:column;align-items:center;gap:12px}
-.bills{position:relative;width:150px;height:190px}
-.bills i{position:absolute;left:50%;bottom:24px;width:118px;height:58px;margin-left:-59px;border-radius:7px;
-  background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.35) 0 13px,transparent 14px),repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.07) 10px 11px),linear-gradient(135deg,#5E7D6E,#2C4A3C 55%,#1B3328);
-  box-shadow:inset 0 0 0 3px rgba(255,255,255,.16),0 3px 0 #0B1F17,0 6px 10px rgba(0,0,0,.35);
-  transform:translateY(calc(var(--i)*-5px)) rotateX(60deg) rotateZ(-32deg);animation:bdrop .5s cubic-bezier(.3,1.4,.6,1) both}
-.bills i::after{content:'$';position:absolute;inset:0;display:grid;place-items:center;font:800 20px var(--disp);color:rgba(255,255,255,.75)}
-.bills.g i{background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.45) 0 13px,transparent 14px),repeating-linear-gradient(90deg,transparent 0 10px,rgba(255,255,255,.1) 10px 11px),linear-gradient(135deg,#B9F5D8,var(--mint) 45%,var(--green));box-shadow:inset 0 0 0 3px rgba(255,255,255,.3),0 3px 0 #0A6B45,0 6px 10px rgba(0,0,0,.3)}
-.bills.g i::after{color:#064D31}
-.bills i.fly{animation:bfly 1.6s cubic-bezier(.3,.6,.4,1) forwards}
-@keyframes bdrop{from{transform:translateY(calc(var(--i)*-5px - 130px)) rotateX(60deg) rotateZ(-32deg);opacity:0}to{transform:translateY(calc(var(--i)*-5px)) rotateX(60deg) rotateZ(-32deg);opacity:1}}
-@keyframes bfly{to{transform:translate(90px,calc(var(--i)*-5px - 230px)) rotateX(20deg) rotateZ(140deg) rotateY(60deg);opacity:0}}
+.bills{position:relative;width:100%;max-width:180px}
+.bills svg{display:block;width:100%;height:auto;overflow:visible}
+.bills .nb{animation:fdrop .55s cubic-bezier(.25,1.45,.5,1) both}
+@keyframes fdrop{from{transform:translateY(-34px);opacity:0}to{transform:none;opacity:1}}
+.bills .fl{transform-box:fill-box;transform-origin:center;animation:ffly 2.2s cubic-bezier(.35,.1,.5,1) forwards}
+.bills .fl>g{transform-box:fill-box;transform-origin:center;animation:fflut .45s ease-in-out infinite alternate}
+@keyframes ffly{0%{transform:translate(0,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate(var(--tx),var(--ty)) rotate(var(--r));opacity:0}}
+@keyframes fflut{from{transform:scaleY(1) skewX(0)}to{transform:scaleY(.35) skewX(18deg)}}
+.bills.g .glow2{animation:gpulse 2.6s ease-in-out infinite}
+@keyframes gpulse{50%{opacity:.9}}
+.stk .unit{color:#8FA89B;font-size:12px;margin-top:-6px}
+@media (prefers-reduced-motion:reduce){.bills .nb,.bills .fl,.bills .glow2{animation:none}}
 .stk b{font:800 18px var(--disp);color:var(--paper);font-variant-numeric:tabular-nums}
+.unit-l{margin-top:10px;text-align:center;color:#8FA89B;font-size:12.5px}
 .stk small{color:#B8C9BF;font-size:13px;margin-top:-8px}
 @media (hover:none){.tl{transform:none}.tl::after{display:none}.ft2{transform-style:flat}.ft2 .ic,.ft2 h3,.ft2 p{transform:none}}
 /* aparecer al entrar en pantalla (con scroll-driven animations si el navegador las tiene) */
@@ -450,6 +452,7 @@ html.gl .coins{display:none}
    <div class="sl"><label for="c2">Delivery por semana <b id="v2"></b></label><input type="range" id="c2" min="0" max="150000" step="5000" value="25000"></div>
    <div class="sl"><label for="c3">Suscripciones por mes <b id="v3"></b></label><input type="range" id="c3" min="0" max="80000" step="1000" value="24000"></div>
    <div class="stacks" aria-hidden="true"><div class="stk"><div class="bills" id="pk1"></div><b id="pb1"></b><small>se te va</small></div><div class="stk"><div class="bills g" id="pk2"></div><b id="pb2"></b><small>te vuelve</small></div></div>
+   <p class="unit-l" aria-hidden="true">Cada fajo son $250.000</p>
   </div>
   <div class="res rv" aria-live="polite">
    <div class="k">Se te va por año</div>
@@ -631,11 +634,43 @@ const phone=document.querySelector('.phone');
 function phone3d(){if(RM)return;const r=sto.getBoundingClientRect(),p=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));const m=innerWidth<960?'scale(.72) ':'';phone.style.transform=m+'rotateY('+(-24+48*p).toFixed(1)+'deg) rotateX(6deg) rotate(3deg)'}
 addEventListener('scroll',()=>{t3s();phone3d()},{passive:true});addEventListener('resize',t3s);t3s();phone3d();
 /* pilas de monedas de la calculadora */
-function pile(el,n){n=Math.max(1,Math.min(20,n));const h=el.children.length;if(n>h){for(let i=h;i<n;i++){const c=document.createElement('i');c.style.setProperty('--i',i);c.style.animationDelay=((i-h)*40)+'ms';el.appendChild(c)}}else while(el.children.length>n)el.lastChild.remove()}
-const _calc=calc;calc=function(){_calc();const y=(+$('c1').value)*365+(+$('c2').value)*52+(+$('c3').value)*12;pile($('pk1'),Math.round(y/150000));pile($('pk2'),Math.round(y/3/150000));$('pb1').textContent=fm(y);$('pb2').textContent=fm(y/3)};
-/* billetes que se van volando de la pila de lo que se escapa */
+/* fajos de billetes en isométrico (SVG): cada fajo = $250.000; 4 por piso */
+const NS='http://www.w3.org/2000/svg',FL=58,FW=28,FH=12,OX=90,OY=140;
+const PAL={no:{top:['#5F7C6E','#3F5C4E'],r:'#2B463A',f:'#223A2F',band:'#B9C6BE',edge:'rgba(255,255,255,.14)',in:'rgba(255,255,255,.18)'},
+           g:{top:['#8BF0C2','#3DDC97'],r:'#0E8A5A',f:'#0A6B45',band:'#F2F5EE',edge:'rgba(255,255,255,.28)',in:'rgba(6,77,49,.28)'}};
+const ip=(x,y,z)=>[OX+(x-y)*.866,OY+(x+y)*.5-z];const pts=a=>a.map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ');
+function poly(g,a,fill,extra){const e=document.createElementNS(NS,'polygon');e.setAttribute('points',pts(a));e.setAttribute('fill',fill);if(extra)for(const k in extra)e.setAttribute(k,extra[k]);g.appendChild(e);return e}
+function line(g,a,b,c){const e=document.createElementNS(NS,'line');[['x1',a[0]],['y1',a[1]],['x2',b[0]],['y2',b[1]]].forEach(([k,v])=>e.setAttribute(k,v.toFixed(1)));e.setAttribute('stroke',c);e.setAttribute('stroke-width','.8');g.appendChild(e)}
+function bundle(P,x,y,z,gid){const g=document.createElementNS(NS,'g'),L=FL,W=FW,H=FH;
+  poly(g,[ip(x+L,y,z),ip(x+L,y+W,z),ip(x+L,y+W,z+H),ip(x+L,y,z+H)],P.r);
+  poly(g,[ip(x,y+W,z),ip(x+L,y+W,z),ip(x+L,y+W,z+H),ip(x,y+W,z+H)],P.f);
+  for(let k=1;k<4;k++){const zz=z+H*k/4;line(g,ip(x,y+W,zz),ip(x+L,y+W,zz),P.edge);line(g,ip(x+L,y,zz),ip(x+L,y+W,zz),P.edge)}
+  poly(g,[ip(x,y,z+H),ip(x+L,y,z+H),ip(x+L,y+W,z+H),ip(x,y+W,z+H)],'url(#'+gid+')');
+  const m=4;poly(g,[ip(x+m,y+m,z+H),ip(x+L-m,y+m,z+H),ip(x+L-m,y+W-m,z+H),ip(x+m,y+W-m,z+H)],'none',{stroke:P.in,'stroke-width':'1'});
+  const c=ip(x+L/2,y+W/2,z+H),el=document.createElementNS(NS,'ellipse');el.setAttribute('cx',c[0].toFixed(1));el.setAttribute('cy',c[1].toFixed(1));el.setAttribute('rx','7');el.setAttribute('ry','4');el.setAttribute('fill','none');el.setAttribute('stroke',P.in);el.setAttribute('stroke-width','1.2');el.setAttribute('transform','rotate(-30 '+c[0].toFixed(1)+' '+c[1].toFixed(1)+')');g.appendChild(el);
+  const b0=x+L*.18,b1=x+L*.3;poly(g,[ip(b0,y,z+H+.4),ip(b1,y,z+H+.4),ip(b1,y+W,z+H+.4),ip(b0,y+W,z+H+.4)],P.band);
+  poly(g,[ip(b0,y+W,z-.2),ip(b1,y+W,z-.2),ip(b1,y+W,z+H+.4),ip(b0,y+W,z+H+.4)],P.band,{opacity:'.85'});
+  return g}
+const SLOT=[[0,0],[0,FW+2],[FL+2,0],[FL+2,FW+2]];
+function pileInit(el,kind){const P=PAL[kind],gid='bt'+kind;el.innerHTML='';const sv=document.createElementNS(NS,'svg');sv.setAttribute('viewBox','0 0 180 200');
+  sv.innerHTML='<defs><linearGradient id="'+gid+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+P.top[0]+'"/><stop offset="1" stop-color="'+P.top[1]+'"/></linearGradient><radialGradient id="sh'+kind+'"><stop offset="0" stop-color="'+(kind==='g'?'#3DDC97':'#000')+'" stop-opacity="'+(kind==='g'?'.55':'.45')+'"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>'+
+   '<ellipse class="'+(kind==='g'?'glow2':'')+'" cx="90" cy="143" rx="86" ry="50" fill="url(#sh'+kind+')" opacity=".6"/>';
+  const st=document.createElementNS(NS,'g');sv.appendChild(st);el.appendChild(sv);el._st=st;el._P=P;el._gid=gid;el._n=0;el._seed=kind==='g'?7:3}
+function rnd(el,i){const v=Math.sin((i+1)*12.9898+el._seed*78.233)*43758.5453;return v-Math.floor(v)}
+function pile(el,n){n=Math.max(1,Math.min(32,n));const st=el._st;
+  while(el._n>n){st.lastChild.remove();el._n--}
+  for(let i=el._n;i<n;i++){const s=SLOT[i%4],z=Math.floor(i/4)*FH,jx=(rnd(el,i)-.5)*5,jy=(rnd(el,i+40)-.5)*4;
+    const g=bundle(el._P,s[0]-FL+jx,s[1]-FW+jy,z,el._gid);g.classList.add('nb');g.style.animationDelay=((i-el._n)*45)+'ms';st.appendChild(g)}
+  el._n=n}
+function flyBill(el){const n=el._n;if(!n)return;const top=Math.floor((n-1)/4)*FH+FH,s=SLOT[(n-1)%4],P=el._P;
+  const w=document.createElementNS(NS,'g');w.classList.add('fl');w.style.setProperty('--tx',(40+Math.random()*70)+'px');w.style.setProperty('--ty',(-110-Math.random()*70)+'px');w.style.setProperty('--r',(Math.random()*160-40)+'deg');
+  const g=document.createElementNS(NS,'g');const x=s[0]-FL,y=s[1]-FW;poly(g,[ip(x,y,top),ip(x+FL,y,top),ip(x+FL,y+FW,top),ip(x,y+FW,top)],'url(#'+el._gid+')',{stroke:'rgba(255,255,255,.25)','stroke-width':'.8'});
+  w.appendChild(g);el._st.parentNode.appendChild(w);setTimeout(()=>w.remove(),2300)}
+pileInit($('pk1'),'no');pileInit($('pk2'),'g');
+const _calc=calc;calc=function(){_calc();const y=(+$('c1').value)*365+(+$('c2').value)*52+(+$('c3').value)*12;pile($('pk1'),Math.ceil(y/250000));pile($('pk2'),Math.ceil(y/3/250000));$('pb1').textContent=fm(y);$('pb2').textContent=fm(y/3)};
+/* billetes que se escapan volando de la pila de lo que se te va */
 let flyOn=false;new IntersectionObserver(es=>{flyOn=es[0].isIntersecting},{threshold:.3}).observe($('pk1'));
-if(!RM)setInterval(()=>{if(!flyOn||document.hidden)return;const p=$('pk1'),top=p.lastElementChild;if(!top)return;const f=top.cloneNode();f.classList.add('fly');p.appendChild(f);setTimeout(()=>f.remove(),1700)},1900);
+if(!RM)setInterval(()=>{if(flyOn&&!document.hidden)flyBill($('pk1'))},1100);
 /* monedas 3D de verdad en la portada */
 function gl(){if(RM||!window.THREE||innerWidth<960)return;const cv=$('gl');let r;try{r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){return}if(!r.getContext())return;
   document.documentElement.classList.add('gl');const mob=false,N=7;r.setPixelRatio(Math.min(devicePixelRatio,mob?1.5:2));
