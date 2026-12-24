@@ -217,12 +217,12 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 
 /* ---------- tarjeta que se da vuelta ---------- */
 .flip{perspective:1600px;margin-top:44px;max-width:780px;cursor:grab;-webkit-tap-highlight-color:transparent;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-.flip.drag .fc{transition:none}
-.fc{display:grid;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.3,1.25,.45,1)}
-.fc{transform:rotateY(var(--ry,0deg))}
-.face{grid-area:1/1;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:30px;padding:clamp(28px,4.5vw,48px);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
+
+.fc{display:grid;position:relative}
+
+.face{grid-area:1/1;border-radius:30px;padding:clamp(28px,4.5vw,48px);display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden}
 .face.no{background:var(--white);box-shadow:inset 0 0 0 1px var(--line),0 30px 60px -40px rgba(15,43,32,.5)}
-.face.si{background:linear-gradient(150deg,#12A06A,var(--green) 55%,#0A6B45);color:#fff;transform:rotateY(180deg);box-shadow:0 40px 70px -40px rgba(14,138,90,.8)}
+.face.si{background:linear-gradient(150deg,#12A06A,var(--green) 55%,#0A6B45);color:#fff;visibility:hidden;box-shadow:0 40px 70px -40px rgba(14,138,90,.8)}
 .face.si::after{content:'';position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 50%,transparent 60%);transform:translateX(-60%);transition:transform 1.4s .4s}
 .flip.on .face.si::after{transform:translateX(60%)}
 .fk{align-self:flex-start;font:700 13px var(--body);padding:6px 12px;border-radius:99px;background:var(--paper2);color:var(--ink2)}
@@ -300,8 +300,8 @@ html.gl .coins{display:none}
 .t3{transform-origin:50% 0;will-change:transform}
 .tl{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .2s ease-out,box-shadow .3s}
 .tl::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.45),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
-.tl:hover::after{opacity:1}
-.tl:hover{box-shadow:0 30px 50px -30px rgba(15,43,32,.55)}
+@media (hover:hover){.tl:hover::after{opacity:1}
+.tl:hover{box-shadow:0 30px 50px -30px rgba(15,43,32,.55)}}
 .lk.on .e{animation:flip .9s cubic-bezier(.3,1.4,.5,1)}
 @keyframes flip{from{transform:perspective(300px) rotateY(-180deg) scale(.6)}to{transform:perspective(300px) rotateY(0) scale(1)}}
 .story .w{perspective:1400px}
@@ -322,7 +322,7 @@ html.gl .coins{display:none}
 @keyframes bfly{to{transform:translate(90px,calc(var(--i)*-5px - 230px)) rotateX(20deg) rotateZ(140deg) rotateY(60deg);opacity:0}}
 .stk b{font:800 18px var(--disp);color:var(--paper);font-variant-numeric:tabular-nums}
 .stk small{color:#B8C9BF;font-size:13px;margin-top:-8px}
-@media (hover:none){.tl{transform:none}}
+@media (hover:none){.tl{transform:none}.tl::after{display:none}.ft2{transform-style:flat}.ft2 .ic,.ft2 h3,.ft2 p{transform:none}}
 /* aparecer al entrar en pantalla (con scroll-driven animations si el navegador las tiene) */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .8s cubic-bezier(.2,.9,.3,1)}
 .rv.in{opacity:1;transform:none}
@@ -495,7 +495,7 @@ html.gl .coins{display:none}
 <section><div class="w">
  <h2 class="rv">Mismo sueldo. Otro fin de mes.</h2>
  <p class="sub rv">Deslizá la tarjeta para darla vuelta.</p>
- <div class="flip t3" id="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Dar vuelta la tarjeta: sin Vueltos y con Vueltos">
+ <div class="flip" id="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Dar vuelta la tarjeta: sin Vueltos y con Vueltos">
   <div class="fc">
    <div class="face no"><span class="fk">Sin Vueltos</span><h3>Llegás a fin de mes preguntándote en qué se fue.</h3><ul><li>Cuotas que te enterás en el resumen</li><li>Suscripciones que ni usás</li><li>Pesos quietos perdiendo valor</li></ul><span class="fh">Deslizá para ver con Vueltos</span></div>
    <div class="face si"><span class="fk">Con Vueltos</span><h3>Sabés a dónde va cada peso.</h3><ul><li>Ves hoy lo que pagás el mes que viene</li><li>Cortás lo que no usás</li><li>Tu plata recuperada, rindiendo</li></ul><span class="fh">Deslizá para volver</span></div>
@@ -586,16 +586,25 @@ function calc(){const a=+$('c1').value,b=+$('c2').value,c=+$('c3').value;
 ['c1','c2','c3'].forEach(i=>$(i).addEventListener('input',()=>calc()));
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){calc();o.disconnect()}},{threshold:.3}).observe($('calculadora'));
 
-/* antes y después: se da vuelta deslizando con el dedo (o tocando) */
-const flip=$('flip'),fc=flip.querySelector('.fc');let ang=0,sx=0,sy=0,dx=0,dragging=false,moved=false;
-function setA(a,anim){ang=a;flip.classList.toggle('drag',!anim);fc.style.setProperty('--ry',a+'deg');const on=Math.round(a/180)%2!==0;flip.classList.toggle('on',on);flip.setAttribute('aria-pressed',on)}
-function doFlip(dir){setA(Math.round(ang/180)*180+(dir||1)*180,true)}
+/* antes y después: se da vuelta deslizando con el dedo (o tocando). El giro se dibuja cuadro a cuadro:
+   cada cara se muestra solo en su mitad del giro, así nada desaparece en Safari */
+const flip=$('flip'),fc=flip.querySelector('.fc'),fNo=fc.querySelector('.no'),fSi=fc.querySelector('.si');
+let ang=0,target=0,vel=0,raf=0,sx=0,sy=0,dx=0,dragging=false,moved=false;
+function draw(a){const k=((a%360)+360)%360,back=k>90&&k<270;
+  fc.style.transform='perspective(1400px) rotateY('+(back?a-180:a).toFixed(2)+'deg)';
+  fNo.style.visibility=back?'hidden':'visible';fSi.style.visibility=back?'visible':'hidden';
+  flip.classList.toggle('on',back);flip.setAttribute('aria-pressed',back)}
+function step(){const f=(target-ang)*.12;vel=(vel+f)*.72;ang+=vel;if(Math.abs(target-ang)<.3&&Math.abs(vel)<.3){ang=target;vel=0;draw(ang);raf=0;return}draw(ang);raf=requestAnimationFrame(step)}
+function go(t){target=t;if(RM){ang=t;draw(t);return}if(!raf)raf=requestAnimationFrame(step)}
+function setA(a){go(a)}
+function doFlip(dir){go(Math.round(target/180)*180+(dir||1)*180)}
+draw(0);
 flip.addEventListener('pointerdown',e=>{dragging=true;moved=false;sx=e.clientX;sy=e.clientY;dx=0});
 flip.addEventListener('pointermove',e=>{if(!dragging)return;dx=e.clientX-sx;const dy=e.clientY-sy;
   if(!moved){if(Math.abs(dy)>Math.abs(dx)&&Math.abs(dy)>8){dragging=false;return}if(Math.abs(dx)<8)return;moved=true;try{flip.setPointerCapture(e.pointerId)}catch(_){} }
-  const base=Math.round(ang/180)*180;fc.style.setProperty('--ry',(base+dx*.6)+'deg');flip.classList.add('drag')});
-function endDrag(){if(!dragging)return;dragging=false;if(!moved)return;flip.classList.remove('drag');
-  if(Math.abs(dx)>45)doFlip(dx>0?1:-1);else setA(Math.round(ang/180)*180,true)}
+  if(raf){cancelAnimationFrame(raf);raf=0}const base=Math.round(target/180)*180;ang=base+Math.max(-170,Math.min(170,dx*.7));vel=0;draw(ang)});
+function endDrag(){if(!dragging)return;dragging=false;if(!moved)return;const base=Math.round(target/180)*180;
+  if(Math.abs(dx)>45)go(base+(dx>0?180:-180));else go(base)}
 flip.addEventListener('pointerup',endDrag);flip.addEventListener('pointercancel',endDrag);
 flip.addEventListener('click',e=>{if(moved){moved=false;return}doFlip(1)});
 flip.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();doFlip(1)}else if(e.key==='ArrowLeft'){e.preventDefault();doFlip(-1)}});
