@@ -125,6 +125,30 @@ body.hide .money{filter:blur(9px)}
 
 </style>
 <style>
+
+/* v28 · barra siempre arriba y opaca */
+.dock,html[data-skin] .dock{z-index:15;background:color-mix(in srgb,var(--card) 93%,transparent)!important;-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+@media (max-width:899px){.dock{transform:translateX(-50%) translateZ(0)}}
+/* v28 · tarjeta principal en 3D de verdad: columnas con volumen, capas a distinta profundidad, se mece sola */
+.hero .days{gap:4px;margin-right:3px}
+.hero .days span{position:relative;border-radius:2px 2px 0 0;background:linear-gradient(180deg,color-mix(in srgb,var(--hero-acc) 100%,#fff 18%),var(--hero-acc) 40%,color-mix(in srgb,var(--hero-acc) 70%,#000))}
+.hero .days span::before{content:'';position:absolute;left:0;right:0;top:-3px;height:3px;background:color-mix(in srgb,var(--hero-acc) 60%,#fff);transform:skewX(-45deg);transform-origin:0 100%;border-radius:1px}
+.hero .days span::after{content:'';position:absolute;top:0;bottom:0;right:-3px;width:3px;background:color-mix(in srgb,var(--hero-acc) 55%,#000);transform:skewY(-45deg);transform-origin:0 0}
+.hero .days span.grow3{animation:col3 .7s cubic-bezier(.2,1.3,.4,1) both;animation-delay:calc(var(--i)*18ms);transform-origin:50% 100%}
+@keyframes col3{from{transform:scaleY(0)}to{transform:none}}
+.hero .big,.hero .lbl,.hero .days,.hero .axis{transition:transform .25s ease-out;will-change:transform}
+.hero .big{transform:translate3d(calc(var(--tx,0)*10px),calc(var(--ty,0)*7px),0);text-shadow:0 10px 24px rgba(0,0,0,.35)}
+.hero .lbl{transform:translate3d(calc(var(--tx,0)*7px),calc(var(--ty,0)*5px),0)}
+.hero .days,.hero .axis{transform:translate3d(calc(var(--tx,0)*4px),calc(var(--ty,0)*3px),0)}
+.hero.idle{animation:hsway 7s ease-in-out infinite}
+@keyframes hsway{0%,100%{--tx:-.6;--ty:.2;transform:perspective(1000px) rotateX(2deg) rotateY(-5deg)}50%{--tx:.6;--ty:-.2;transform:perspective(1000px) rotateX(-2deg) rotateY(5deg)}}
+@property --tx{syntax:'<number>';inherits:true;initial-value:0}@property --ty{syntax:'<number>';inherits:true;initial-value:0}
+.hero.idle .big,.hero.idle .lbl,.hero.idle .days,.hero.idle .axis{transition:none}
+.h3d{position:absolute;top:14px;right:14px;z-index:3;font:700 12px var(--body);padding:6px 10px;border-radius:99px;border:0;color:var(--hero-ink);background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* v28 · bloques que entran en 3D cuando aparecen al bajar */
+.blk.pre3d{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(36px) scale(.97);transform-origin:50% 0}
+.blk.in3d{opacity:1;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.1,.3,1)}
+@media (prefers-reduced-motion:reduce){.hero.idle{animation:none}.hero .days span.grow3{animation:none}.blk.pre3d{opacity:1;transform:none}}
 /* v27 · repaso de diseño: aire entre bloques, profundidad y botones que se notan */
 #view>.blk+.blk{margin-top:14px}#view>.blk+.blk>h2{margin-top:22px}
 .card,.fuga,.grow,.wk,.tool2,.bento>*,.fsum{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 16px 30px -24px rgba(5,20,14,.55)}
@@ -133,7 +157,7 @@ body.hide .money{filter:blur(9px)}
 .tool2{padding:16px 14px 14px;gap:5px;border-radius:22px;min-height:128px;transition:transform .15s ease,box-shadow .2s}
 html .tool2 .ico,html[data-skin] .tool2 .ico{width:42px;height:42px;border-radius:14px;margin-bottom:8px;border:0;background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 78%,#fff),var(--acc));color:var(--acc-ink);box-shadow:0 10px 18px -10px var(--acc),inset 0 1px 0 rgba(255,255,255,.35)}
 .tool2 .ico svg{width:21px;height:21px}.tool2 b{font-size:14.5px}
-.tool2:active,.bento>[data-act]:active{transform:perspective(600px) rotateX(5deg) scale(.97)}
+.tool2:active,.bento>[data-act]:active{transform:scale(.97)}
 .btn{padding:10px 16px;transition:transform .12s ease,box-shadow .2s,background-color .2s;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 8px 16px -10px rgba(0,0,0,.5)}
 .btn:active{transform:scale(.95)}
 .btn.acc{background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 22px -12px var(--acc)}
@@ -964,16 +988,33 @@ function appFx(){if(RMO)return;const h=$('.hero');if(!h)return;
     const st=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,4);big.textContent=pre+Math.round(to*e).toLocaleString('es-AR')+suf;if(k<1&&big.isConnected)requestAnimationFrame(st);else big.textContent=txt};requestAnimationFrame(st)}
     document.querySelectorAll('#view .blk').forEach((b,i)=>{b.style.setProperty('--n',Math.min(i,8));b.classList.remove('blkin');void b.offsetWidth;b.classList.add('blkin')})}
   if(!h.querySelector('.hsheen')){const sp=document.createElement('i');sp.className='hsheen';h.prepend(sp)}
-  if(!h._fx){h._fx=1;h.addEventListener('click',()=>{if(!GYRO.on)gyroAsk()},{once:false});const mv=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--hrx',(-y*9).toFixed(1)+'deg');h.style.setProperty('--hry',(x*11).toFixed(1)+'deg');h.style.setProperty('--hgx',(x+.5)*100+'%');h.style.setProperty('--hgy',(y+.5)*100+'%');h.style.setProperty('--hsp',(55-x*40)+'%')};
-    h.addEventListener('pointermove',mv);h.addEventListener('pointerleave',()=>{h.style.setProperty('--hrx','0deg');h.style.setProperty('--hry','0deg')});h.addEventListener('pointerup',()=>{h.style.setProperty('--hrx','0deg');h.style.setProperty('--hry','0deg')})}}
+  if(!h._fx){h._fx=1;h.addEventListener('click',()=>{if(!GYRO.on)gyroAsk()},{once:false});const mv=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--hrx',(-y*9).toFixed(1)+'deg');h.style.setProperty('--hry',(x*11).toFixed(1)+'deg');h.style.setProperty('--hgx',(x+.5)*100+'%');h.style.setProperty('--hgy',(y+.5)*100+'%');h.style.setProperty('--hsp',(55-x*40)+'%');h.style.setProperty('--tx',(x*2).toFixed(2));h.style.setProperty('--ty',(y*2).toFixed(2));heroWake()};
+    h.addEventListener('pointermove',mv);h.addEventListener('pointerleave',heroRest);h.addEventListener('pointerup',heroRest)}
+  hero3dExtras(h)}
 
+
+/* v28 · la tarjeta principal se mece sola hasta que la tocás o movés el celu */
+let heroT=0;
+function heroWake(keep){const h=$('.hero');if(!h)return;h.classList.remove('idle');clearTimeout(heroT);if(!keep||!GYRO.live)heroT=setTimeout(heroRest,keep?4000:1800)}
+function heroRest(){const h=$('.hero');if(!h)return;['--hrx','--hry'].forEach(k=>h.style.setProperty(k,'0deg'));['--tx','--ty'].forEach(k=>h.style.setProperty(k,'0'));if(!RMO&&!GYRO.live)setTimeout(()=>{if(!GYRO.live&&h.isConnected)h.classList.add('idle')},300)}
+function hero3dExtras(h){if(RMO)return;
+  if(!GYRO.live&&!h.classList.contains('idle'))h.classList.add('idle');
+  const D=window.DeviceOrientationEvent,needs=D&&typeof D.requestPermission==='function';
+  if(needs&&!GYRO.live&&gyroOk()&&!h.querySelector('.h3d')){const b=document.createElement('button');b.type='button';b.className='h3d';b.textContent='✨ Activar 3D';b.setAttribute('aria-label','Activar movimiento 3D de la tarjeta');
+    b.addEventListener('click',e=>{e.stopPropagation();D.requestPermission().then(r=>{localStorage.setItem(LS+'.gyroAsk','1');if(r==='granted'){gyroStart();b.remove();h.classList.remove('idle')}else toast('Se activa en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})});h.appendChild(b)}
+  if(S.colKey!==S.month){S.colKey=S.month;h.querySelectorAll('.days span').forEach(x=>x.classList.add('grow3'))}}
+/* v28 · los bloques de más abajo entran en 3D cuando llegás a ellos */
+let IO3=null;
+function blocks3d(){if(RMO||!('IntersectionObserver' in window))return;if(IO3)IO3.disconnect();const vh=innerHeight;
+  IO3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;IO3.unobserve(b);b.classList.add('in3d');setTimeout(()=>b.classList.remove('pre3d','in3d'),800)}}),{rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('#view>.blk').forEach(b=>{if(b.getBoundingClientRect().top>vh*.92){b.classList.add('pre3d');IO3.observe(b)}})}
 /* v26 · tarjeta de vidrio que se mueve con el celu */
 let GYRO={on:false,b0:null,raf:0,v:null};
 function gyroOk(){return C().gyro!==false}
 function gyroStart(){if(GYRO.on||RMO||!gyroOk()||!('DeviceOrientationEvent' in window))return;GYRO.on=true;GYRO.b0=null;
-  addEventListener('deviceorientation',e=>{if(e.beta==null)return;if(GYRO.b0==null)GYRO.b0=e.beta;GYRO.b0+=(e.beta-GYRO.b0)*.01;GYRO.v=[e.beta-GYRO.b0,e.gamma||0];if(!GYRO.raf)GYRO.raf=requestAnimationFrame(gyroDraw)})}
+  addEventListener('deviceorientation',e=>{if(e.beta==null)return;GYRO.live=true;if(GYRO.b0==null)GYRO.b0=e.beta;GYRO.b0+=(e.beta-GYRO.b0)*.01;GYRO.v=[e.beta-GYRO.b0,e.gamma||0];if(!GYRO.raf)GYRO.raf=requestAnimationFrame(gyroDraw)})}
 function gyroDraw(){GYRO.raf=0;const v=GYRO.v;if(!v||!gyroOk())return;const cl=(x,m)=>Math.max(-m,Math.min(m,x)),rx=cl(-v[0]*.35,8),ry=cl(v[1]*.4,10);
-  const h=$('.hero');if(h){h.style.setProperty('--hrx',rx.toFixed(1)+'deg');h.style.setProperty('--hry',ry.toFixed(1)+'deg');h.style.setProperty('--hgx',(50+ry*5)+'%');h.style.setProperty('--hgy',(30-rx*5)+'%');h.style.setProperty('--hsp',(55-ry*4)+'%')}
+  const h=$('.hero');if(h){heroWake(true);h.style.setProperty('--tx',(ry/6).toFixed(2));h.style.setProperty('--ty',(-rx/6).toFixed(2));h.style.setProperty('--hrx',rx.toFixed(1)+'deg');h.style.setProperty('--hry',ry.toFixed(1)+'deg');h.style.setProperty('--hgx',(50+ry*5)+'%');h.style.setProperty('--hgy',(30-rx*5)+'%');h.style.setProperty('--hsp',(55-ry*4)+'%')}
   const pc=document.querySelector('.pcard .pin');if(pc&&!pc._drag){pc.parentNode.style.setProperty('--psp',(60-ry*4)+'%')}}
 function gyroAsk(force){const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){if(!force&&localStorage.getItem(LS+'.gyroAsk'))return;localStorage.setItem(LS+'.gyroAsk','1');D.requestPermission().then(r=>{if(r==='granted')gyroStart();else if(force)toast('Activalo en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})}else gyroStart()}
 if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))setTimeout(gyroStart,800);
@@ -1023,7 +1064,7 @@ function morphIn(sh){if(RMO||!SRCR||Date.now()-SRCR.t>700||!sh.animate){SRCR=nul
   sh.style.animation='none';const dx=r.left-s.left,dy=r.top-s.top,kx=r.width/s.width,ky=r.height/s.height;
   const a=sh.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+kx+','+ky+')',borderRadius:'22px',opacity:.85},{transformOrigin:'0 0',transform:'none',opacity:1}],{duration:430,easing:'cubic-bezier(.2,.9,.25,1)'});
   [...sh.children].forEach(c=>c.animate&&c.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],{duration:430,easing:'ease-out'}));
-  a.onfinish=()=>{sh.style.animation=''}}
+  a.onfinish=()=>{sh.dataset.morph='1'}}
 function coinBurst(){if(RMO)return;const b=document.querySelector('[data-act=add]'),r=b?b.getBoundingClientRect():{left:innerWidth/2,top:innerHeight-60,width:0,height:0},cx=r.left+r.width/2,cy=r.top+r.height/2;
   for(let i=0;i<12;i++){const c=document.createElement('i');c.className='cburst';const a=-Math.PI/2+(Math.random()-.5)*1.9,d=90+Math.random()*130;c.style.left=cx+'px';c.style.top=cy+'px';c.style.setProperty('--tx',Math.cos(a)*d+'px');c.style.setProperty('--ty',Math.sin(a)*d+'px');c.style.setProperty('--rz',(Math.random()*720-360)+'deg');c.style.animationDelay=(i*18)+'ms';document.body.appendChild(c);setTimeout(()=>c.remove(),1300)}
   if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}}
@@ -1120,7 +1161,7 @@ function weekHTML(){if(S.demo)return'';const td=today(),dow=(pD(td).getDay()+6)%
 function fijosPend(st){if(!st.isCur||S.demo)return[];const prev=shiftM(st.mo,-1),k=m=>m.cat+'|'+(m.note||'').toLowerCase(),have=new Set(S.movs.filter(m=>ym(m.d)===st.mo).map(k));
   return S.movs.filter(m=>(m.t==='g'||m.t==='i')&&m.fijo&&ym(m.d)===prev&&!have.has(k(m)))}
 const V={};
-V.inicio=()=>{setTimeout(appFx,0);setTimeout(checkCeleb,900);if(S.fqAsk&&!C().fq&&$('#veil').hidden){S.fqAsk=false;S.fqPend=true;setTimeout(openFq,500)}else if(S.instAsk&&!S.fqAsk&&!S.fqPend&&!S.payPend&&$('#veil').hidden){S.instAsk=false;if(!envInfo().solo)setTimeout(openInstall,500)}const st=stats(S.mo=S.month),mx=Math.max(1,...st.byDay),nm=mName(st.mo);
+V.inicio=()=>{setTimeout(appFx,0);setTimeout(blocks3d,30);setTimeout(checkCeleb,900);if(S.fqAsk&&!C().fq&&$('#veil').hidden){S.fqAsk=false;S.fqPend=true;setTimeout(openFq,500)}else if(S.instAsk&&!S.fqAsk&&!S.fqPend&&!S.payPend&&$('#veil').hidden){S.instAsk=false;if(!envInfo().solo)setTimeout(openInstall,500)}const st=stats(S.mo=S.month),mx=Math.max(1,...st.byDay),nm=mName(st.mo);
   const bars=st.byDay.map((v,i)=>'<span class="'+(i+1>st.dayN&&!v?'f':!v?'z':'')+(st.isCur&&i+1===st.dayN?' t':'')+'" style="--i:'+i+';height:'+Math.max(5,Math.sqrt(v/mx)*100).toFixed(0)+'%" data-tip="'+esc((i+1)+' de '+nm+' · '+fmt(v))+'"></span>').join('');
   let msg='';
   if(st.B>0){const p=Math.min(100,st.total/st.B*100);msg='<div class="bud"><i style="width:'+p.toFixed(1)+'%"></i></div><p>';
@@ -1228,14 +1269,14 @@ V.ajustes=()=>{const c=S.cfg,pend=Object.keys(store.dirty).length,st=!API?(FB&&F
   +blk('Avisos por mail','<div class="field"><label for="s-mf">Gastos fijos por vencer<small>un mail el día anterior</small></label><input type="checkbox" id="s-mf" class="sw"'+(c.mailFijos!==false?' checked':'')+'></div><div class="field"><label for="s-ms">Resumen semanal<small>los lunes a la mañana</small></label><input type="checkbox" id="s-ms" class="sw"'+(c.mailSemana!==false?' checked':'')+'></div>')
   +blk('Movimiento','<p class="mute" style="margin:0 0 10px;font-size:13px">La tarjeta principal se inclina apenas cuando movés el celu, como si fuera de vidrio.</p><button class="btn'+(C().gyro===false?' ghost':'')+'" data-act="gyro">'+(C().gyro===false?'Activar movimiento':'Movimiento activado')+'</button>')
   +blk('Apariencia','<div class="themes">'+Object.keys(THX).map(k=>{const L=palette(k,isDark()),lock=!THX[k].free&&!(API?c.pro:can('temas'));return'<button class="th'+(themeKey()===k?' on':'')+(lock?' lock':'')+'" data-act="theme" data-id="'+k+'"><i style="background:'+(L.metal&&L.metal.indexOf('gradient')>0?L.metal:L.acc)+'"></i><i style="background:'+L.hero+'"></i><i style="background:'+L.bg+';border:1px solid var(--line)"></i><span>'+THX[k].n+(THX[k].free?'':' <em>'+(lock?'🔒 ':'')+'Premium</em>')+'</span></button>'}).join('')+'</div><div class="seg" style="grid-template-columns:1fr 1fr 1fr;margin:14px 0 0">'+[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(m=>'<button data-act="mode" data-id="'+m[0]+'" class="'+((c.mode||'auto')===m[0]?'on':'')+'">'+m[1]+'</button>').join('')+'</div>')
-  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 27.</p>')
+  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 28.</p>')
   +blk('Categorías','<p class="mute" style="margin:0 0 6px;font-size:12.5px">Tocá el ícono para cambiar ícono, color y subcategorías. El tope del mes va en pesos.</p>'
   +c.cats.map((k,i)=>'<div class="cedit" data-i="'+i+'"><button class="ico" style="--c:'+esc(PAL[k.k]||PAL[9])+'" data-act="cpick" data-id="'+i+'" aria-label="Cambiar ícono y color de '+esc(k.n)+'">'+ic(k.i)+'</button><input class="in" id="c-n-'+i+'" data-f="n" value="'+esc(k.n)+'" aria-label="Nombre"><input class="in num" id="c-b-'+i+'" data-f="b" inputmode="numeric" value="'+esc(nf(k.b))+'" placeholder="Tope" aria-label="Tope mensual"><button class="btn danger" data-act="cdel" data-id="'+i+'" aria-label="Borrar '+esc(k.n)+'" style="padding:6px">✕</button></div>').join('')
   +'<button class="btn ghost" data-act="cadd" style="margin-top:10px">Agregar categoría</button>','full')
   +blk('Traer tus datos de otra app','<p class="mute" style="margin:0 0 10px;font-size:13px">Exportá tus movimientos desde la app que usabas (Money Manager, Monefy, Spendee, Wallet, Fintonic, una planilla de Excel o Google Sheets) y elegí el archivo. Vueltos reconoce las columnas solo y acomoda las categorías.</p><button class="btn" data-act="impfile">Elegir archivo CSV o Excel</button>'+(IMP?impHTML():''))
   +blk('Borrar todo','<p class="mute" style="margin:0 0 10px;font-size:13px">Borra todos tus movimientos, cuentas, metas, fotos y ajustes, en este dispositivo y en tu planilla. No se puede deshacer.'+(S.movs.some(m=>m.pay==='negocio')?' Los retiros que iCenter ya registró quedan en iCenter.':'')+'</p><button class="btn danger" data-act="wipe">Borrar todos mis datos</button>')
   +blk('Ayuda',[['¿Cómo cargo un gasto rápido?','Tocá + y escribí o dictá como lo decís: “ayer 500 en Panísimo”. La app completa el monto, la fecha, el lugar y la categoría.'],['¿Cómo escaneo un ticket?','Tocá + y después el botón del ticket, al lado del micrófono. Sacale la foto derecha y con luz: se completan el total, la fecha, el lugar y los productos.'],['¿Cómo sé si algo subió de precio?','Cuando cargás lo mismo en el mismo lugar, la app te avisa si subió o bajó. En Análisis está la lista de precios que cambiaron.'],['¿Cómo anoto lo que me deben?','Al cargar un gasto, tocá “Pagué también por otros” y elegí a las personas. Desde Amigos les pedís la plata por WhatsApp.'],['¿Mis datos dónde quedan?','En tu planilla de Google y en este dispositivo. Podés descargarlos cuando quieras desde Tus datos.']].map(q=>'<details class="faq"><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>').join(''),'full')
-  +blk('Acerca de Vueltos','<div class="about">'+$('.brand .mk').outerHTML+'<div><b>Vueltos</b><br><span class="mute" style="font-size:13px" data-act="vtap">Versión 27 · Hecho en San Juan, Argentina</span></div></div><div class="chips"><a class="btn ghost" href="https://instagram.com/vueltos.app" target="_blank" rel="noopener">Instagram @vueltos.app</a><button class="btn ghost" data-act="share">Recomendar a un amigo</button></div><p class="mute" style="font-size:13px;margin-top:12px"><a href="web/terminos.html" target="_blank" rel="noopener">Términos</a> · <a href="web/privacidad.html" target="_blank" rel="noopener">Privacidad</a> · <a href="mailto:vueltosapp@gmail.com">vueltosapp@gmail.com</a></p>','full')};
+  +blk('Acerca de Vueltos','<div class="about">'+$('.brand .mk').outerHTML+'<div><b>Vueltos</b><br><span class="mute" style="font-size:13px" data-act="vtap">Versión 28 · Hecho en San Juan, Argentina</span></div></div><div class="chips"><a class="btn ghost" href="https://instagram.com/vueltos.app" target="_blank" rel="noopener">Instagram @vueltos.app</a><button class="btn ghost" data-act="share">Recomendar a un amigo</button></div><p class="mute" style="font-size:13px;margin-top:12px"><a href="web/terminos.html" target="_blank" rel="noopener">Términos</a> · <a href="web/privacidad.html" target="_blank" rel="noopener">Privacidad</a> · <a href="mailto:vueltosapp@gmail.com">vueltosapp@gmail.com</a></p>','full')};
 function drawPick(){const k=S.cfg.cats[P];if(!k)return closeSheet();
   $('#sheet').innerHTML='<div class="grab"></div><h3 style="margin-top:4px">Ícono de '+esc(k.n)+'</h3><div class="pick">'+Object.keys(ICONS).filter(x=>x!=='income'&&x!=='swap'&&x!=='users').map(x=>'<button type="button" class="'+(k.i===x?'on':'')+'" data-act="pi" data-id="'+x+'" aria-label="'+x+'">'+ic(x)+'</button>').join('')+'</div><h3>Subcategorías</h3><div class="chips">'+(k.subs||[]).map((x,i)=>'<button type="button" class="chip" data-act="psubx" data-id="'+i+'" aria-label="Quitar '+esc(x)+'">'+esc(x)+' ✕</button>').join('')+'</div><div class="row2" style="margin-top:8px"><input class="in" id="p-sub" placeholder="Nueva subcategoría" aria-label="Nueva subcategoría"><button type="button" class="btn" data-act="psubadd">Sumar</button></div><h3>Color</h3><div class="pick col" style="grid-template-columns:repeat(10,1fr)">'+PAL.map((c,i)=>'<button type="button" class="'+(k.k===i?'on':'')+'" style="--c:'+c+'" data-act="pk" data-id="'+i+'" aria-label="Color '+(i+1)+'"></button>').join('')+'</div><div class="acts"><button type="button" class="btn acc" data-act="close">Listo</button></div>'}
 function setCat(i,p){const cats=S.cfg.cats.map(c=>({...c}));if(!cats[i])return;Object.assign(cats[i],p);patchCfg({cats})}
@@ -1272,7 +1313,7 @@ function openSheet(m,t){P=null;G=null;PS=null;SH=null;J=null;const A=accts();
 let closeT=0;
 function lockBody(){const b=document.body;if(b.classList.contains('lock'))return;const y=window.scrollY||0;b.dataset.y=y;b.style.top=-y+'px';b.classList.add('lock')}
 function unlockBody(){const b=document.body;if(!b.classList.contains('lock'))return;const y=+b.dataset.y||0;b.classList.remove('lock');b.style.top='';window.scrollTo(0,y)}
-function showSheet(){clearTimeout(closeT);const v=$('#veil'),sh=$('#sheet'),was=v.hidden;v.classList.remove('out');sh.style.transform='';sh.scrollTop=0;v.hidden=false;lockBody();if(was)morphIn(sh);else SRCR=null}
+function showSheet(){clearTimeout(closeT);const v=$('#veil'),sh=$('#sheet'),was=v.hidden;v.classList.remove('out');sh.style.transform='';sh.scrollTop=0;if(was){sh.style.animation='';delete sh.dataset.morph}v.hidden=false;lockBody();if(was)morphIn(sh);else SRCR=null}
 function closeSheet(){if(S.instAsk||S.fqAsk)setTimeout(()=>{if($('#veil').hidden&&S.tab==='inicio')render(true)},480);const v=$('#veil');D=null;P=null;G=null;J=null;PS=null;SH=null;OB=null;if(REC){try{REC.abort()}catch(e){}REC=null}if(RECM){RECM._x=1;try{RECM.stop()}catch(e){}}if(!LK)unlockBody();if(v.hidden||v.classList.contains('out'))return;const a=document.activeElement;if(a&&a.blur&&v.contains(a))a.blur();
   v.classList.add('out');clearTimeout(closeT);closeT=setTimeout(()=>{v.hidden=true;v.classList.remove('out');$('#sheet').style.transform=''},220)}
 function enter(){const v=$('#view');v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter')}
