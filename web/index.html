@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://franarnauu.github.io/vueltos-app/web/og.jpg">
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
-<script>if(innerWidth>=960)document.write('<script src="three.min.js" defer><\/script>')</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Onest:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .nav .btn{min-height:44px;padding:0 20px;font-size:15px}
 
 /* ---------- hero ---------- */
-.hero{padding:120px 0 40px;min-height:min(100svh,900px);display:flex;align-items:center;overflow:clip}
+.hero{padding:130px 0 80px;min-height:0;display:flex;align-items:center;overflow:clip}
 .hero .w{position:relative}
 .hero h1{font-size:clamp(54px,10vw,136px);max-width:none;font-weight:800;letter-spacing:-.05em;line-height:.9;position:relative;z-index:1}
 .hero h1 .l2{display:block;color:var(--green)}
@@ -124,6 +124,18 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .drain i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--mint),var(--ink));border-radius:99px;transition:width .6s cubic-bezier(.3,1,.4,1)}
 .meter small{display:block;margin-top:10px;color:var(--ink2);font-size:14px}
 .rows{padding-top:10px}
+.meter{background:var(--white);border-radius:30px;padding:clamp(26px,3vw,38px);box-shadow:inset 0 0 0 1px var(--line),0 40px 60px -48px rgba(15,43,32,.55)}
+.perday{margin-top:12px;color:var(--ink2);font-size:16px}.perday b{color:var(--leak);font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:3px;margin-top:18px;height:16px;border-radius:99px;background:var(--paper2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.seg i{display:block;height:100%;width:var(--w,0%);background:var(--c);transition:width .7s cubic-bezier(.3,1,.4,1)}
+.lgd{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13.5px;color:var(--ink2);font-weight:600}
+.lgd li{display:flex;align-items:center;gap:6px}.lgd li::before{content:'';width:10px;height:10px;border-radius:3px;background:var(--c)}
+.lk .e{box-shadow:0 10px 24px -14px rgba(15,43,32,.4),inset 0 -4px 0 var(--c,transparent)}
+.lk{opacity:.4}
+.lk-x{grid-template-columns:1fr;border-top:0;margin-top:14px;padding:26px 28px;border-radius:26px;background:var(--ink);color:var(--paper)}
+.lk-x .e{display:none}.lk-x p{color:#B8C9BF}.lk-x h3{color:#fff}
+@media (max-width:860px){.meter{border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--paper) 92%,transparent)}.perday,.lgd{display:none}.seg{height:8px;margin-top:8px}}
+
 .lk{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:34px 0;border-top:1px solid var(--line);opacity:.25;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1)}
 .lk.on{opacity:1;transform:none}
 .lk .e{width:64px;height:64px;border-radius:20px;background:var(--white);display:grid;place-items:center;font-size:32px;box-shadow:0 10px 24px -14px rgba(15,43,32,.4)}
@@ -194,10 +206,11 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .ft2.big .ic,.ft2.dk .ic{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .ft2 h3{margin-top:0;padding-top:18px;font-size:19px}
 .ft2 p{color:var(--ink2);font-size:15px;margin-top:6px}
-.ft2.big{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#12A06A,var(--green) 60%,#0A6B45);color:#fff}
+.ft2.big{grid-column:span 2;background:linear-gradient(150deg,#12A06A,var(--green) 60%,#0A6B45);color:#fff}
 .ft2.big h3{font-size:28px}.ft2.big p{font-size:17px}
 .ft2.big p{color:rgba(255,255,255,.88)}
 .ft2.dk{grid-column:span 2;background:var(--ink);color:var(--paper)}
+@media (min-width:861px){.feat>.ft2:nth-last-child(-n+2){grid-column:span 2}}
 .ft2.dk p{color:#B8C9BF}
 
 /* ---------- antes / después (deslizador) ---------- */
@@ -296,6 +309,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .faq p{padding:0 0 24px;color:var(--ink2)}
 
 /* ---------- cierre ---------- */
+.end .w{display:flex;flex-direction:column;align-items:center;text-align:center}.end h2{margin-inline:auto}.end p{margin-inline:auto}.end .ctas{justify-content:center}
 .end{background:radial-gradient(120% 90% at 85% 10%,#17352A,#0F2B20 55%,#0A1A13);color:var(--white);overflow:clip}
 .end .w{position:relative;z-index:1}
 .end h2{max-width:13ch;color:var(--white);font-size:clamp(42px,6.4vw,84px)}
@@ -317,10 +331,10 @@ footer a{text-decoration:none;font-weight:600}footer .fl{display:flex;gap:18px;f
 html.gl .coins{display:none}
 .glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(61,220,151,.25),transparent);left:var(--gx,60%);top:var(--gy,40%);translate:-50% -50%;pointer-events:none;z-index:0;transition:left .3s ease-out,top .3s ease-out}
 .t3{transform-origin:50% 0;will-change:transform}
-.tl{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .2s ease-out,box-shadow .3s}
+.tl{position:relative;transform:perspective(900px) translateY(var(--ly,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s}
 .tl::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.45),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
 @media (hover:hover){.tl:hover::after{opacity:1}
-.tl:hover{box-shadow:0 30px 50px -30px rgba(15,43,32,.55)}}
+.tl:hover{--ly:-10px;box-shadow:0 36px 56px -30px rgba(15,43,32,.6)}}
 .lk.on .e{animation:flip .9s cubic-bezier(.3,1.4,.5,1)}
 @keyframes flip{from{transform:perspective(300px) rotateY(-180deg) scale(.6)}to{transform:perspective(300px) rotateY(0) scale(1)}}
 .story .w{perspective:1400px}
@@ -402,14 +416,7 @@ html.gl .coins{display:none}
 
 <main>
 <section class="hero" id="hero">
- <canvas id="gl" aria-hidden="true"></canvas><div class="glow" aria-hidden="true"></div>
- <div class="coins" aria-hidden="true">
-  <span class="coin" style="--s:56px;left:46%;bottom:8%;--d:5.5s" data-p=".25"></span>
-  <span class="coin" style="--s:40px;left:44%;top:12%;--d:4.5s" data-p=".5"></span>
-  <span class="coin" style="--s:78px;right:3%;bottom:10%;--d:7s" data-p=".15"></span>
-  <span class="coin c-hide" style="--s:34px;left:2%;bottom:6%;--d:5s" data-p=".6"></span>
-  <span class="coin" style="--s:48px;right:30%;top:22%;--d:6.5s" data-p=".35"></span>
- </div>
+ <div class="glow" aria-hidden="true"></div>
  <div class="w">
   <div class="copy">
    <h1><span class="wd" style="animation-delay:.05s">Tu</span> <span class="wd" style="animation-delay:.12s">plata</span> <span class="wd" style="animation-delay:.19s">se</span> <span class="wd" style="animation-delay:.26s">va</span><span class="l2"><span class="wd" style="animation-delay:.4s">de</span> <span class="wd" style="animation-delay:.47s">a</span> <span class="wd" style="animation-delay:.54s">poquito.</span></span></h1>
@@ -451,14 +458,16 @@ html.gl .coins{display:none}
   <p class="sub">Se funde por las chicas que no anota. Bajá y mirá cómo suma.</p>
   <div class="k">Se te fue en el año</div>
   <div class="num" id="mnum">$0</div>
-  <div class="drain"><i id="mbar"></i></div>
+  <div class="perday" id="mday">Son <b>$0</b> por día, sin darte cuenta.</div>
+  <div class="seg" id="mseg"><i style="--c:#3DDC97"></i><i style="--c:#0E8A5A"></i><i style="--c:#0F2B20"></i></div>
+  <ul class="lgd"><li style="--c:#3DDC97">Antojos</li><li style="--c:#0E8A5A">Delivery</li><li style="--c:#0F2B20">Suscripciones</li></ul>
   <small>Ejemplo con números redondos. Los tuyos los ves en la app.</small>
  </div>
  <div class="rows">
-  <div class="lk" data-v="1095000"><span class="e" aria-hidden="true">☕</span><div><h3>Antojos de todos los días</h3><p>Kiosco, café, algo dulce. $3.000 por día no se sienten.</p><b>+$1.095.000<small>por año</small></b></div></div>
-  <div class="lk" data-v="1300000"><span class="e" aria-hidden="true">🛵</span><div><h3>Delivery</h3><p>$25.000 por semana entre pedidos y comer afuera.</p><b>+$1.300.000<small>por año</small></b></div></div>
-  <div class="lk" data-v="288000"><span class="e" aria-hidden="true">📺</span><div><h3>Suscripciones que no usás</h3><p>Tres de $8.000, debitadas en silencio.</p><b>+$288.000<small>por año</small></b></div></div>
-  <div class="lk" data-v="0"><span class="e" aria-hidden="true">💳</span><div><h3>Y encima, las cuotas</h3><p>Cada una parece chica, hasta que el resumen se lleva medio sueldo. Y la plata quieta pierde valor todos los meses.</p></div></div>
+  <div class="lk" data-v="1095000" style="--c:#3DDC97"><span class="e" aria-hidden="true">☕</span><div><h3>Antojos de todos los días</h3><p>Kiosco, café, algo dulce. $3.000 por día no se sienten.</p><b>+$1.095.000<small>por año</small></b></div></div>
+  <div class="lk" data-v="1300000" style="--c:#0E8A5A"><span class="e" aria-hidden="true">🛵</span><div><h3>Delivery</h3><p>$25.000 por semana entre pedidos y comer afuera.</p><b>+$1.300.000<small>por año</small></b></div></div>
+  <div class="lk" data-v="288000" style="--c:#0F2B20"><span class="e" aria-hidden="true">📺</span><div><h3>Suscripciones que no usás</h3><p>Tres de $8.000, debitadas en silencio.</p><b>+$288.000<small>por año</small></b></div></div>
+  <div class="lk lk-x" data-v="0"><span class="e" aria-hidden="true">💳</span><div><h3>Y encima, las cuotas</h3><p>Cada una parece chica, hasta que el resumen se lleva medio sueldo. Y la plata quieta pierde valor todos los meses.</p></div></div>
  </div>
 </div></section>
 
@@ -592,9 +601,9 @@ function onS(){const y=scrollY;nav.classList.toggle('sc',y>10);
 addEventListener('scroll',onS,{passive:true});
 
 /* fugas: cada fila que entra suma al contador */
-const rows=[...document.querySelectorAll('.lk')],mnum=$('mnum'),mbar=$('mbar'),TOT=2683000;let lastSum=-1;
+const rows=[...document.querySelectorAll('.lk')],mnum=$('mnum'),segs=[...document.querySelectorAll('#mseg i')],mday=document.querySelector('#mday b'),TOT=2683000;let lastSum=-1;
 function meter(){let s=0;const line=innerHeight*.62;rows.forEach(r=>{const on=r.getBoundingClientRect().top<line;r.classList.toggle('on',on);if(on)s+=+r.dataset.v});
-  if(s!==lastSum){lastSum=s;tween(mnum,s,800);mbar.style.setProperty('--p',(s/TOT*100)+'%')}}
+  if(s!==lastSum){lastSum=s;tween(mnum,s,800);tween(mday,Math.round(s/365),800);let k=0;rows.forEach(r=>{if(+r.dataset.v>0){const sg=segs[k++];if(sg)sg.style.setProperty('--w',r.classList.contains('on')?(+r.dataset.v/TOT*100)+'%':'0%')}})}}
 
 /* celular que cambia de pantalla con el scroll */
 const sto=$('como'),scs=[...document.querySelectorAll('.sc')],stp=[...document.querySelectorAll('#steps li')];let cur=0;
