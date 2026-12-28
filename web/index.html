@@ -124,6 +124,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .drain i{display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,var(--mint),var(--ink));border-radius:99px;transition:width .6s cubic-bezier(.3,1,.4,1)}
 .meter small{display:block;margin-top:10px;color:var(--ink2);font-size:14px}
 .rows{padding-top:10px}
+.meter .num{font-size:clamp(44px,4.6vw,72px);white-space:nowrap}
 .meter{background:var(--white);border-radius:30px;padding:clamp(26px,3vw,38px);box-shadow:inset 0 0 0 1px var(--line),0 40px 60px -48px rgba(15,43,32,.55)}
 .perday{margin-top:12px;color:var(--ink2);font-size:16px}.perday b{color:var(--leak);font-variant-numeric:tabular-nums}
 .seg{display:flex;gap:3px;margin-top:18px;height:16px;border-radius:99px;background:var(--paper2);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
@@ -133,7 +134,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .lk .e{box-shadow:0 10px 24px -14px rgba(15,43,32,.4),inset 0 -4px 0 var(--c,transparent)}
 .lk{opacity:.4}
 .lk-x{grid-template-columns:1fr;border-top:0;margin-top:14px;padding:26px 28px;border-radius:26px;background:var(--ink);color:var(--paper)}
-.lk-x .e{display:none}.lk-x p{color:#B8C9BF}.lk-x h3{color:#fff}
+.lk-x .e{display:none}.lk-x p{color:#D3E3DA}.lk-x h3{color:#fff}
 @media (max-width:860px){.meter{border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--paper) 92%,transparent)}.perday,.lgd{display:none}.seg{height:8px;margin-top:8px}}
 
 .lk{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:34px 0;border-top:1px solid var(--line);opacity:.25;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1)}
@@ -263,7 +264,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .revs.in .rv2 .st i{animation:starpop .55s cubic-bezier(.2,1.6,.4,1) forwards;animation-delay:calc(.45s + var(--k)*.09s)}
 .revs.in .rv2:nth-child(2) .st i{animation-delay:calc(.6s + var(--k)*.09s)}.revs.in .rv2:nth-child(3) .st i{animation-delay:calc(.75s + var(--k)*.09s)}
 @keyframes starpop{to{opacity:1;transform:none}}
-@media (hover:hover){.revs.in .rv2:hover{transform:translateY(-10px);box-shadow:inset 0 0 0 1px var(--line),0 34px 50px -30px rgba(15,43,32,.55);transition-delay:0s}.revs.in .rv2:nth-child(2):hover{box-shadow:0 34px 50px -26px rgba(14,138,90,.75)}}
+@media (hover:hover){.revs.in .rv2:hover{transform:translateY(-10px);box-shadow:inset 0 0 0 1px var(--line),0 34px 50px -30px rgba(15,43,32,.55);transition-delay:0s!important}.revs.in .rv2:nth-child(2):hover{box-shadow:0 34px 50px -26px rgba(14,138,90,.75)}}
 @media (prefers-reduced-motion:reduce){.rv2,.rv2 .st i{opacity:1!important;transform:none!important;animation:none!important}}
 
 /* ---------- planes ---------- */
@@ -333,6 +334,8 @@ html.gl .coins{display:none}
 .t3{transform-origin:50% 0;will-change:transform}
 .tl{position:relative;transform:perspective(900px) translateY(var(--ly,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s}
 .tl::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.45),transparent 45%);opacity:0;transition:opacity .3s;mix-blend-mode:soft-light}
+.tl.rv.in{transform:perspective(900px) translateY(var(--ly,0px)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0)}
+.tl.rv.done{transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s,opacity .7s}
 @media (hover:hover){.tl:hover::after{opacity:1}
 .tl:hover{--ly:-10px;box-shadow:0 36px 56px -30px rgba(15,43,32,.6)}}
 .lk.on .e{animation:flip .9s cubic-bezier(.3,1.4,.5,1)}
@@ -611,7 +614,7 @@ function story(){const r=sto.getBoundingClientRect(),p=Math.min(.999,Math.max(0,
 
 /* aparecer al entrar */
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){es[0].target.classList.add('in');o.disconnect()}},{threshold:.2}).observe(document.getElementById('revs'));
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.style.transitionDelay='';t.classList.add('done')},1100)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
 
 /* calculadora */
