@@ -134,7 +134,8 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .lk .e{box-shadow:0 10px 24px -14px rgba(15,43,32,.4),inset 0 -4px 0 var(--c,transparent)}
 .lk{opacity:.4}
 .lk-x{grid-template-columns:1fr;border-top:0;margin-top:14px;padding:26px 28px;border-radius:26px;background:var(--ink);color:var(--paper)}
-.lk-x .e{display:none}.lk-x p{color:#D3E3DA}.lk-x h3{color:#fff}
+.lk.lk-x .e{display:none}.lk.lk-x p{color:#D3E3DA}.lk.lk-x{opacity:1;transform:none;margin-top:0;grid-template-columns:1fr;padding:clamp(22px,3vw,32px) clamp(22px,3vw,34px);border-top:0;border-radius:26px}
+.leak-s .lkx-w{display:block;margin-top:clamp(20px,3vw,36px)}.lk-x h3{color:#fff}
 @media (max-width:860px){.meter{border-radius:0;box-shadow:none;background:color-mix(in srgb,var(--paper) 92%,transparent)}.perday,.lgd{display:none}.seg{height:8px;margin-top:8px}}
 
 .lk{display:grid;grid-template-columns:64px 1fr;gap:20px;padding:34px 0;border-top:1px solid var(--line);opacity:.25;transform:translateX(24px);transition:opacity .5s,transform .6s cubic-bezier(.2,.9,.3,1)}
@@ -470,9 +471,9 @@ html.gl .coins{display:none}
   <div class="lk" data-v="1095000" style="--c:#3DDC97"><span class="e" aria-hidden="true">☕</span><div><h3>Antojos de todos los días</h3><p>Kiosco, café, algo dulce. $3.000 por día no se sienten.</p><b>+$1.095.000<small>por año</small></b></div></div>
   <div class="lk" data-v="1300000" style="--c:#0E8A5A"><span class="e" aria-hidden="true">🛵</span><div><h3>Delivery</h3><p>$25.000 por semana entre pedidos y comer afuera.</p><b>+$1.300.000<small>por año</small></b></div></div>
   <div class="lk" data-v="288000" style="--c:#0F2B20"><span class="e" aria-hidden="true">📺</span><div><h3>Suscripciones que no usás</h3><p>Tres de $8.000, debitadas en silencio.</p><b>+$288.000<small>por año</small></b></div></div>
-  <div class="lk lk-x" data-v="0"><span class="e" aria-hidden="true">💳</span><div><h3>Y encima, las cuotas</h3><p>Cada una parece chica, hasta que el resumen se lleva medio sueldo. Y la plata quieta pierde valor todos los meses.</p></div></div>
- </div>
-</div></section>
+  </div>
+</div>
+<div class="w lkx-w"><div class="lk lk-x on" data-v="0"><span class="e" aria-hidden="true">💳</span><div><h3>Y encima, las cuotas</h3><p>Cada una parece chica, hasta que el resumen se lleva medio sueldo. Y la plata quieta pierde valor todos los meses.</p></div></div></div></section>
 
 <section class="calc-s" id="calculadora"><div class="w">
  <h2 class="rv">¿Y a vos cuánto se te escapa?</h2>
