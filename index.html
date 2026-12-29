@@ -233,12 +233,20 @@ h2{letter-spacing:-.025em}
 #mvv h3{margin:16px 2px 8px}
 
 /* v32 · Inicio, Movimientos y Análisis nuevos */
-.hero .hrow{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero .hrow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 10px}
 .hero .hrow .lbl{margin:0}
 .hchip{border:0;border-radius:99px;padding:6px 11px;font:800 12px var(--body);background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);white-space:nowrap;cursor:pointer}
 .hchip.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
 .hero .hfoot{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;margin-top:8px;opacity:.92}
 .hero .hfoot b{font-weight:800}
+.hfoot>span:last-child:not(:first-child){white-space:nowrap;text-align:right}
+.blk.qa3{display:grid}.blk.t3w{display:grid}
+@media (min-width:900px){
+#view>.hero,#view>.blk:has(>.hero){grid-row:span 2}
+#view>.blk.qa3{margin-top:0;align-self:start;padding:18px 8px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
+#view>.blk.t3w{margin-top:0;align-self:start}
+#view>.blk.t3w .t3{display:flex;flex-direction:column;justify-content:center}
+.np3{max-width:none}}
 .lnk3{border:0;background:none;color:var(--acc);font:700 13px var(--body);cursor:pointer;padding:4px 0}
 .hero .lnk3{color:inherit;text-decoration:underline}
 .qa3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
@@ -262,6 +270,8 @@ h2{letter-spacing:-.025em}
 .rv3 .ico svg{width:18px;height:18px}
 .rv3>span:nth-child(2){flex:1;min-width:0}.rv3 b{display:block;font-size:14px;font-weight:800}.rv3 small{display:block;font-size:12.5px;opacity:.7;margin-top:2px;line-height:1.35}
 .rv3 button{flex:none;border:0;border-radius:99px;background:var(--acc);color:var(--acc-ink);font:800 12.5px var(--body);padding:9px 13px;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rvw{background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}:root:not([data-theme="light"]) .rv3+.rv3{border-top-color:var(--line)}:root:not([data-theme="light"]) .rv3 .ico{background:color-mix(in srgb,var(--acc) 14%,transparent)}}
+:root[data-theme="dark"] .rvw{background:var(--card);color:var(--ink);border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line))}:root[data-theme="dark"] .rv3+.rv3{border-top-color:var(--line)}:root[data-theme="dark"] .rv3 .ico{background:color-mix(in srgb,var(--acc) 14%,transparent)}
 .h3row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.h3row h2{margin-bottom:10px}.h3row>span{font-size:13px;color:var(--mute);font-weight:700}.h3row>span b{color:var(--ink)}
 .l3{padding-top:2px!important;padding-bottom:2px!important}
 .arow{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:12px;padding:11px 0}
@@ -325,6 +335,7 @@ body.selm #mlist .mov.pk::before{background:var(--acc);border-color:var(--acc);b
 .mvh3 b{font-size:30px}.mvh3>div:first-child{min-width:0}.mvh3>div:last-child{flex:none}.pill3{height:38px;padding:0 12px;font-size:12.5px}
 #mlist{margin-top:10px}
 .an3c{margin:8px 0 0;font-size:12px;color:var(--mute)}
+.hero:has(.h3d) .hrow{flex-wrap:wrap;justify-content:flex-start;padding-right:108px;row-gap:8px}
 
 </style>
 </head>
@@ -1155,9 +1166,11 @@ function avisos(){if(S.demo)return[];const out=[],td=today(),t=Date.now(),dd=n=>
   const a=S.acct;if(a&&!API&&!isAdm(a)){const pr=a.pruebaHasta||0,pg=a.pagoHasta||0;
     if(pg>t){const d=Math.ceil((pg-t)/DAYMS);if(d<=3)out.push({k:'pl'+d,urg:d<=1,i:'💳',t:'Tu plan '+PLN[a.plan]+' vence '+(d<=1?'mañana':'en '+d+' días'),s:'Renovalo para no perder tus herramientas.',b:['Renovar','planes']})}
     else if(pr>t){const d=Math.ceil((pr-t)/DAYMS);if(d<=2)out.push({k:'tr'+d,urg:d<=1,i:'⏳',t:'Tu prueba de Plus termina '+(d<=1?'mañana':'en 2 días'),s:'Elegí un plan para seguir con todo lo que estás usando.',b:['Ver planes','planes']})}}
-  const st=stats(ym(td));for(const m of fijosPend(st)){const day=Math.min(+m.d.slice(8),dim(ym(td))),k=day-+td.slice(8);if(k>=0&&k<=3)out.push({k:'fx'+m.id+td.slice(0,7),urg:k<=1,i:'📌',t:dname(k)+': '+(m.note||cat(m.cat).n),s:'Gasto fijo de '+fmt(val(m))+(m.t==='i'?' (ingreso)':'')+'. Cuando lo pagues, cargalo.',b:['Cargar','fijo',m.id]})}
+  const st=stats(ym(td));for(const m of fijosPend(st)){const day=Math.min(+m.d.slice(8),dim(ym(td))),k=day-+td.slice(8);if(k>=0&&k<=3)out.push({k:'fx'+m.id+td.slice(0,7),urg:k<=1,i:'📌',t:dname(k)+': '+(m.note||cat(m.cat).n),s:'Gasto fijo de '+fmt(val(m))+(m.t==='i'?' (ingreso)':'')+'. Cuando lo pagues, cargalo.',b:['Cargar','fijo',m.id]});else if(k<0)out.push({k:'fxl'+m.id+td.slice(0,7),urg:false,i:'📌',t:'Falta cargar: '+(m.note||cat(m.cat).n),s:(m.t==='i'?'Ingreso fijo':'Gasto fijo')+' de '+fmt(val(m))+' que todos los meses anotás el '+(+m.d.slice(8))+'. Si ya lo pagaste, cargalo.',b:['Cargar','fijo',m.id]})}
   for(const c of C().cards||[]){if(!String(c.n).trim())continue;const today_=+td.slice(8),ce=+c.cierre,ve=+c.vence;
     for(const [d,w] of [[ve,'vence'],[ce,'cierra']]){if(!(d>=1&&d<=31))continue;let k=d-today_;if(k<0)k+=dim(ym(td));if(k<=3)out.push({k:'cd'+c.id+w+ym(td),urg:w==='vence'&&k<=1,i:w==='vence'?'🗓️':'✂️',t:dname(k)+' '+w+' la '+c.n,s:w==='vence'?'Pagá el resumen a tiempo para no pagar intereses.':'Lo que compres después del cierre entra en el resumen siguiente.',b:null})}}
+  for(const c of C().cards||[]){const ce=+c.cierre;if(!String(c.n).trim()||!(ce>=1&&ce<=31))continue;const dn=+td.slice(8);let ago=dn-ce;if(ago<0)ago+=dim(ym(shiftM(ym(td),-1)));if(ago<2||ago>12)continue;
+    const since=addDays(td,-ago),lo=addDays(since,-20),has=E.some(e=>e.imp&&e.card===c.id&&e.d>=lo&&e.d<=since);if(!has)out.push({k:'rs'+c.id+since,urg:false,i:'🧾',t:'Ya cerró el resumen de la '+c.n,s:'Bajá el PDF del banco y subilo: anoto las compras, las cuotas y los impuestos sin repetir lo que ya cargaste.',b:['Subir resumen','qpdf']})}
   return out.sort((x,y)=>(y.urg?1:0)-(x.urg?1:0))}
 function avSeen(){try{return JSON.parse(localStorage.getItem(LS+'.avSeen')||'[]')}catch(e){return[]}}
 function paintAvisos(){const b=$('#abadge');if(!b)return;const L=avisos(),seen=new Set(avSeen());b.hidden=!L.some(x=>!seen.has(x.k))}
