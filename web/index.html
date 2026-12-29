@@ -212,7 +212,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .ft2.big h3{font-size:28px}.ft2.big p{font-size:17px}
 .ft2.big p{color:rgba(255,255,255,.88)}
 .ft2.dk{grid-column:span 2;background:var(--ink);color:var(--paper)}
-@media (min-width:861px){.feat>.ft2:nth-last-child(-n+2){grid-column:span 2}}
+@media (min-width:861px){}
 .ft2.dk p{color:#B8C9BF}
 
 /* ---------- antes / después (deslizador) ---------- */
@@ -501,14 +501,14 @@ html.gl .coins{display:none}
  <div>
   <h2>Así te vuelve la plata.</h2>
   <ol class="steps" id="steps">
-   <li class="on"><h3><span>1</span>Anotás en 3 segundos</h3><p>Lo dictás como hablás o le sacás foto al ticket. Se completa solo.</p></li>
-   <li><h3><span>2</span>Ves dónde se te va</h3><p>Cuánto se te escapa por año, en qué y con quién.</p></li>
+   <li class="on"><h3><span>1</span>Se carga solo</h3><p>Lo dictás, le sacás foto al ticket o subís capturas del banco y el resumen de la tarjeta. Anota todo sin repetir.</p></li>
+   <li><h3><span>2</span>Ves dónde se te va</h3><p>Cómo venís contra lo de siempre, en qué se fue y cuánto se te escapa por año.</p></li>
    <li><h3><span>3</span>Recuperás y crece</h3><p>Cuánto ahorraste y dónde rinde más esa plata.</p></li>
   </ol>
  </div>
  <div class="phone"><div class="scr">
-  <img class="sc on" src="app-add.jpg" alt="Pantalla de Vueltos para anotar un gasto dictándolo" style="object-position:bottom" loading="lazy">
-  <img class="sc" src="app-fuga.jpg" alt="Pantalla de Vueltos que muestra cuánto se te escapa por año" loading="lazy">
+  <img class="sc on" src="app-cargar.jpg" alt="Menú de Vueltos para cargar: dictar, foto de ticket, capturas del banco o resumen de la tarjeta" style="object-position:bottom" loading="lazy">
+  <img class="sc" src="app-analisis.jpg" alt="Análisis de Vueltos: cómo venís en el mes contra tu promedio y en qué se fue" loading="lazy">
   <img class="sc" src="app-grow.jpg" alt="Pantalla de Vueltos con la plata recuperada y el patrimonio" loading="lazy">
  </div></div>
 </div></div></section>
@@ -516,13 +516,15 @@ html.gl .coins{display:none}
 <section class="all"><div class="w">
  <h2 class="rv">Todas tus finanzas en un solo lugar.</h2>
  <div class="feat t3">
-  <div class="ft2 tl big rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l5 11 4-8c1.4-2.8-.3-5-2.8-5H12"/><path d="M14.5 3l-2.5 2 2.5 2"/></svg></div><h3>Plata recuperada</h3><p>Cuánto gastaste de menos frente a tu promedio, mes a mes. Lo ves crecer.</p></div>
-  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 6.4 6 10.5a6 6 0 0 1-12 0C6 9.4 12 3 12 3z"/><path d="M9.5 14a2.5 2.5 0 0 0 2.5 2.5"/></svg></div><h3>Lo que se te escapa</h3><p>Lo chico, pasado a un año.</p></div>
+  <div class="ft2 tl big rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v6M9 10l3 3 3-3"/><path d="M10 18h4"/></svg></div><h3>Importá todo de una</h3><p>Capturas de Mercado Pago, Brubank, Ualá o tu banco, y el PDF del resumen de la tarjeta. Separa compras, cuotas e impuestos y no repite lo que ya anotaste.</p></div>
+  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></div><h3>Te avisa antes</h3><p>Vencimientos, gastos fijos y el resumen recién cerrado.</p></div>
+  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l5 11 4-8c1.4-2.8-.3-5-2.8-5H12"/><path d="M14.5 3l-2.5 2 2.5 2"/></svg></div><h3>Plata recuperada</h3><p>Lo que gastaste de menos que tu promedio, mes a mes.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div><h3>Tu patrimonio</h3><p>Pesos, dólares y deudas en un número.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Cero resumen sorpresa</h3><p>Cada cuota en su mes.</p></div>
-  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.5-1.6L13 21l-2.5-1.6L8 21l-2-1.4z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Súper más barato</h3><p>Foto al ticket y te avisa qué subió.</p></div>
   <div class="ft2 tl dk rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></div><h3>Dónde rinde más</h3><p>Dólar más barato, plazo fijo y billeteras, comparados con la inflación.</p></div>
+  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.5-1.6L13 21l-2.5-1.6L8 21l-2-1.4z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Súper más barato</h3><p>Foto al ticket y te avisa qué subió.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6.2M18 14.4c1.6.7 2.7 2.4 3 4.6"/></svg></div><h3>Nadie te queda debiendo</h3><p>Dividís y cobrás por WhatsApp.</p></div>
+  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 15l2.5-3.5 2 2 2.5-3.5"/></svg></div><h3>Compartí tu mes</h3><p>Una imagen para historias. Vos elegís si se ven los montos.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg></div><h3>Solo vos la ves</h3><p>Face ID y gastos ocultos.</p></div>
  </div>
 </div></section>
@@ -549,10 +551,10 @@ html.gl .coins{display:none}
  <div class="per-t rv" role="group" aria-label="Forma de pago"><button class="on" data-per="m" aria-pressed="true">Mensual</button><button data-per="a" aria-pressed="false">Anual <em>2 meses gratis</em></button></div>
  <div class="plans t3">
   <div class="pl tl rv"><h3>Básico</h3><div class="d">Para ordenarte.</div><div class="price" data-m="2.999" data-a="29.990">$2.999<small> /mes</small></div><div class="eq"></div>
-   <ul><li>Gastos ilimitados</li><li>Lo que se te escapa por año</li><li>Plata recuperada y patrimonio</li><li>Cuentas, billeteras y dólar del día</li><li class="x">Dictado y foto al ticket</li><li class="x">Tarjetas y cuotas</li></ul>
+   <ul><li>Gastos ilimitados</li><li>Lo que se te escapa por año</li><li>Plata recuperada y patrimonio</li><li>Cuentas, billeteras y dólar del día</li><li class="x">Dictado, foto e importar</li><li class="x">Tarjetas y cuotas</li></ul>
    <a class="btn out" href="#" data-plan="Básico">Elegir Básico</a></div>
   <div class="pl star" id="star"><span class="tag">El que más conviene</span><h3>Plus</h3><div class="d">Todo lo que hace distinta a Vueltos.</div><div class="price" data-m="3.499" data-a="34.990">$3.499<small> /mes</small></div><div class="eq" id="eq">Solo $500 más que Básico</div>
-   <ul><li>Todo lo de Básico</li><li>Dictado con IA y foto al ticket</li><li>Tarjetas, cuotas y vencimientos</li><li>Dólar más barato y avisos</li><li>Juntadas y deudas</li><li>Suscripciones y calculadoras</li><li>Face ID y temas premium</li></ul>
+   <ul><li>Todo lo de Básico</li><li>Dictado con IA y foto al ticket</li><li>Importar capturas y resúmenes</li><li>Tarjetas, cuotas y vencimientos</li><li>Dólar más barato y avisos</li><li>Juntadas y deudas</li><li>Suscripciones y calculadoras</li><li>Face ID y temas premium</li></ul>
    <a class="btn go" href="#" data-plan="Plus">Probar 7 días gratis</a></div>
  </div>
  <div class="free rv"><span><b>¿Solo querés anotar?</b> Vueltos Gratis, sin pagar nunca.</span><a class="btn out" href="../">Usar gratis</a></div>
@@ -564,7 +566,7 @@ html.gl .coins{display:none}
   <details><summary>¿Cómo la instalo?</summary><p>Entrás desde el celular y la app te muestra paso a paso, con dibujos, cómo dejarla en tu pantalla de inicio. En Android es un solo botón. Muy pronto también en App Store y Google Play.</p></details>
   <details><summary>¿Qué pasa a los 7 días?</summary><p>Elegís si pagar Plus o seguir gratis. Si no pagás, tus gastos quedan todos; solo se apagan las funciones pagas.</p></details>
   <details><summary>¿Cómo pago?</summary><p>Transferís al alias vueltos.app, tocás «Ya transferí», subís el comprobante y te activamos el plan en el día.</p></details>
-  <details><summary>¿Tengo que conectar mi banco?</summary><p>No. Anotás vos, en segundos: dictando o con una foto. Tu banco no se entera.</p></details>
+  <details><summary>¿Tengo que conectar mi banco?</summary><p>No. Dictás, sacás una foto o subís capturas y el resumen en PDF. No pedimos claves ni conectamos nada, y las imágenes no se guardan.</p></details>
   <details><summary>¿Mis datos están seguros?</summary><p>Solo los ves vos. Podés poner Face ID, ocultar gastos y borrar todo con un botón.</p></details>
   <details><summary>¿Vengo de otra app, pierdo todo?</summary><p>No. Traés tus movimientos de Money Manager, Monefy, Spendee, Wallet o una planilla.</p></details>
   <details><summary>¿Puedo cancelar?</summary><p>Cuando quieras. Sin permanencia.</p></details>
