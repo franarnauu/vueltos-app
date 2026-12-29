@@ -158,13 +158,15 @@ body.hide .money{filter:blur(9px)}
 .hero .lbl{transform:translate3d(calc(var(--tx,0)*7px),calc(var(--ty,0)*5px),0)}
 .hero .days,.hero .axis{transform:translate3d(calc(var(--tx,0)*4px),calc(var(--ty,0)*3px),0)}
 .hero.idle{animation:hsway 7s ease-in-out infinite}
-@keyframes hsway{0%,100%{--tx:-.6;--ty:.2;transform:perspective(1000px) rotateX(2deg) rotateY(-5deg)}50%{--tx:.6;--ty:-.2;transform:perspective(1000px) rotateX(-2deg) rotateY(5deg)}}
+@keyframes hsway{0%,100%{--tx:-.4;--ty:.15;transform:perspective(1200px) rotateX(1deg) rotateY(-2.5deg)}50%{--tx:.4;--ty:-.15;transform:perspective(1200px) rotateX(-1deg) rotateY(2.5deg)}}
 @property --tx{syntax:'<number>';inherits:true;initial-value:0}@property --ty{syntax:'<number>';inherits:true;initial-value:0}
 .hero.idle .big,.hero.idle .lbl,.hero.idle .days,.hero.idle .axis{transition:none}
 .h3d{position:absolute;top:14px;right:14px;z-index:3;font:700 12px var(--body);padding:6px 10px;border-radius:99px;border:0;color:var(--hero-ink);background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 /* v28 · bloques que entran en 3D cuando aparecen al bajar */
-.blk.pre3d{opacity:0;transform:perspective(900px) rotateX(16deg) translateY(36px) scale(.97);transform-origin:50% 0}
-.blk.in3d{opacity:1;transform:none;transition:opacity .5s ease,transform .7s cubic-bezier(.2,1.1,.3,1)}
+.blk.pre3d{opacity:0;transform:translateY(22px)}
+.blk.in3d{opacity:1;transform:none;transition:opacity .45s ease-out,transform .55s cubic-bezier(.2,.8,.2,1)}
+#view.enter>.blk.pre3d{animation:none}
+html.gyro .hero,html.gyro .hsheen{transition:none!important}
 @media (prefers-reduced-motion:reduce){.hero.idle{animation:none}.hero .days span.grow3{animation:none}.blk.pre3d{opacity:1;transform:none}}
 /* v27 · repaso de diseño: aire entre bloques, profundidad y botones que se notan */
 #view>.blk+.blk{margin-top:14px}#view>.blk+.blk>h2{margin-top:22px}
@@ -1124,25 +1126,33 @@ function heroRest(){const h=$('.hero');if(!h)return;['--hrx','--hry'].forEach(k=
 function hero3dExtras(h){if(RMO)return;
   if(!GYRO.live&&!h.classList.contains('idle'))h.classList.add('idle');
   const D=window.DeviceOrientationEvent,needs=D&&typeof D.requestPermission==='function';
-  if(needs&&!GYRO.live&&gyroOk()&&!h.querySelector('.h3d')){const b=document.createElement('button');b.type='button';b.className='h3d';b.textContent='✨ Activar 3D';b.setAttribute('aria-label','Activar movimiento 3D de la tarjeta');
-    b.addEventListener('click',e=>{e.stopPropagation();D.requestPermission().then(r=>{localStorage.setItem(LS+'.gyroAsk','1');if(r==='granted'){gyroStart();b.remove();h.classList.remove('idle')}else toast('Se activa en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})});h.appendChild(b)}
+  if(needs&&!GYRO.live&&gyroOk()&&!(localStorage.getItem(LS+'.gyroOn')||localStorage.getItem(LS+'.gyroAsk'))&&!h.querySelector('.h3d')){const b=document.createElement('button');b.type='button';b.className='h3d';b.textContent='✨ Activar 3D';b.setAttribute('aria-label','Activar movimiento 3D de la tarjeta');
+    b.addEventListener('click',e=>{e.stopPropagation();D.requestPermission().then(r=>{localStorage.setItem(LS+'.gyroAsk','1');if(r==='granted'){localStorage.setItem(LS+'.gyroOn','1');gyroStart();b.remove();h.classList.remove('idle')}else toast('Se activa en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})});h.appendChild(b)}
   if(S.colKey!==S.month){S.colKey=S.month;h.querySelectorAll('.days span').forEach(x=>x.classList.add('grow3'))}}
 /* v28 · los bloques de más abajo entran en 3D cuando llegás a ellos */
 let IO3=null;
 function blocks3d(){if(RMO||!('IntersectionObserver' in window))return;if(IO3)IO3.disconnect();const vh=innerHeight;
-  IO3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;IO3.unobserve(b);b.classList.add('in3d');setTimeout(()=>b.classList.remove('pre3d','in3d'),800)}}),{rootMargin:'0px 0px -8% 0px'});
+  IO3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;IO3.unobserve(b);b.classList.add('in3d');setTimeout(()=>b.classList.remove('pre3d','in3d'),800)}}),{rootMargin:'0px 0px -6% 0px',threshold:.12});
   document.querySelectorAll('#view>.blk').forEach(b=>{if(b.getBoundingClientRect().top>vh*.92){b.classList.add('pre3d');IO3.observe(b)}})}
 /* v26 · tarjeta de vidrio que se mueve con el celu */
 let GYRO={on:false,b0:null,raf:0,v:null};
 function gyroOk(){return C().gyro!==false}
-function gyroStart(){if(GYRO.on||RMO||!gyroOk()||!('DeviceOrientationEvent' in window))return;GYRO.on=true;GYRO.b0=null;
-  addEventListener('deviceorientation',e=>{if(e.beta==null)return;GYRO.live=true;if(GYRO.b0==null)GYRO.b0=e.beta;GYRO.b0+=(e.beta-GYRO.b0)*.01;GYRO.v=[e.beta-GYRO.b0,e.gamma||0];if(!GYRO.raf)GYRO.raf=requestAnimationFrame(gyroDraw)})}
-function gyroDraw(){GYRO.raf=0;const v=GYRO.v;if(!v||!gyroOk())return;const cl=(x,m)=>Math.max(-m,Math.min(m,x)),rx=cl(-v[0]*.35,8),ry=cl(v[1]*.4,10);
-  const h=$('.hero');if(h){heroWake(true);h.style.setProperty('--tx',(ry/6).toFixed(2));h.style.setProperty('--ty',(-rx/6).toFixed(2));h.style.setProperty('--hrx',rx.toFixed(1)+'deg');h.style.setProperty('--hry',ry.toFixed(1)+'deg');h.style.setProperty('--hgx',(50+ry*5)+'%');h.style.setProperty('--hgy',(30-rx*5)+'%');h.style.setProperty('--hsp',(55-ry*4)+'%')}
-  const pc=document.querySelector('.pcard .pin');if(pc&&!pc._drag){pc.parentNode.style.setProperty('--psp',(60-ry*4)+'%')}}
-function gyroAsk(force){const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){if(!force&&localStorage.getItem(LS+'.gyroAsk'))return;localStorage.setItem(LS+'.gyroAsk','1');D.requestPermission().then(r=>{if(r==='granted')gyroStart();else if(force)toast('Activalo en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})}else gyroStart()}
+function gyroStart(){if(GYRO.on||RMO||!gyroOk()||!('DeviceOrientationEvent' in window))return;GYRO.on=true;GYRO.n=null;GYRO.c=[0,0];GYRO.t=[0,0];
+  addEventListener('deviceorientation',e=>{if(e.beta==null)return;let b=e.beta,g=e.gamma||0;
+    /* cerca de vertical el giroscopio da saltos en gamma: se atenúa y se descartan saltos bruscos */
+    const up=Math.max(0,Math.min(1,(Math.abs(b)-62)/22));g=g*(1-up*.75);
+    if(GYRO.lg!=null&&Math.abs(g-GYRO.lg)>35){GYRO.lg=g;return}GYRO.lg=g;
+    if(!GYRO.n){GYRO.n=[b,g];GYRO.live=true;document.documentElement.classList.add('gyro')}
+    /* posición neutra: la que tenés el celu, se va acomodando sola en unos segundos */
+    GYRO.n[0]+=(b-GYRO.n[0])*.006;GYRO.n[1]+=(g-GYRO.n[1])*.006;GYRO.t=[b-GYRO.n[0],g-GYRO.n[1]];if(!GYRO.raf)GYRO.raf=requestAnimationFrame(gyroDraw)})}
+function gyroDraw(){GYRO.raf=0;if(!gyroOk())return;const c=GYRO.c,t=GYRO.t;c[0]+=(t[0]-c[0])*.14;c[1]+=(t[1]-c[1])*.14;
+  const cl=(x,m)=>Math.max(-m,Math.min(m,x)),rx=cl(-c[0]*.32,7),ry=cl(c[1]*.38,8);
+  const h=$('.hero');if(h){heroWake(true);h.style.setProperty('--tx',(ry/6).toFixed(3));h.style.setProperty('--ty',(-rx/6).toFixed(3));h.style.setProperty('--hrx',rx.toFixed(2)+'deg');h.style.setProperty('--hry',ry.toFixed(2)+'deg');h.style.setProperty('--hgx',(50+ry*5).toFixed(1)+'%');h.style.setProperty('--hgy',(30-rx*5).toFixed(1)+'%');h.style.setProperty('--hsp',(55-ry*4).toFixed(1)+'%')}
+  const pc=document.querySelector('.pcard .pin');if(pc&&!pc._drag){pc.parentNode.style.setProperty('--psp',(60-ry*4).toFixed(1)+'%')}
+  if(Math.abs(t[0]-c[0])>.05||Math.abs(t[1]-c[1])>.05)GYRO.raf=requestAnimationFrame(gyroDraw)}
+function gyroAsk(force){const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){if(!force&&localStorage.getItem(LS+'.gyroAsk'))return;localStorage.setItem(LS+'.gyroAsk','1');D.requestPermission().then(r=>{if(r==='granted'){localStorage.setItem(LS+'.gyroOn','1');gyroStart()}else if(force)toast('Activalo en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})}else gyroStart()}
 if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))setTimeout(gyroStart,800);
-else if(localStorage.getItem(LS+'.gyroAsk'))setTimeout(()=>{try{DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted')gyroStart()}).catch(()=>{})}catch(e){}},800);
+else if((localStorage.getItem(LS+'.gyroOn')||localStorage.getItem(LS+'.gyroAsk'))){const go=()=>{removeEventListener('touchend',go,true);removeEventListener('click',go,true);if(GYRO.on)return;try{DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){gyroStart();$$('.h3d').forEach(b=>b.remove())}}).catch(()=>{})}catch(e){}};addEventListener('touchend',go,true);addEventListener('click',go,true)}
 
 /* v26 · fajos de plata recuperada (isométrico, SVG) */
 function fajosHTML(tot){if(!(tot>0))return'';const U=[1000,2500,5000,10000,25000,50000,100000,250000,500000,1e6,2.5e6,5e6,1e7];let u=U[U.length-1];for(const x of U){if(tot/x<=16){u=x;break}}
@@ -1393,7 +1403,7 @@ V.ajustes=()=>{const c=S.cfg,pend=Object.keys(store.dirty).length,st=!API?(FB&&F
   +blk('Avisos por mail','<div class="field"><label for="s-mf">Gastos fijos por vencer<small>un mail el día anterior</small></label><input type="checkbox" id="s-mf" class="sw"'+(c.mailFijos!==false?' checked':'')+'></div><div class="field"><label for="s-ms">Resumen semanal<small>los lunes a la mañana</small></label><input type="checkbox" id="s-ms" class="sw"'+(c.mailSemana!==false?' checked':'')+'></div>')
   +blk('Movimiento','<p class="mute" style="margin:0 0 10px;font-size:13px">La tarjeta principal se inclina apenas cuando movés el celu, como si fuera de vidrio.</p><button class="btn'+(C().gyro===false?' ghost':'')+'" data-act="gyro">'+(C().gyro===false?'Activar movimiento':'Movimiento activado')+'</button>')
   +blk('Apariencia','<div class="themes">'+Object.keys(THX).map(k=>{const L=palette(k,isDark()),lock=!THX[k].free&&!(API?c.pro:can('temas'));return'<button class="th'+(themeKey()===k?' on':'')+(lock?' lock':'')+'" data-act="theme" data-id="'+k+'"><i style="background:'+(L.metal&&L.metal.indexOf('gradient')>0?L.metal:L.acc)+'"></i><i style="background:'+L.hero+'"></i><i style="background:'+L.bg+';border:1px solid var(--line)"></i><span>'+THX[k].n+(THX[k].free?'':' <em>'+(lock?'🔒 ':'')+'Premium</em>')+'</span></button>'}).join('')+'</div><div class="seg" style="grid-template-columns:1fr 1fr 1fr;margin:14px 0 0">'+[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(m=>'<button data-act="mode" data-id="'+m[0]+'" class="'+((c.mode||'auto')===m[0]?'on':'')+'">'+m[1]+'</button>').join('')+'</div>')
-  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 30.</p>')
+  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 31.</p>')
   +blk('Categorías','<p class="mute" style="margin:0 0 6px;font-size:12.5px">Tocá el ícono para cambiar ícono, color y subcategorías. El tope del mes va en pesos.</p>'
   +c.cats.map((k,i)=>'<div class="cedit" data-i="'+i+'"><button class="ico" style="--c:'+esc(PAL[k.k]||PAL[9])+'" data-act="cpick" data-id="'+i+'" aria-label="Cambiar ícono y color de '+esc(k.n)+'">'+ic(k.i)+'</button><input class="in" id="c-n-'+i+'" data-f="n" value="'+esc(k.n)+'" aria-label="Nombre"><input class="in num" id="c-b-'+i+'" data-f="b" inputmode="numeric" value="'+esc(nf(k.b))+'" placeholder="Tope" aria-label="Tope mensual"><button class="btn danger" data-act="cdel" data-id="'+i+'" aria-label="Borrar '+esc(k.n)+'" style="padding:6px">✕</button></div>').join('')
   +'<button class="btn ghost" data-act="cadd" style="margin-top:10px">Agregar categoría</button>','full')
@@ -1861,13 +1871,17 @@ function mvBuild(r){const o=r.origen||{},rs=r.resumen&&(r.resumen.cierre||r.resu
   else{const ua=MVAPPS.find(x=>x[0]===MV.app&&x[0]!=='otro'),nm=norm(ua?ua[1]:o.app||''),cur=o.moneda==='USD'?'USD':'ARS';const a=A.find(a=>nm&&(norm(a.n).includes(nm.split(' ')[0])||nm.includes(norm(a.n).split(' ')[0]))&&(a.cur||'ARS')===cur)||A.find(a=>nm&&(norm(a.n).includes(nm.split(' ')[0])||nm.includes(norm(a.n).split(' ')[0])))||A.find(a=>(a.cur||'ARS')===cur&&o.moneda==='USD');MV.pay=a?a.id:/mercado/.test(nm)?'mp':A[0]?A[0].id:'debito'}
   /* titulares */
   const tl=(rs&&rs.titulares||[]).map(t=>String(t).trim()).filter(Boolean);MV.tl=[...new Set(tl.concat(L.map(z=>z.tit).filter(Boolean)))];MV.tits=MV.tl.length>1?MV.tl.slice():null;
-  /* preguntas por persona, con lo que respondió antes */
-  const mem=S.cfg.mvp||{},Q={};for(const z of L2)if(z.t==='qo'||z.t==='qi'){const k=(z.t==='qo'?'o:':'i:')+norm(z.per);Q[k]=Q[k]||{k,dir:z.t==='qo'?'o':'i',name:z.per,anon:z.anon,ans:mem[k]||'',n:0,tot:0,cur:z.cur};Q[k].n++;Q[k].tot+=z.amt}MV.Q=Object.values(Q);
-  mvDups()}
+  mvDups();
+  /* preguntas por persona, con lo que respondió antes (solo de lo que no estaba cargado) */
+  const mem=S.cfg.mvp||{},Q={};for(const z of L2)if((z.t==='qo'||z.t==='qi')&&!z.dup){const k=(z.t==='qo'?'o:':'i:')+norm(z.per);Q[k]=Q[k]||{k,dir:z.t==='qo'?'o':'i',name:z.per,anon:z.anon,ans:mem[k]||'',n:0,tot:0,cur:z.cur};Q[k].n++;Q[k].tot+=z.amt}MV.Q=Object.values(Q)}
 function mvPayOf(z){return MV.isCard||z.cc?'credito':MV.pay}
-function mvDups(){const card=MV.isCard?MV.card:'';for(const z of MV.L){if(z.t==='-'||z.pair)continue;const tot=z.amt*(z.n||1);
-  const d=S.movs.find(o=>(o.t==='g'||o.t==='i')&&o.cur===z.cur&&mvNear(o.amt,tot)&&Math.abs(pD(o.d)-pD(z.d))<=(z.n>1?4:2)*864e5&&((o.cuotas||1)===(z.n||1))&&(o.t==='i')===(z.t==='i'||z.t==='qi')&&mvSame(o.shop||o.note,z.shop||z.per||z.desc));
-  if(d){z.dup=1;z.on=false;z.why='Ya estaba cargado'+(d.imp?'':' a mano')}}}
+function mvDups(){const used=new Set();for(const z of MV.L){if(z.t==='-'||z.pair)continue;const tot=z.amt*(z.n||1),inc=z.t==='i'||z.t==='qi',zn=z.shop||z.per||z.desc;
+  const ok=o=>!used.has(o.id)&&(o.t==='g'||o.t==='i'||o.t==='c')&&o.cur===z.cur&&(o.t==='i'||o.t==='c')===inc,dd=o=>Math.abs(pD(o.d)-pD(z.d))/864e5;
+  /* 1) mismo monto, fecha cerca y nombre parecido (también en notas como «Pizzas. Transferencia a Julieta») */
+  let d=S.movs.find(o=>ok(o)&&mvNear(o.amt,tot)&&dd(o)<=(z.n>1?4:3)&&((o.cuotas||1)===(z.n||1))&&mvSame(o.shop||o.note||(o.det||''),zn)||ok(o)&&mvNear(o.amt,tot)&&dd(o)<=3&&z.per&&norm((o.note||'')+' '+(o.det||'')).includes(norm(z.per).split(' ')[0]));
+  /* 2) mismo monto exacto el mismo día o el anterior, aunque el nombre no coincida */
+  let loose=false;if(!d){d=S.movs.find(o=>ok(o)&&Math.abs(o.amt-tot)<.5&&dd(o)<=1&&((o.cuotas||1)===(z.n||1)));loose=!!d}
+  if(d){used.add(d.id);z.dup=1;z.on=false;z.dupOf=d.id;z.why=loose?'Parece que ya está: '+(d.note||d.shop||'mismo monto ese día').slice(0,40):'Ya estaba cargado'+(d.imp?'':' a mano')}}}
 const mvTitOk=z=>!MV.tits||!z.tit||MV.tits.includes(z.tit);
 const mvQ=z=>(z.t==='qo'||z.t==='qi')?MV.Q.find(q=>q.k===(z.t==='qo'?'o:':'i:')+norm(z.per)):null;
 function mvEff(z){if(!z.on||z.t==='-'||!mvTitOk(z))return false;const q=mvQ(z);if(q)return!!q.ans&&q.ans!=='no'&&q.ans!=='mio';return true}
@@ -1898,7 +1912,7 @@ function mvAct(a,id){if(!MV)return;
   else if(a==='mvimg')mvPick(false);else if(a==='mvpdf')mvPick(true);
   else if(a==='mvback'){MV={step:'pick',app:MV.app};drawMv()}
   else if(a==='mvx'){MV=null;closeSheet()}
-  else if(a==='mvon'){const z=MV.L[+id];if(z){z.on=!mvEff(z);if(z.on&&!mvTitOk(z))MV.tits.push(z.tit);if(z.on&&z.dup)z.dup=0}mvKeep()}
+  else if(a==='mvon'){const z=MV.L[+id];if(z){z.on=!mvEff(z);if(z.on&&!mvTitOk(z))MV.tits.push(z.tit);if(z.on&&z.dup){z.dup=0;if((z.t==='qo'||z.t==='qi')&&!mvQ(z)){const k=(z.t==='qo'?'o:':'i:')+norm(z.per);MV.Q.push({k,dir:z.t==='qo'?'o':'i',name:z.per,anon:z.anon,ans:(S.cfg.mvp||{})[k]||'',n:1,tot:z.amt,cur:z.cur})}}}mvKeep()}
   else if(a==='mvcard'){MV.card=id;mvKeep()}
   else if(a==='mvpay'){MV.pay=id;mvKeep()}
   else if(a==='mvtit'){const t=MV.tl[+id];MV.tits=MV.tits.includes(t)?MV.tits.filter(x=>x!==t):MV.tits.concat(t);mvKeep()}
