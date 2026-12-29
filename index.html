@@ -60,10 +60,11 @@ body.hide .money{filter:blur(9px)}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes growX{from{transform:scaleX(0)}}
 @keyframes growY{from{transform:scaleY(0)}}
-#view.enter>.blk{animation:rise .32s cubic-bezier(.2,.8,.2,1) both}
-#view.enter>.blk:nth-child(2){animation-delay:.03s}#view.enter>.blk:nth-child(3){animation-delay:.06s}#view.enter>.blk:nth-child(4){animation-delay:.09s}#view.enter>.blk:nth-child(n+5){animation-delay:.12s}
-#view.enter .bar i,#view.enter .bud i,#view.enter .stack{animation:growX .55s .12s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
-#view.enter .days span,#view.enter .cols i{animation:growY .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.08s + var(--i,0)*9ms);transform-origin:bottom}
+#view.enter{animation:vin .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vin{from{opacity:.4;transform:translateY(6px)}}
+
+#view.enter .bar i,#view.enter .bud i,#view.enter .stack{animation:growX .4s .05s cubic-bezier(.2,.8,.2,1) both;transform-origin:left}
+#view.enter .days span,#view.enter .cols i{animation:growY .38s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.03s + var(--i,0)*5ms);transform-origin:bottom}
 #view.enter .donut svg{animation:spin .6s cubic-bezier(.2,.8,.2,1) both}
 @keyframes spin{from{transform:rotate(-70deg) scale(.86);opacity:0}}
 .chip,.seg button,.dock a,.th,.cal span{transition:background-color .16s ease-out,color .16s ease-out,transform .08s ease-out,box-shadow .16s}
@@ -157,14 +158,14 @@ body.hide .money{filter:blur(9px)}
 .hero .big{transform:translate3d(calc(var(--tx,0)*10px),calc(var(--ty,0)*7px),0);text-shadow:0 10px 24px rgba(0,0,0,.35)}
 .hero .lbl{transform:translate3d(calc(var(--tx,0)*7px),calc(var(--ty,0)*5px),0)}
 .hero .days,.hero .axis{transform:translate3d(calc(var(--tx,0)*4px),calc(var(--ty,0)*3px),0)}
-.hero.idle{animation:hsway 7s ease-in-out infinite}
+.hero.idle{animation:hsway 7s ease-in-out 2}
 @keyframes hsway{0%,100%{--tx:-.4;--ty:.15;transform:perspective(1200px) rotateX(1deg) rotateY(-2.5deg)}50%{--tx:.4;--ty:-.15;transform:perspective(1200px) rotateX(-1deg) rotateY(2.5deg)}}
 @property --tx{syntax:'<number>';inherits:true;initial-value:0}@property --ty{syntax:'<number>';inherits:true;initial-value:0}
 .hero.idle .big,.hero.idle .lbl,.hero.idle .days,.hero.idle .axis{transition:none}
 .h3d{position:absolute;top:14px;right:14px;z-index:3;font:700 12px var(--body);padding:6px 10px;border-radius:99px;border:0;color:var(--hero-ink);background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 /* v28 · bloques que entran en 3D cuando aparecen al bajar */
-.blk.pre3d{opacity:0;transform:translateY(22px)}
-.blk.in3d{opacity:1;transform:none;transition:opacity .45s ease-out,transform .55s cubic-bezier(.2,.8,.2,1)}
+.blk.pre3d{opacity:0;transform:translateY(14px)}
+.blk.in3d{opacity:1;transform:none;transition:opacity .28s ease-out,transform .34s cubic-bezier(.2,.8,.2,1)}
 #view.enter>.blk.pre3d{animation:none}
 html.gyro .hero,html.gyro .hsheen{transition:none!important}
 @media (prefers-reduced-motion:reduce){.hero.idle{animation:none}.hero .days span.grow3{animation:none}.blk.pre3d{opacity:1;transform:none}}
@@ -241,6 +242,15 @@ h2{letter-spacing:-.025em}
 .hero .hfoot b{font-weight:800}
 .hfoot>span:last-child:not(:first-child){white-space:nowrap;text-align:right}
 .blk.qa3{display:grid}.blk.t3w{display:grid}
+/* botones: texto e ícono siempre centrados */
+.btn,.pill3,.chip,.lnk3,.rv3 button,.hchip,.h3d{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-align:center;line-height:1.2}
+.pill3,.chip,.hchip,.h3d,.rv3 button{white-space:nowrap}
+.btn{min-height:38px}
+.pill3 svg,.btn svg{display:block;flex:none}
+.btn,.pill3,.chip,.arow,.cm3r,.rv3 button,.np3,.cr3,.hchip,.acmp button,.qa3 button>span{transition:transform .09s ease,background-color .15s,box-shadow .15s}
+.btn:active,.pill3:active,.chip:active,.rv3 button:active,.hchip:active,.acmp button:active{transform:scale(.96)}
+.arow:active,.cm3r:active,.np3:active,.cr3:active{transform:scale(.985)}
+#view>.blk:nth-child(n+7){content-visibility:auto;contain-intrinsic-size:auto 360px}
 @media (min-width:900px){
 #view>.hero,#view>.blk:has(>.hero){grid-row:span 2}
 #view>.blk.qa3{margin-top:0;align-self:start;padding:18px 8px;border-radius:24px;background:var(--card);border:1px solid var(--line)}
@@ -613,7 +623,7 @@ form.wiz .stp{display:none}form.wiz .stp.on{display:block;animation:stpin .32s c
 .bio{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px auto 0;padding:10px 18px;border-radius:99px;background:color-mix(in srgb,var(--hero-ink) 12%,transparent);font-weight:700}
 .imp{background:var(--soft);border-radius:16px;padding:12px 14px;margin-top:10px;font-size:13.5px}.imp b{font-weight:700}
 #veil[hidden]{display:none}
-.sheet{overflow-x:hidden;background:var(--card);width:min(560px,100%);max-height:calc(100% - 64px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:none;border-radius:28px 28px 0 0;padding:0 18px 22px;cursor:auto;animation:up .3s cubic-bezier(.2,.9,.3,1);transition:transform .24s cubic-bezier(.2,.8,.2,1);will-change:transform}
+.sheet{overflow-x:hidden;background:var(--card);width:min(560px,100%);max-height:calc(100% - 64px - env(safe-area-inset-top));overflow:auto;overscroll-behavior:none;border-radius:28px 28px 0 0;padding:0 18px 22px;cursor:auto;animation:up .24s cubic-bezier(.2,.9,.3,1);transition:transform .24s cubic-bezier(.2,.8,.2,1);will-change:transform}
 @keyframes up{from{transform:translateY(100%)}}
 .grab{position:sticky;top:0;z-index:3;height:34px;cursor:grab;touch-action:none;margin:0 -18px 4px;background:var(--card);border-radius:28px 28px 0 0;touch-action:none}
 .grab::after{content:"";position:absolute;left:50%;top:9px;width:42px;height:5px;margin-left:-21px;border-radius:99px;background:var(--line)}
@@ -626,7 +636,7 @@ form.wiz .stp{display:none}form.wiz .stp.on{display:block;animation:stpin .32s c
 .jit b{font-weight:600}.jit small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.jit .v{font:700 15px var(--disp);white-space:nowrap}
 .jsum{background:var(--hero);color:var(--hero-ink);border-radius:20px;padding:14px 16px;margin-top:6px}.jsum .acc{border-color:color-mix(in srgb,var(--hero-ink) 14%,transparent)}.jsum .acc b{color:var(--hero-ink)}
 .jsum .k{font-size:12px;color:var(--hero-mute);font-weight:700;letter-spacing:.06em;text-transform:uppercase}.jsum .big{font:800 28px var(--disp);letter-spacing:-.03em;margin:2px 0 6px}.jsum p{margin:6px 0 0;font-size:14px;color:var(--hero-mute)}
-.acc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0}
+div.acc{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0}
 .acc+.acc{border-top:1px solid var(--line)}
 .acc b{font:700 16px var(--disp);white-space:nowrap}.acc .neg{color:var(--bad)}
 .acc.tot{border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}.acc.tot b{color:var(--ink)}
@@ -1150,13 +1160,12 @@ function fugasHTML(st){if(!st.isCur&&!st.past||(S.demo&&C().fq))return'';const d
    +'<p class="fgood">Recortando a la mitad, te quedan <b class="money">'+fmt(tot/2)+'</b> más por año.</p></div></section>'}
 /* ---------- movimiento: número que corre, tarjeta 3D, bloques que entran, monedas al guardar ---------- */
 const RMO=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function appFx(){if(RMO)return;const h=$('.hero');if(!h)return;
-  const big=h.querySelector('.big'),key=S.month+'|'+S.tab;if(big&&S.fxKey!==key){S.fxKey=key;const txt=big.textContent,m=txt.match(/^(\D*)([\d.]+)(.*)$/);if(m){const to=+m[2].replace(/\./g,''),t0=performance.now(),pre=m[1],suf=m[3];
-    const st=t=>{const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,4);big.textContent=pre+Math.round(to*e).toLocaleString('es-AR')+suf;if(k<1&&big.isConnected)requestAnimationFrame(st);else big.textContent=txt};requestAnimationFrame(st)}
-    document.querySelectorAll('#view .blk').forEach((b,i)=>{b.style.setProperty('--n',Math.min(i,8));b.classList.remove('blkin');void b.offsetWidth;b.classList.add('blkin')})}
+function appFx(){const h=$('.hero');if(!h)return;
+  const big=h.querySelector('.big'),key=S.month+'|'+S.tab;if(!RMO&&big&&S.fxKey!==key){S.fxKey=key;const txt=big.textContent,m=txt.match(/^(\D*)([\d.]+)(.*)$/);if(m){const to=+m[2].replace(/\./g,''),t0=performance.now(),pre=m[1],suf=m[3];
+    const st=t=>{const k=Math.min(1,(t-t0)/560),e=1-Math.pow(1-k,4);big.textContent=pre+Math.round(to*e).toLocaleString('es-AR')+suf;if(k<1&&big.isConnected)requestAnimationFrame(st);else big.textContent=txt};requestAnimationFrame(st)}}
   if(!h.querySelector('.hsheen')){const sp=document.createElement('i');sp.className='hsheen';h.prepend(sp)}
-  if(!h._fx){h._fx=1;h.addEventListener('click',()=>{if(!GYRO.on)gyroAsk()},{once:false});const mv=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--hrx',(-y*9).toFixed(1)+'deg');h.style.setProperty('--hry',(x*11).toFixed(1)+'deg');h.style.setProperty('--hgx',(x+.5)*100+'%');h.style.setProperty('--hgy',(y+.5)*100+'%');h.style.setProperty('--hsp',(55-x*40)+'%');h.style.setProperty('--tx',(x*2).toFixed(2));h.style.setProperty('--ty',(y*2).toFixed(2));heroWake()};
-    h.addEventListener('pointermove',mv);h.addEventListener('pointerleave',heroRest);h.addEventListener('pointerup',heroRest)}
+  if(!h._fx){h._fx=1;h.addEventListener('click',()=>{if(!GYRO.live)gyroAsk(true)},{once:false});const mv=e=>{const r=h.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;h.style.setProperty('--hrx',(-y*9).toFixed(1)+'deg');h.style.setProperty('--hry',(x*11).toFixed(1)+'deg');h.style.setProperty('--hgx',(x+.5)*100+'%');h.style.setProperty('--hgy',(y+.5)*100+'%');h.style.setProperty('--hsp',(55-x*40)+'%');h.style.setProperty('--tx',(x*2).toFixed(2));h.style.setProperty('--ty',(y*2).toFixed(2));heroWake()};
+    h.addEventListener('pointermove',mv,{passive:true});h.addEventListener('pointerleave',heroRest);h.addEventListener('pointerup',heroRest);h.addEventListener('pointercancel',heroRest)}
   hero3dExtras(h)}
 
 
@@ -1231,21 +1240,21 @@ function shareGo(){const c=SHR.c;if(!c)return;c.toBlob(b=>{const f=new File([b],
 let heroT=0;
 function heroWake(keep){const h=$('.hero');if(!h)return;h.classList.remove('idle');clearTimeout(heroT);if(!keep||!GYRO.live)heroT=setTimeout(heroRest,keep?4000:1800)}
 function heroRest(){const h=$('.hero');if(!h)return;['--hrx','--hry'].forEach(k=>h.style.setProperty(k,'0deg'));['--tx','--ty'].forEach(k=>h.style.setProperty(k,'0'));if(!RMO&&!GYRO.live)setTimeout(()=>{if(!GYRO.live&&h.isConnected)h.classList.add('idle')},300)}
-function hero3dExtras(h){if(RMO)return;
-  if(!GYRO.live&&!h.classList.contains('idle'))h.classList.add('idle');
+function hero3dExtras(h){
+  if(!RMO&&!GYRO.live&&!h.classList.contains('idle'))h.classList.add('idle');
   const D=window.DeviceOrientationEvent,needs=D&&typeof D.requestPermission==='function';
   if(needs&&!GYRO.live&&gyroOk()&&!(localStorage.getItem(LS+'.gyroOn')||localStorage.getItem(LS+'.gyroAsk'))&&!h.querySelector('.h3d')){const b=document.createElement('button');b.type='button';b.className='h3d';b.textContent='✨ Activar 3D';b.setAttribute('aria-label','Activar movimiento 3D de la tarjeta');
-    b.addEventListener('click',e=>{e.stopPropagation();D.requestPermission().then(r=>{localStorage.setItem(LS+'.gyroAsk','1');if(r==='granted'){localStorage.setItem(LS+'.gyroOn','1');gyroStart();b.remove();h.classList.remove('idle')}else toast('Se activa en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})});h.appendChild(b)}
+    b.addEventListener('click',e=>{e.stopPropagation();gyroAsk(true)});h.appendChild(b)}
   if(S.colKey!==S.month){S.colKey=S.month;h.querySelectorAll('.days span').forEach(x=>x.classList.add('grow3'))}}
 /* v28 · los bloques de más abajo entran en 3D cuando llegás a ellos */
 let IO3=null;
 function blocks3d(){if(RMO||!('IntersectionObserver' in window))return;if(IO3)IO3.disconnect();const vh=innerHeight;
-  IO3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;IO3.unobserve(b);b.classList.add('in3d');setTimeout(()=>b.classList.remove('pre3d','in3d'),800)}}),{rootMargin:'0px 0px -6% 0px',threshold:.12});
+  IO3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const b=e.target;IO3.unobserve(b);b.classList.add('in3d');setTimeout(()=>b.classList.remove('pre3d','in3d'),420)}}),{rootMargin:'0px 0px -6% 0px',threshold:.12});
   document.querySelectorAll('#view>.blk').forEach(b=>{if(b.getBoundingClientRect().top>vh*.92){b.classList.add('pre3d');IO3.observe(b)}})}
 /* v26 · tarjeta de vidrio que se mueve con el celu */
 let GYRO={on:false,b0:null,raf:0,v:null};
 function gyroOk(){return C().gyro!==false}
-function gyroStart(){if(GYRO.on||RMO||!gyroOk()||!('DeviceOrientationEvent' in window))return;GYRO.on=true;GYRO.n=null;GYRO.c=[0,0];GYRO.t=[0,0];
+function gyroStart(){if(GYRO.on||!gyroOk()||!('DeviceOrientationEvent' in window))return;GYRO.on=true;GYRO.n=null;GYRO.c=[0,0];GYRO.t=[0,0];
   addEventListener('deviceorientation',e=>{if(e.beta==null)return;let b=e.beta,g=e.gamma||0;
     /* cerca de vertical el giroscopio da saltos en gamma: se atenúa y se descartan saltos bruscos */
     const up=Math.max(0,Math.min(1,(Math.abs(b)-62)/22));g=g*(1-up*.75);
@@ -1258,9 +1267,9 @@ function gyroDraw(){GYRO.raf=0;if(!gyroOk())return;const c=GYRO.c,t=GYRO.t;c[0]+
   const h=$('.hero');if(h){heroWake(true);h.style.setProperty('--tx',(ry/6).toFixed(3));h.style.setProperty('--ty',(-rx/6).toFixed(3));h.style.setProperty('--hrx',rx.toFixed(2)+'deg');h.style.setProperty('--hry',ry.toFixed(2)+'deg');h.style.setProperty('--hgx',(50+ry*5).toFixed(1)+'%');h.style.setProperty('--hgy',(30-rx*5).toFixed(1)+'%');h.style.setProperty('--hsp',(55-ry*4).toFixed(1)+'%')}
   const pc=document.querySelector('.pcard .pin');if(pc&&!pc._drag){pc.parentNode.style.setProperty('--psp',(60-ry*4).toFixed(1)+'%')}
   if(Math.abs(t[0]-c[0])>.05||Math.abs(t[1]-c[1])>.05)GYRO.raf=requestAnimationFrame(gyroDraw)}
-function gyroAsk(force){const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){if(!force&&localStorage.getItem(LS+'.gyroAsk'))return;localStorage.setItem(LS+'.gyroAsk','1');D.requestPermission().then(r=>{if(r==='granted'){localStorage.setItem(LS+'.gyroOn','1');gyroStart()}else if(force)toast('Activalo en Ajustes del iPhone › Safari › Movimiento y orientación.')}).catch(()=>{})}else gyroStart()}
+function gyroAsk(force){const D=window.DeviceOrientationEvent;if(D&&typeof D.requestPermission==='function'){if(!force&&localStorage.getItem(LS+'.gyroAsk'))return;let p;try{p=D.requestPermission()}catch(e){return}p.then(r=>{localStorage.setItem(LS+'.gyroAsk','1');if(r==='granted'){localStorage.setItem(LS+'.gyroOn','1');localStorage.removeItem(LS+'.gyroNo');gyroStart();$$('.h3d').forEach(b=>b.remove())}else{localStorage.setItem(LS+'.gyroNo','1');if(force&&!S.gyroToast){S.gyroToast=1;toast('El iPhone no dio permiso de movimiento. Cerrá Vueltos del todo, volvé a abrirla y tocá la tarjeta para que lo pida de nuevo.')}}}).catch(()=>{})}else gyroStart()}
 if(!(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'))setTimeout(gyroStart,800);
-else if((localStorage.getItem(LS+'.gyroOn')||localStorage.getItem(LS+'.gyroAsk'))){const go=()=>{removeEventListener('touchend',go,true);removeEventListener('click',go,true);if(GYRO.on)return;try{DeviceOrientationEvent.requestPermission().then(r=>{if(r==='granted'){gyroStart();$$('.h3d').forEach(b=>b.remove())}}).catch(()=>{})}catch(e){}};addEventListener('touchend',go,true);addEventListener('click',go,true)}
+else if(localStorage.getItem(LS+'.gyroOn')||(localStorage.getItem(LS+'.gyroAsk')&&!localStorage.getItem(LS+'.gyroNo'))){const go=()=>{if(GYRO.live)return off();let p;try{p=DeviceOrientationEvent.requestPermission()}catch(e){return}p.then(r=>{off();if(r==='granted'){gyroStart();$$('.h3d').forEach(b=>b.remove())}else localStorage.setItem(LS+'.gyroNo','1')}).catch(()=>{})},off=()=>{removeEventListener('click',go,true);removeEventListener('touchend',go,true)};addEventListener('click',go,true);addEventListener('touchend',go,true)}
 
 /* v26 · fajos de plata recuperada (isométrico, SVG) */
 function fajosHTML(tot){if(!(tot>0))return'';const U=[1000,2500,5000,10000,25000,50000,100000,250000,500000,1e6,2.5e6,5e6,1e7];let u=U[U.length-1];for(const x of U){if(tot/x<=16){u=x;break}}
@@ -1487,7 +1496,7 @@ V.ajustes=()=>{const c=S.cfg,pend=Object.keys(store.dirty).length,st=!API?(FB&&F
   +blk('Avisos por mail','<div class="field"><label for="s-mf">Gastos fijos por vencer<small>un mail el día anterior</small></label><input type="checkbox" id="s-mf" class="sw"'+(c.mailFijos!==false?' checked':'')+'></div><div class="field"><label for="s-ms">Resumen semanal<small>los lunes a la mañana</small></label><input type="checkbox" id="s-ms" class="sw"'+(c.mailSemana!==false?' checked':'')+'></div>')
   +blk('Movimiento','<p class="mute" style="margin:0 0 10px;font-size:13px">La tarjeta principal se inclina apenas cuando movés el celu, como si fuera de vidrio.</p><button class="btn'+(C().gyro===false?' ghost':'')+'" data-act="gyro">'+(C().gyro===false?'Activar movimiento':'Movimiento activado')+'</button>')
   +blk('Apariencia','<div class="themes">'+Object.keys(THX).map(k=>{const L=palette(k,isDark()),lock=!THX[k].free&&!(API?c.pro:can('temas'));return'<button class="th'+(themeKey()===k?' on':'')+(lock?' lock':'')+'" data-act="theme" data-id="'+k+'"><i style="background:'+(L.metal&&L.metal.indexOf('gradient')>0?L.metal:L.acc)+'"></i><i style="background:'+L.hero+'"></i><i style="background:'+L.bg+';border:1px solid var(--line)"></i><span>'+THX[k].n+(THX[k].free?'':' <em>'+(lock?'🔒 ':'')+'Premium</em>')+'</span></button>'}).join('')+'</div><div class="seg" style="grid-template-columns:1fr 1fr 1fr;margin:14px 0 0">'+[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(m=>'<button data-act="mode" data-id="'+m[0]+'" class="'+((c.mode||'auto')===m[0]?'on':'')+'">'+m[1]+'</button>').join('')+'</div>')
-  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 32.</p>')
+  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 33.</p>')
   +blk('Categorías','<p class="mute" style="margin:0 0 6px;font-size:12.5px">Tocá el ícono para cambiar ícono, color y subcategorías. El tope del mes va en pesos.</p>'
   +c.cats.map((k,i)=>'<div class="cedit" data-i="'+i+'"><button class="ico" style="--c:'+esc(PAL[k.k]||PAL[9])+'" data-act="cpick" data-id="'+i+'" aria-label="Cambiar ícono y color de '+esc(k.n)+'">'+ic(k.i)+'</button><input class="in" id="c-n-'+i+'" data-f="n" value="'+esc(k.n)+'" aria-label="Nombre"><input class="in num" id="c-b-'+i+'" data-f="b" inputmode="numeric" value="'+esc(nf(k.b))+'" placeholder="Tope" aria-label="Tope mensual"><button class="btn danger" data-act="cdel" data-id="'+i+'" aria-label="Borrar '+esc(k.n)+'" style="padding:6px">✕</button></div>').join('')
   +'<button class="btn ghost" data-act="cadd" style="margin-top:10px">Agregar categoría</button>','full')
@@ -2369,7 +2378,11 @@ function submitGoal(){readGoal();const amt=parseAmt(G.amt),n=String(G.n||'').tri
 
 let toastT=0;function toast(msg,btn,fn){const t=$('#toast');t.textContent=msg;if(btn){const b=document.createElement('button');b.textContent=btn;b.onclick=()=>{t.hidden=true;fn()};t.appendChild(b)}t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,btn?6000:2400)}
 function csv(){const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';return['fecha;tipo;monto;moneda;categoria;descripcion;detalle;medio;cuenta_negocio;cuotas;fijo;te_deben;lugar',...[...S.movs].sort(byDate).filter(m=>m.t!=='j').map(m=>m.t==='c'?[m.d,'devolucion',String(m.amt).replace('.',','),m.cur,'',q('Te devolvieron: '+((S.movs.find(x=>x.id===m.ref)||{}).note||'')),'',q(srcLabel(m.pay)),'',1,'no'].join(';'):m.t==='x'?[m.d,'movimiento',String(m.amt).replace('.',','),m.cur,'',q(m.note),'',q(srcLabel(m.from)+' a '+srcLabel(m.to)),'',1,'no'].join(';'):[m.d,m.t==='g'?'gasto':'ingreso',String(m.amt).replace('.',','),m.cur,q(m.t==='g'?cat(m.cat).n:''),q(m.note),q(m.det),q(payN(m.pay)),cajaN(m.caja),m.cuotas||1,m.fijo?'si':'no',m.debt?String(m.debt).replace('.',','):'',q(m.shop)].join(';'))].join('\n')}
-function setTab(t,push){if(!V[t])t='inicio';S.all=false;S.tab=t;if(push&&location.hash!=='#'+t)location.hash=t;render();enter();window.scrollTo(0,0)}
+function setTab(t,push){if(!V[t])t='inicio';S.all=false;S.tab=t;if(push&&location.hash!=='#'+t)location.hash=t;
+  /* el botón de abajo se marca al instante y la pantalla se arma en el cuadro siguiente: el toque se siente inmediato */
+  document.querySelectorAll('.dock a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));
+  if(!push){render();enter();window.scrollTo(0,0);return}
+  cancelAnimationFrame(S.tabRaf);S.tabRaf=requestAnimationFrame(()=>{S.tabRaf=0;render();enter();window.scrollTo(0,0)})}
 
 /* ---------- eventos ---------- */
 document.addEventListener('input',ev=>{const t=ev.target;if(!t||!t.id)return;if(t.classList.contains('num')&&/^(t-c|t-t|p-m|it-p|d-m)$/.test(t.id))fmtIn(t);if(t.id==='d-m')drawLive();if(/^(t-c|t-t|t-inf|t-pf)$/.test(t.id))drawRes();if(/^(p-m|p-d|t-pf|t-inf)$/.test(t.id))drawPF();if(/^it-/.test(t.id))itHint();if(/^k-/.test(t.id)){if(t.classList.contains('num')&&t.id!=='k-d')fmtIn(t);drawCalc()}if(t.id==='al-v')fmtIn(t)});
