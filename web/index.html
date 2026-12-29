@@ -408,6 +408,28 @@ html.gl .coins{display:none}
   .ticket{transform:none}.hero h1 .wd{opacity:1;transform:none}.stamp{transform:translateZ(70px) rotate(-12deg)}
   .rain{display:none}.rv,.lk{opacity:1;transform:none}
 }
+
+/* funciones destacadas, cada una con su sección */
+.spot{overflow:hidden}
+.spw{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,90px);align-items:center}
+.spt h2{max-width:13ch}
+.spl{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;max-width:44ch}
+.spl li{display:flex;gap:12px;align-items:flex-start;font-size:17px;line-height:1.45;font-weight:600}
+.spl svg{flex:none;margin-top:2px;width:26px;height:26px;padding:4px;border-radius:99px;background:var(--mint);color:var(--ink)}
+.sph{justify-self:center;width:min(300px,78vw);aspect-ratio:300/630;border-radius:46px;background:#0B1F17;padding:11px;box-shadow:0 50px 80px -40px rgba(15,43,32,.75),inset 0 0 0 2px #2A4A3C;position:relative;transform:rotate(-3deg)}
+.sph img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:36px;display:block}
+.sp1{background:var(--paper)}
+.sp2{background:var(--ink);color:var(--paper)}
+.sp2 h2{color:var(--white)}.sp2 .sub{color:#B8C9BF}
+.sp2 .sph{transform:rotate(3deg);box-shadow:0 50px 90px -40px rgba(0,0,0,.8),inset 0 0 0 2px #2A4A3C}
+.sp3{background:linear-gradient(150deg,#12A06A,var(--green) 55%,#0A6B45);color:#fff}
+.sp3 h2{color:#fff}.sp3 .sub{color:rgba(255,255,255,.88)}
+.sp3 .spl svg{background:#fff;color:var(--green)}
+.sst{justify-self:center;width:min(300px,74vw);aspect-ratio:9/16;border-radius:30px;overflow:hidden;transform:rotate(3deg);box-shadow:0 50px 80px -36px rgba(5,40,25,.8),0 0 0 6px rgba(255,255,255,.14)}
+.sst img{width:100%;height:100%;object-fit:cover;display:block}
+.spot .rv.sph:not(.in),.spot .rv.sst:not(.in){opacity:0;transform:translateY(40px) rotate(0deg)}
+.spot .sph,.spot .sst{transition:opacity .6s ease-out,transform .8s cubic-bezier(.2,.9,.3,1.1)}
+@media (max-width:860px){.spw{grid-template-columns:1fr;gap:44px}.sp2 .spw .sph{order:2}.spl li{font-size:16px}}
 </style>
 </head>
 <body>
@@ -513,6 +535,30 @@ html.gl .coins{display:none}
  </div></div>
 </div></div></section>
 
+<section class="spot sp1" id="importar"><div class="w spw">
+  <div class="spt">
+    <h2 class="rv">Sacás captura.<br>Se anota sola.</h2>
+    <p class="sub rv">Subí capturas de tu billetera o el PDF del resumen de la tarjeta. Vueltos lee cada movimiento y te muestra todo para revisar antes de guardar.</p>
+    <ul class="spl rv"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Mercado Pago, Brubank, Ualá, Naranja X, Galicia y más</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El resumen con compras, cuotas e impuestos separados</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No repite lo que ya habías anotado</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Las imágenes no se guardan</li></ul>
+  </div>
+  <div class="sph rv"><img src="app-importar.jpg" alt="Vueltos leyendo capturas de Mercado Pago y preguntando por dos transferencias" loading="lazy" width="600" height="1299"></div>
+</div></section>
+<section class="spot sp2" id="avisos"><div class="w spw">
+  <div class="sph rv"><img src="app-avisos.jpg" alt="Avisos de Vueltos: un gasto fijo sin cargar, la tarjeta que vence y el resumen que cerró" loading="lazy" width="600" height="1299"></div>
+  <div class="spt">
+    <h2 class="rv">Te avisa antes de que duela.</h2>
+    <p class="sub rv">No tenés que acordarte de nada. Lo importante aparece arriba de todo, con el botón para resolverlo.</p>
+    <ul class="spl rv"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>La tarjeta que vence en dos días</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El gasto fijo que te olvidaste de cargar</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El resumen que acaba de cerrar, listo para subir</li></ul>
+  </div>
+</div></section>
+<section class="spot sp3" id="compartir"><div class="w spw">
+  <div class="spt">
+    <h2 class="rv">Tu mes, listo para historias.</h2>
+    <p class="sub rv">Una imagen con cómo te fue, en qué se te fue y cuánto recuperaste. Un toque y la subís.</p>
+    <ul class="spl rv"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vos elegís si se ven los montos o solo porcentajes</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lista en el tamaño justo para historias</li></ul>
+  </div>
+  <div class="sst rv"><img src="app-share.jpg" alt="Imagen para historias con el resumen del mes hecha por Vueltos" loading="lazy" width="540" height="960"></div>
+</div></section>
 <section class="all"><div class="w">
  <h2 class="rv">Todas tus finanzas en un solo lugar.</h2>
  <div class="feat t3">
