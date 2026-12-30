@@ -153,7 +153,7 @@ const firebase={async init(cb){const V='10.12.2',B='https://www.gstatic.com/fire
 const DB=DEMO?demo:firebase;if(!DEMO)$('#root').innerHTML='<div class="login"><div class="card"><p>Cargando…</p></div></div>';
 
 /* ==== Acciones ==== */
-async function aprobar(pid){const p=S.pays.find(x=>x.id===pid);if(!p)return;const u=S.users.find(x=>x.id===p.uid);const dur=(p.periodo==='a'?365:30)*DAY,base=Math.max(now(),u&&u.pagoHasta||0);
+async function aprobar(pid){const p=S.pays.find(x=>x.id===pid);if(!p)return;const u=S.users.find(x=>x.id===p.uid);const dur=(p.periodo==='a'?365:30)*DAY,base=Math.max(now(),u&&u.pagoHasta||0,u&&u.pruebaHasta||0);
   await DB.pay(pid,{estado:'aprobado',aprobado:now(),por:S.me.email});if(u)await DB.user(u.id,{plan:p.plan,periodo:p.periodo,pagoHasta:base+dur,suspendido:false});
   await DB.log('Aprobó el pago de '+PLANES[p.plan]+' de '+p.nombre+' ('+money(p.informado||p.monto)+')');toast('Pago aprobado. '+p.nombre.split(' ')[0]+' tiene '+PLANES[p.plan]+' hasta el '+fd(base+dur)+'.');render()}
 async function rechazar(pid){const motivo=prompt('¿Por qué lo rechazás? (lo ve el cliente)','No encontramos la transferencia');if(motivo===null)return;const p=S.pays.find(x=>x.id===pid);
