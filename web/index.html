@@ -212,7 +212,7 @@ section{padding:clamp(80px,11vw,140px) 0;position:relative}
 .ft2.big h3{font-size:28px}.ft2.big p{font-size:17px}
 .ft2.big p{color:rgba(255,255,255,.88)}
 .ft2.dk{grid-column:span 2;background:var(--ink);color:var(--paper)}
-@media (min-width:861px){}
+@media (min-width:861px){.feat>.ft2:nth-last-child(-n+2){grid-column:span 2}}
 .ft2.dk p{color:#B8C9BF}
 
 /* ---------- antes / después (deslizador) ---------- */
@@ -422,14 +422,9 @@ html.gl .coins{display:none}
 .sp2{background:var(--ink);color:var(--paper)}
 .sp2 h2{color:var(--white)}.sp2 .sub{color:#B8C9BF}
 .sp2 .sph{transform:rotate(3deg);box-shadow:0 50px 90px -40px rgba(0,0,0,.8),inset 0 0 0 2px #2A4A3C}
-.sp3{background:linear-gradient(150deg,#12A06A,var(--green) 55%,#0A6B45);color:#fff}
-.sp3 h2{color:#fff}.sp3 .sub{color:rgba(255,255,255,.88)}
-.sp3 .spl svg{background:#fff;color:var(--green)}
-.sst{justify-self:center;width:min(300px,74vw);aspect-ratio:9/16;border-radius:30px;overflow:hidden;transform:rotate(3deg);box-shadow:0 50px 80px -36px rgba(5,40,25,.8),0 0 0 6px rgba(255,255,255,.14)}
-.sst img{width:100%;height:100%;object-fit:cover;display:block}
 .spot .rv.sph:not(.in),.spot .rv.sst:not(.in){opacity:0;transform:translateY(40px) rotate(0deg)}
 .spot .sph,.spot .sst{transition:opacity .6s ease-out,transform .8s cubic-bezier(.2,.9,.3,1.1)}
-@media (max-width:860px){.spw{grid-template-columns:1fr;gap:44px}.sp2 .spw .sph{order:2}.spl li{font-size:16px}}
+@media (max-width:860px){.spot{padding:64px 0}.spw{grid-template-columns:1fr;gap:30px}.sp2 .spw .sph{order:2}.spl{margin-top:18px;gap:10px}.spl li{font-size:15.5px}.sph{width:min(210px,56vw);border-radius:34px;padding:8px}.sph img{border-radius:27px}}
 </style>
 </head>
 <body>
@@ -523,7 +518,7 @@ html.gl .coins{display:none}
  <div>
   <h2>Así te vuelve la plata.</h2>
   <ol class="steps" id="steps">
-   <li class="on"><h3><span>1</span>Se carga solo</h3><p>Lo dictás, le sacás foto al ticket o subís capturas del banco y el resumen de la tarjeta. Anota todo sin repetir.</p></li>
+   <li class="on"><h3><span>1</span>Anotás en 3 segundos</h3><p>Lo dictás como hablás o le sacás foto al ticket. Se completa solo.</p></li>
    <li><h3><span>2</span>Ves dónde se te va</h3><p>Cómo venís contra lo de siempre, en qué se fue y cuánto se te escapa por año.</p></li>
    <li><h3><span>3</span>Recuperás y crece</h3><p>Cuánto ahorraste y dónde rinde más esa plata.</p></li>
   </ol>
@@ -551,25 +546,15 @@ html.gl .coins{display:none}
     <ul class="spl rv"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>La tarjeta que vence en dos días</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El gasto fijo que te olvidaste de cargar</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>El resumen que acaba de cerrar, listo para subir</li></ul>
   </div>
 </div></section>
-<section class="spot sp3" id="compartir"><div class="w spw">
-  <div class="spt">
-    <h2 class="rv">Tu mes, listo para historias.</h2>
-    <p class="sub rv">Una imagen con cómo te fue, en qué se te fue y cuánto recuperaste. Un toque y la subís.</p>
-    <ul class="spl rv"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Vos elegís si se ven los montos o solo porcentajes</li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Lista en el tamaño justo para historias</li></ul>
-  </div>
-  <div class="sst rv"><img src="app-share.jpg" alt="Imagen para historias con el resumen del mes hecha por Vueltos" loading="lazy" width="540" height="960"></div>
-</div></section>
 <section class="all"><div class="w">
  <h2 class="rv">Todas tus finanzas en un solo lugar.</h2>
  <div class="feat t3">
-  <div class="ft2 tl big rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v6M9 10l3 3 3-3"/><path d="M10 18h4"/></svg></div><h3>Importá todo de una</h3><p>Capturas de Mercado Pago, Brubank, Ualá o tu banco, y el PDF del resumen de la tarjeta. Separa compras, cuotas e impuestos y no repite lo que ya anotaste.</p></div>
-  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg></div><h3>Te avisa antes</h3><p>Vencimientos, gastos fijos y el resumen recién cerrado.</p></div>
-  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l5 11 4-8c1.4-2.8-.3-5-2.8-5H12"/><path d="M14.5 3l-2.5 2 2.5 2"/></svg></div><h3>Plata recuperada</h3><p>Lo que gastaste de menos que tu promedio, mes a mes.</p></div>
+  <div class="ft2 tl big rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l5 11 4-8c1.4-2.8-.3-5-2.8-5H12"/><path d="M14.5 3l-2.5 2 2.5 2"/></svg></div><h3>Plata recuperada</h3><p>Cuánto gastaste de menos frente a tu promedio, mes a mes. Lo ves crecer.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg></div><h3>Tu patrimonio</h3><p>Pesos, dólares y deudas en un número.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg></div><h3>Cero resumen sorpresa</h3><p>Cada cuota en su mes.</p></div>
-  <div class="ft2 tl dk rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></div><h3>Dónde rinde más</h3><p>Dólar más barato, plazo fijo y billeteras, comparados con la inflación.</p></div>
-  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.5-1.6L13 21l-2.5-1.6L8 21l-2-1.4z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>Súper más barato</h3><p>Foto al ticket y te avisa qué subió.</p></div>
+  <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2.5-1.6L13 21l-2.5-1.6L8 21l-2-1.4z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div><h3>¿Subió más que la inflación?</h3><p>Lo que pagás hoy contra la vez anterior y contra la inflación de su rubro.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3 19c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><path d="M15.5 5.6a3.2 3.2 0 0 1 0 6.2M18 14.4c1.6.7 2.7 2.4 3 4.6"/></svg></div><h3>Nadie te queda debiendo</h3><p>Dividís y cobrás por WhatsApp.</p></div>
+  <div class="ft2 tl dk rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l5-5 4 4 7-8"/><path d="M15 8h5v5"/></svg></div><h3>Dónde rinde más</h3><p>Dólar más barato, plazo fijo y billeteras, comparados con la inflación.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8.5 15l2.5-3.5 2 2 2.5-3.5"/></svg></div><h3>Compartí tu mes</h3><p>Una imagen para historias. Vos elegís si se ven los montos.</p></div>
   <div class="ft2 tl rv"><div class="ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5M12 14.5v2.5"/></svg></div><h3>Solo vos la ves</h3><p>Face ID y gastos ocultos.</p></div>
  </div>
