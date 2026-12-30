@@ -931,9 +931,17 @@ function parseTicket(text){const L=String(text||'').split(/\r?\n/).map(x=>x.repl
 const pkey=(shop,n)=>norm(shop)+'|'+norm(n).replace(/\b\d{5,}\b/g,'').trim();
 function priceBook(){return mz('pbook',()=>{const B={};for(const m of S.movs){if(m.t!=='g')continue;
     if(m.items&&m.items.length){for(const it of m.items){const k=pkey(m.shop||'',it.n);(B[k]||(B[k]=[])).push({d:m.d,p:it.p/(it.q||1),id:m.id,n:it.n,shop:m.shop||'',c:m.cat,sb:m.sub,cur:m.cur||'ARS'})}}
-    else if(m.note&&m.amt>0&&!(m.cuotas>1)&&!m.pend&&!/transferencia|pr[eé]stamo/i.test(m.note)){const k=pkey(m.shop||'','#'+m.note);(B[k]||(B[k]=[])).push({d:m.d,p:+m.amt,id:m.id,n:m.note,shop:m.shop||'',c:m.cat,sb:m.sub,cur:m.cur||'ARS',w:1})}
+    else if(m.note&&m.amt>0&&!(m.cuotas>1)&&!m.pend&&!/transferencia|pr[eé]stamo/i.test(m.note)&&samePrice(m)){const k=pkey(m.shop||'','#'+m.note);(B[k]||(B[k]=[])).push({d:m.d,p:+m.amt,id:m.id,n:m.note,shop:m.shop||'',c:m.cat,sb:m.sub,cur:m.cur||'ARS',w:1})}
 }
   for(const k in B)B[k].sort((a,b)=>a.d.localeCompare(b.d));return B})}
+/* solo se compara el gasto entero cuando es siempre “la misma cosa”: fijos, suscripciones, servicios, cuotas del gimnasio o la facu.
+   Un Uber, un pasaje o una compra del súper cambian según el viaje, el destino o lo que llevaste: ahí no hay aumento que medir. */
+function samePrice(m){if(m.fijo)return true;const c=m.cat,t=norm((m.sub||'')+' '+(m.note||''));
+  if(['suscripciones','educacion'].includes(c))return!/libro|material/.test(t);
+  if(c==='hogar')return/alquiler|expensa|luz|gas|agua|internet|celular|wifi|fibra|abono|cable/.test(t);
+  if(c==='deporte')return/gimnasio|gym|cuota|club|abono|pase/.test(t);
+  if(c==='salud')return/prepaga|obra social|cuota|peluquer|barber/.test(t);
+  return false}
 function priceDiff(k,p,d,excl,cur){const L=(priceBook()[k]||[]).filter(x=>x.id!==excl&&x.d<=d&&(!cur||x.cur===cur));const last=L[L.length-1];if(!last||!(last.p>0)||!(p>0))return null;const df=p-last.p;return{prev:last.p,d:last.d,df,pct:df/last.p*100,c:last.c,sb:last.sb}}
 function pcBadge(x){if(!x||Math.abs(x.pct)<.5)return'';return'<span class="pc '+(x.df>0?'up':'dn')+'">'+(x.df>0?'↑ ':'↓ ')+Math.abs(Math.round(x.pct))+'%</span>'}
 function priceChanges(){return mz('pchg'+today(),()=>{const B=priceBook(),from=addDays(today(),-90),o=[];for(const k in B){const L=B[k];if(L.length<2)continue;const b=L[L.length-1],a=[...L].reverse().find(x=>x!==b&&x.cur===b.cur&&ym(x.d)<ym(b.d))||L[L.length-2];if(b.d<from||!(a.p>0)||a.cur!==b.cur)continue;const pct=(b.p-a.p)/a.p*100;if(Math.abs(pct)>=1&&Math.abs(pct)<=300)o.push({n:b.n,shop:b.shop,a:a.p,b:b.p,pct,ad:a.d,d:b.d,cur:b.cur||'ARS',c:b.c||a.c,sb:b.sb||a.sb})}return o.sort((x,y)=>Math.abs(y.pct)-Math.abs(x.pct)).slice(0,8)})}
@@ -963,7 +971,7 @@ function pricesV3(){ipcLoad();const L=priceChanges();let est=false;
     return'<div class="pr3"><div class="pr3t"><b>'+esc(x.n)+'</b><small>'+(x.shop?esc(x.shop)+' · ':'')+'antes '+fmtC(x.a,x.cur)+', ahora '+fmtC(x.b,x.cur)+'</small></div>'
      +(ic?bar('Este gasto',x.pct,mx,'me')+bar(ic.dv==='gen'?'Inflación':esc(ic.name)+(ic.est?'*':''),ic.pct,mx,'ix')+'<p class="pr3v '+cl+'">'+(cl==='eq'?'Subió parecido a la inflación de su rubro':cl==='hi'?'Subió '+Math.round(g)+' puntos más que la inflación de su rubro':x.pct<0?'Bajó mientras su rubro subía':'Subió '+Math.round(-g)+' puntos menos que la inflación de su rubro')+'</p>'
        :'<div class="pr3n">'+pcBadge({pct:x.pct,df:x.b-x.a})+'</div>')+'</div>'}).join('');
-  return rows+'<p class="mute" style="margin:10px 0 0;font-size:12.5px">Mismo producto o gasto en el mismo lugar, comparado con lo que subió su rubro en el mismo período según el INDEC (total nacional'+(S.ipc?', datos hasta '+ipcLast()+(est?'. * Los meses que faltan se estiman con la inflación general':''):'')+'). Se arma con tus tickets, lo que cargás con “+ Producto” y los gastos que repetís con el mismo nombre.</p>'}
+  return rows+'<p class="mute" style="margin:10px 0 0;font-size:12.5px">Mismo producto o gasto en el mismo lugar, comparado con lo que subió su rubro en el mismo período según el INDEC (total nacional'+(S.ipc?', datos hasta '+ipcLast()+(est?'. * Los meses que faltan se estiman con la inflación general':''):'')+'). Se arma con los productos de tus tickets o de “+ Producto” (por unidad o por litro) y con los gastos que son siempre lo mismo, como alquiler, servicios, suscripciones o la cuota del gimnasio. Un Uber o un pasaje no se comparan: dependen del viaje.</p>'}
 function ipcLoad(){if(S.ipc)return;datos().then(d=>{if(d&&d.ipc){S.ipc=d.ipc;VER++;if(S.tab==='analisis'||S.sheet)render(true)}})}
 
 /* ---------- personas: quién te debe ---------- */
@@ -1649,7 +1657,7 @@ function itNames(shop){const B=priceBook(),k0=norm(shop||'')+'|',o=new Set(),all
 function itHint(){const h=$('#it-hint');if(!h||!D)return;const n=String(($('#it-n')||{}).value||'').trim(),q=parseAmt(($('#it-q')||{}).value)||1,p=parseAmt(($('#it-p')||{}).value),shop=String(($('#f-shop')||{}).value||D.shop||'').trim();
   const x=n&&p?priceDiff(pkey(shop,n),p/q,D.d||today(),D.id):null;if(!x||Math.abs(x.pct)<.5){const bh=n&&p?brandHint(n,'',q,p):'';h.className='hint'+(bh&&/más barato que este/.test(bh)?' up':bh?' dn':'');h.textContent=bh||(n&&p&&q>1?'Te queda a '+fmtC(p/q,D.cur)+' cada uno.':'');return}
   const dd=pD(x.d);h.className='hint '+(x.df>0?'up':'dn');const ic=ipcCmp(x.c||D.cat,x.sb||D.sub,n,x.d,D.d||today());h.textContent='La última vez'+(shop?' en '+shop:'')+' ('+dd.getDate()+'/'+(dd.getMonth()+1)+') estaba a '+fmtC(x.prev,D.cur)+(q>1?' cada uno':'')+': '+(x.df>0?'subió ':'bajó ')+Math.abs(Math.round(x.pct))+'%.'+(ic?' '+ipcLine(x.pct,ic):'')}
-function priceHint(){const h=$('#f-price');if(!h||!D||D.t!=='g'||(D.items||[]).length)return h&&(h.textContent='');const amt=parseAmt(($('#f-amt')||{}).value),n=String(D.note||'').trim();
+function priceHint(){const h=$('#f-price');if(!h||!D||D.t!=='g'||(D.items||[]).length||!samePrice({fijo:D.fijo,cat:D.cat,sub:D.sub,note:D.note}))return h&&(h.textContent='');const amt=parseAmt(($('#f-amt')||{}).value),n=String(D.note||'').trim();
   const x=n&&amt?priceDiff(pkey(D.shop||'','#'+n),amt,D.d||today(),D.id,D.cur):null;if(!x||Math.abs(x.pct)<.5){h.className='hint';h.textContent='';return}
   const dd=pD(x.d);h.className='hint '+(x.df>0?'up':'dn');const ic=ipcCmp(D.cat||x.c,D.sub||x.sb,n,x.d,D.d||today());h.textContent='La última vez ('+dd.getDate()+'/'+(dd.getMonth()+1)+(D.shop?' en '+D.shop:'')+') pagaste '+fmtC(x.prev,D.cur)+': '+(x.df>0?'subió ':'bajó ')+fmtC(Math.abs(x.df),D.cur)+' ('+Math.abs(Math.round(x.pct))+'%).'+(ic?' '+ipcLine(x.pct,ic):'')}
 async function addPhoto(scan){const f=await pickImg(scan);if(!f||!D)return;const sc=$('#scan');
