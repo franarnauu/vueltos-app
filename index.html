@@ -833,10 +833,15 @@ function fmtC(v,cur){const a=Math.abs(v);return(v<0?'−':'')+(cur==='USD'?'US$\
 function balances(){return mz('bal'+S.demo+today(),()=>{const b={},td=today();for(const a of accts())b[a.id]=Number(a.ini)||0;
   for(const m of(S.demo?(DEMO||(DEMO=mkDemo())):S.movs)){if(m.d>td||(S.demo&&ym(m.d)!==ym(td)))continue;
     if(m.t==='x'){if(m.from in b)b[m.from]-=m.amt;if(m.to in b)b[m.to]+=(m.amt2||m.amt);continue}
-    const a=acct(m.pay);if(!a)continue;const r=m.tc||TC(),v=m.cur===a.cur?m.amt:(a.cur==='ARS'?m.amt*r:m.amt/r);b[a.id]+=m.t==='i'||m.t==='c'?v:-v}
+    const a=acct(m.pay);if(!a)continue;const r=m.tc||TC(),v=m.cur===a.cur?m.amt:(a.cur==='ARS'?m.amt*r:m.amt/r);b[a.id]+=m.t==='i'||m.t==='c'?v:-v;
+    /* tu parte de una juntada que pagó otro: sale de tu cuenta recién cuando se la pasás */
+    if(m.owe)for(const o of m.owe)if(!o.paid||o.paid>td)b[a.id]+=a.cur==='ARS'?o.amt:o.amt/r}
   return b})}
 function owedMap(){return mz('owed',()=>{const paid={},o={};for(const m of S.movs)if(m.t==='c')paid[m.ref]=(paid[m.ref]||0)+m.amt;
   for(const m of S.movs)if(m.t==='g'&&m.debt>0)o[m.id]=Math.max(0,m.debt-(paid[m.id]||0));return o})}
+const oweList=()=>S.movs.filter(m=>m.t==='g'&&m.owe&&m.owe.some(o=>!o.paid)).sort(byDate).flatMap(g=>g.owe.map((o,i)=>({g,o,i})).filter(x=>!x.o.paid));
+function oweHTML(){const L=oweList();if(!L.length)return'';return blk('Le debés a',L.map(({g,o,i})=>'<div class="fijo"><span class="av" style="--c:'+avc(o.p)+'">'+esc(ini(pname(o.p)))+'</span><span><b>'+esc(pname(o.p))+'</b><br><span class="mute">'+esc(g.note||'Juntada')+' · <span class="money">'+fmtC(o.amt,'ARS')+'</span></span></span><button class="btn" data-act="owepay" data-id="'+esc(g.id)+'" data-i="'+i+'">Ya le pagué</button></div>').join('')+'<p class="mute" style="margin:8px 0 0;font-size:12.5px">Cuando lo toques, se descuenta de '+esc(srcLabel(L[0].g.pay))+(L.some(x=>x.g.pay!==L[0].g.pay)?' (o la cuenta que elegiste en cada juntada)':'')+'. El gasto ya está contado.</p>')}
+function owePay(id,i){const g=S.movs.find(m=>m.id===id);if(!g||!g.owe||!g.owe[i])return;const old={...g},o=g.owe[i];saveMov({...g,owe:g.owe.map((x,k)=>k===i?{...x,paid:today()}:x)});toast('Anotado: le pasaste '+fmtC(o.amt,'ARS')+' a '+pname(o.p)+'.','Deshacer',()=>saveMov(old))}
 function owedList(){const o=owedMap();return S.movs.filter(m=>o[m.id]>.009).sort(byDate).map(g=>({g,left:o[g.id]}))}
 function owedHTML(){const L=owedList();if(!L.length)return'';const v=C().view;let t=0;
   const rows=L.map(({g,left})=>{t+=g.cur===v?left:(v==='ARS'?left*(g.tc||TC()):left/(g.tc||TC()));const c=cat(g.cat),dd=pD(g.d);
@@ -1061,8 +1066,8 @@ function need(f){if(can(f))return true;paywall(f);return false}
 const pcfg=()=>({...PREDEF,...(S.pcfg||{}),precios:{...PREDEF.precios,...((S.pcfg||{}).precios||{})}});
 const precio=(p,per)=>((pcfg().precios[p]||{})[per||'m'])||0;
 let cacheT=0;function cache(){if(!cacheT)cacheT=setTimeout(flush,0)}
-function flush(){clearTimeout(cacheT);cacheT=0;try{localStorage.setItem(LS,JSON.stringify({movs:S.movs,cfg:S.cfg,dirty:store.dirty,cfgDirty:store.cfgDirty,since:store.since,fs:store.fsSince||0,rate:[S.rate,S.rateDate]}))}catch(e){}}
-function loadCache(){try{for(const k of ['','.code','.src','.caja','.pin','.pins']){const o=localStorage.getItem('mango.v2'+k);if(o!==null&&localStorage.getItem(LS+k)===null)localStorage.setItem(LS+k,o)}}catch(e){}try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c){S.movs=c.movs||[];S.cfg={...clone(DEF),...(c.cfg||{})};store.dirty=c.dirty||{};store.cfgDirty=!!c.cfgDirty;store.since=c.since||0;store.fsSince=c.fs||0;if(c.rate&&c.rate[0]>0){S.rate=c.rate[0];S.rateDate=c.rate[1]||''}}}catch(e){}touch();
+function flush(){clearTimeout(cacheT);cacheT=0;try{localStorage.setItem(LS,JSON.stringify({movs:S.movs,cfg:S.cfg,dirty:store.dirty,cfgDirty:store.cfgDirty,since:store.since,fs:store.fsSince||0,ff:store.fsFull||0,cb:store.cfgBase||null,rate:[S.rate,S.rateDate]}))}catch(e){}}
+function loadCache(){try{for(const k of ['','.code','.src','.caja','.pin','.pins']){const o=localStorage.getItem('mango.v2'+k);if(o!==null&&localStorage.getItem(LS+k)===null)localStorage.setItem(LS+k,o)}}catch(e){}try{const c=JSON.parse(localStorage.getItem(LS)||'null');if(c){S.movs=c.movs||[];S.cfg={...clone(DEF),...(c.cfg||{})};store.dirty=c.dirty||{};store.cfgDirty=!!c.cfgDirty;store.since=c.since||0;store.fsSince=c.fs||0;store.fsFull=c.ff||0;store.cfgBase=c.cb||null;if(c.rate&&c.rate[0]>0){S.rate=c.rate[0];S.rateDate=c.rate[1]||''}}}catch(e){}touch();
   try{setCode(localStorage.getItem(LS+'.code')||'',true)}catch(e){}}
 function setCode(code,quiet){code=String(code||'').trim();{const h=code.indexOf('#c=');if(h>=0)code=decodeURIComponent(code.slice(h+3)).trim()}const i=code.lastIndexOf('.');if(i<20||code.length-i<10){if(!quiet){API='';KEY=''}return false}
   API=code.slice(0,4)==='http'?code.slice(0,i):'https://script.google.com/macros/s/'+code.slice(0,i)+'/exec';KEY=code.slice(i+1);if(!quiet)try{localStorage.setItem(LS+'.code',code)}catch(e){}return true}
@@ -1094,30 +1099,57 @@ async function sync(){if(!API)return fsSync();if(syncing)return;syncing=true;
   }catch(e){const was=S.sync;S.sync=/clave/.test(String(e.message))?'bad':'off';if(was!==S.sync)render(true)}
   syncing=false;paintDot();if(Object.keys(store.dirty).length||store.cfgDirty)queueSync(S.sync==='ok'?400:8000)}
 
+/* juntar ajustes de dos celulares: base = lo último que los dos tenían igual. Lo que cambió uno solo, queda; si cambiaron los dos una lista (amigos, cuentas, metas), se junta ítem por ítem */
+const jeq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function cfgMerge(b,l,r){if((r.wipe||0)>(l.wipe||0))return{...r};const o={},ids=x=>Array.isArray(x)&&x.every(y=>y&&typeof y==='object'&&y.id),lw=(l.u||0)>=(r.u||0);
+  for(const k of new Set([...Object.keys(r),...Object.keys(l)])){const B=b[k],L=l[k],V=r[k];let v;
+    if(jeq(L,B))v=V;else if(jeq(V,B)||jeq(L,V))v=L;
+    else if(ids(L)&&ids(V)){const f=(a,id)=>(a||[]).find(y=>y.id===id),bb=Array.isArray(B)?B:[];v=[];
+      for(const y of V){const x=f(L,y.id),z=f(bb,y.id);if(!x){if(!z||!jeq(y,z))v.push(y)}else v.push(jeq(x,z)?y:jeq(y,z)?x:lw?x:y)}
+      for(const x of L)if(!f(V,x.id)){const z=f(bb,x.id);if(!z||!jeq(x,z))v.push(x)}}
+    else v=lw?L:V;
+    if(v!==undefined)o[k]=v}
+  return o}
 async function fsSync(){if(API||!FB||!FB.user||syncing)return;syncing=true;const{F,db}=FB,uid=FB.user.uid;
-  try{const sent={},ids=Object.keys(store.dirty);
+  try{let ch=false;const sent={};
+    /* lo cargado sin internet: si en otro celu hay una versión más nueva gana esa; si no, se sube con la hora de ahora para que los demás lo vean */
+    const old=Object.keys(store.dirty).filter(id=>store.dirty[id].u<Date.now()-45000);
+    for(let i=0;i<old.length;i+=20)await Promise.all(old.slice(i,i+20).map(async id=>{const d=store.dirty[id],u0=d.u,g=await F.getDoc(F.doc(db,'users',uid,'movs',id)),row=g.exists()?g.data():null;
+      if(!store.dirty[id]||store.dirty[id].u!==u0)return;const k=S.movs.findIndex(x=>x.id===id);
+      if(row&&(row.u||0)>u0){delete store.dirty[id];ch=true;let o=null;try{o=row.j?JSON.parse(row.j):null}catch(e){}if(o){const m={...o,id,u:row.u};if(k>=0)S.movs[k]=m;else S.movs.push(m)}else if(k>=0)S.movs.splice(k,1)}
+      else{const n=Date.now();store.dirty[id]={...d,u:n};if(k>=0)S.movs[k].u=n}}));
+    const ids=Object.keys(store.dirty);
     for(let i=0;i<ids.length;i+=400){const b=F.writeBatch(db);for(const id of ids.slice(i,i+400)){const d=store.dirty[id],m=S.movs.find(x=>x.id===id);sent[id]=d.u;b.set(F.doc(db,'users',uid,'movs',id),{u:d.u,j:d.del||!m?'':JSON.stringify(clean(m))})}await b.commit()}
     for(const id in sent)if(store.dirty[id]&&store.dirty[id].u===sent[id])delete store.dirty[id];
-    const cfgSent=store.cfgDirty?S.cfg.u:0;if(cfgSent){await F.setDoc(F.doc(db,'users',uid,'data','cfg'),{u:cfgSent,j:JSON.stringify(S.cfg)});if(S.cfg.u===cfgSent)store.cfgDirty=false}
-    const since=store.fsSince||0,qs=await F.getDocs(F.query(F.collection(db,'users',uid,'movs'),F.where('u','>',since-120000)));let ch=false,mx=since;
+    const cref=F.doc(db,'users',uid,'data','cfg'),cd=await F.getDoc(cref),rc=cd.exists()?cd.data():null;let rj=null;try{rj=rc?{...JSON.parse(rc.j),u:rc.u||0}:null}catch(e){}
+    if(store.cfgDirty){const base=store.cfgBase||clone(DEF);if(rj&&(rj.u||0)!==(base.u||0)){S.cfg={...clone(DEF),...cfgMerge(base,S.cfg,rj)};ch=true}
+      if(!rj||(rj.u||0)>=(S.cfg.u||0)||(S.cfg.u||0)<Date.now()-45000)S.cfg.u=Math.max(Date.now(),((rj||{}).u||0)+1);
+      const cs=S.cfg.u,js=JSON.stringify(S.cfg);await F.setDoc(cref,{u:cs,j:js});store.cfgBase=JSON.parse(js);if(S.cfg.u===cs)store.cfgDirty=false}
+    else if(rj&&(rj.u||0)>(S.cfg.u||0)){S.cfg={...clone(DEF),...rj};store.cfgBase=clone(rj);ch=true}
+    else if(rj&&!store.cfgBase)store.cfgBase=clone(rj);
+    /* una vez por semana se revisa todo de nuevo, por si algo quedó sin llegar */
+    const full=!store.fsFull||Date.now()-store.fsFull>7*DAYMS,since=full?0:Math.min(store.fsSince||0,Date.now()),qs=await F.getDocs(F.query(F.collection(db,'users',uid,'movs'),F.where('u','>',since-120000)));let mx=since;
     qs.forEach(d=>{const row=d.data(),id=d.id;mx=Math.max(mx,row.u||0);if(store.dirty[id])return;const i=S.movs.findIndex(x=>x.id===id);
       if(!row.j){if(i>=0){S.movs.splice(i,1);ch=true}}else if(i<0||(S.movs[i].u||0)<(row.u||0)){let o=null;try{o=JSON.parse(row.j)}catch(e){}if(o){const m={...o,id,u:row.u};if(i>=0)S.movs[i]=m;else S.movs.push(m);ch=true}}});
-    const cd=await F.getDoc(F.doc(db,'users',uid,'data','cfg'));if(cd.exists()){const c=cd.data();if(!store.cfgDirty&&(c.u||0)>(S.cfg.u||0)){try{S.cfg={...clone(DEF),...JSON.parse(c.j)};ch=true}catch(e){}}}
-    store.fsSince=mx;const was=S.sync;S.sync='ok';S.lastOk=Date.now();fixSubs();if(ch)touch();if(digest())ch=true;cache();if(ch||was!=='ok')render(true);
+    if(full)store.fsFull=Date.now();
+    store.fsSince=Math.min(mx,Date.now());const was=S.sync;S.sync='ok';S.lastOk=Date.now();fixSubs();if(ch)touch();if(digest())ch=true;cache();if(ch||was!=='ok')render(true);
     const a=S.acct;if(a&&(!a.ultimo||Date.now()-a.ultimo>6*36e5))F.updateDoc(F.doc(db,'users',uid),{ultimo:Date.now(),gastos:S.movs.filter(m=>m.t==='g').length}).catch(()=>{})}
   catch(e){const was=S.sync;S.sync='off';if(was!==S.sync)render(true)}
   syncing=false;paintDot();if(Object.keys(store.dirty).length||store.cfgDirty)queueSync(S.sync==='ok'?600:8000)}
+/* si la app se abrió sin señal, la conexión se vuelve a intentar sola; si el navegador no deja, se recarga (lo cargado ya está guardado en el celu) */
+let fbBad=0;
+function fbRetry(){if(FB||API||(!fbBad&&fbP))return;fbP=null;fbInit().catch(()=>{if(navigator.onLine!==false&&fbBad>=2&&$('#veil').hidden&&!sessionStorage.getItem('vrl')){sessionStorage.setItem('vrl','1');flush();location.reload()}})}
 async function fbInit(){if(FB)return FB;if(fbP)return fbP;fbP=(async()=>{const B='https://www.gstatic.com/firebasejs/10.12.2/';
   const[{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
   const app=initializeApp(FBC),auth=A.getAuth(app);try{await A.setPersistence(auth,A.browserLocalPersistence)}catch(e){}auth.languageCode='es';
   FB={A,F,auth,db:F.getFirestore(app),user:null,unsub:null,ready:false};
   A.onAuthStateChanged(auth,u=>onAuth(u));A.getRedirectResult(auth).catch(e=>authErr(e));
-  F.getDoc(F.doc(FB.db,'config','app')).then(d=>{if(d.exists()){S.pcfg=d.data();try{localStorage.setItem(LS+'.pcfg',JSON.stringify(S.pcfg))}catch(e){}}}).catch(()=>{});return FB})();
-  return fbP}
+  F.getDoc(F.doc(FB.db,'config','app')).then(d=>{if(d.exists()){S.pcfg=d.data();try{localStorage.setItem(LS+'.pcfg',JSON.stringify(S.pcfg))}catch(e){}}}).catch(()=>{});fbBad=0;try{sessionStorage.removeItem('vrl')}catch(e){}return FB})();
+  fbP.catch(()=>{fbBad++;fbP=null});return fbP}
 async function onAuth(u){const{F,db}=FB;FB.user=u;FB.ready=true;if(FB.unsub){FB.unsub();FB.unsub=null}
   if(!u){S.acct=null;try{localStorage.removeItem(LS+'.acct')}catch(e){}if(!API)showAuth();render(true);return}
   let prev='';try{prev=localStorage.getItem(LS+'.uid')||''}catch(e){}
-  if(!API&&prev!==u.uid&&(prev||S.movs.length||S.cfg.started)){S.movs=[];store.dirty={};store.cfgDirty=false;store.fsSince=0;S.cfg=clone(DEF);cache();flush()}
+  if(!API&&prev!==u.uid&&(prev||S.movs.length||S.cfg.started)){S.movs=[];store.dirty={};store.cfgDirty=false;store.fsSince=0;store.fsFull=0;store.cfgBase=null;S.cfg=clone(DEF);cache();flush()}
   try{localStorage.setItem(LS+'.uid',u.uid)}catch(e){}
   const ref=F.doc(db,'users',u.uid);
   try{const d=await F.getDoc(ref);if(!d.exists()){const t=Date.now(),[nm,...ap]=String(AF.nombre||u.displayName||'').trim().split(/\s+/);
@@ -1162,7 +1194,7 @@ async function authGo(){const em=String(($('#au-e')||{}).value||'').trim(),pw=St
 async function authGoogle(){try{const fb=await fbInit(),A=fb.A,pr=new A.GoogleAuthProvider();pr.setCustomParameters({prompt:'select_account'});
   try{await A.signInWithPopup(fb.auth,pr)}catch(e){if(/popup-blocked|operation-not-supported|web-storage/.test(e.code||''))await A.signInWithRedirect(fb.auth,pr);else throw e}}catch(e){authErr(e)}}
 async function logout(){if(!confirm(API?'¿Cerrar la sesión de tu cuenta en este dispositivo?':'¿Cerrar sesión? Los datos se borran de este dispositivo (quedan guardados en tu cuenta).'))return;
-  const fb=await fbInit();if(!API){if(Object.keys(store.dirty).length||store.cfgDirty)await fsSync();S.movs=[];store.dirty={};store.cfgDirty=false;store.fsSince=0;S.cfg=clone(DEF);try{localStorage.removeItem(LS+'.uid')}catch(e){}cache();flush()}
+  const fb=await fbInit();if(!API){if(Object.keys(store.dirty).length||store.cfgDirty){await fsSync();const k=Object.keys(store.dirty).length;if((k||store.cfgDirty)&&!confirm((k?(k===1?'Hay 1 cambio':'Hay '+k+' cambios'):'Hay cambios')+' sin guardar en tu cuenta porque no hay internet. Si cerrás sesión ahora, se pierden. ¿Cerrar igual?'))return}S.movs=[];store.dirty={};store.cfgDirty=false;store.fsSince=0;store.fsFull=0;store.cfgBase=null;S.cfg=clone(DEF);try{localStorage.removeItem(LS+'.uid')}catch(e){}cache();flush()}
   AF={m:'in'};S.pays=[];await fb.A.signOut(fb.auth);toast('Sesión cerrada.')}
 /* ---------- planes y pago ---------- */
 function paywall(f,want){PAYW={f,plan:want&&PL[want]?want:(f?(minPlan(f)==='basico'?'plus':minPlan(f)):'plus'),per:'m',step:1};if(!FB||!FB.user){if(API)return toast('Esto lo tenés incluido.');showAuth();return}drawPay();showSheet()}
@@ -1489,7 +1521,7 @@ function patrim(){const b=balances(),v=C().view,cv=(x,c)=>c===v?x:(v==='ARS'?x*T
   if(cs.length){for(const c of cs){const P=cardPlan(c);for(const st in P){if(dueOn(c,st)<td)continue;const pd=sum(S.movs.filter(x=>x.t==='x'&&x.card===c.id&&x.stm===st),x=>x.amt);deuda+=cv(Math.max(0,P[st].ars-pd),'ARS')+cv(P[st].usd,'USD')}}
     deuda+=sum(E.filter(e=>e.t==='g'&&e.cn&&e.d>td&&e.pay!=='credito'))}
   else deuda=sum(E.filter(e=>e.t==='g'&&e.cn&&e.d>td));
-  const meDeben=owedList().reduce((t,x)=>t+val({...x.g,amt:x.left}),0);return{cash,deuda,meDeben,net:cash-deuda+meDeben}}
+  const meDeben=owedList().reduce((t,x)=>t+val({...x.g,amt:x.left}),0);const debo=oweList().reduce((t,x)=>t+cv(x.o.amt,'ARS'),0);return{cash,deuda:deuda+debo,meDeben,net:cash-deuda-debo+meDeben}}
 function growHTML(){if(S.demo){const q=C().fq;return q?'<section class="blk"><div class="grow" style="border-color:color-mix(in srgb,var(--bad) 30%,transparent)"><div class="lbl">Tu punto de partida</div><div class="big money bad">'+fmt(toV(fqYear(q)))+'</div><p class="mute gsub">Es lo que nos contaste que se te escapa por año. Cargá tus gastos y desde el mes que viene te mostramos cuánto recuperás.</p></div></section>':''}const r=recup(),p=patrim(),fq=C().fq,pf=bestPF();if(!pf&&r&&r.tot>0&&!S.dReq){S.dReq=1;datos().then(d=>{if(d)render(true)})}let h='';
   if(r&&(r.months||r.mon)){const good=r.tot>=0;h+='<div class="gtop"><div><div class="lbl">Plata recuperada</div><div class="big money '+(good?'good':'')+'">'+fmt(Math.max(0,r.tot))+'</div></div>'+(good&&r.tot>0?fajosHTML(r.tot):'')+'</div>'
     +'<p class="mute gsub">'+(good?'Es lo que gastaste de menos frente a tu promedio'+(r.months?', en '+(r.months+(r.mon?1:0))+(r.months+(r.mon?1:0)===1?' mes':' meses'):' este mes')+'.':'Todavía vas '+fmt(-r.tot)+' arriba de tu promedio. Mirá abajo dónde se te va.')+'</p>';
@@ -1583,7 +1615,7 @@ V.amigos=()=>{const Dm=debts(),list=people().map(p=>Dm[p.id]||{p:p.id,items:[],t
   const all=[...list,...extra].sort((a,b)=>b.tot-a.tot||pname(a.p).localeCompare(pname(b.p))),tot=all.reduce((t,o)=>t+o.tot,0),nd=all.filter(o=>o.items.length).length;
   const gr=S.movs.filter(m=>m.t==='j').sort((a,b)=>(b.d2||b.d).localeCompare(a.d2||a.d)).slice(0,15),sh=S.cfg.shared||[];
   return'<section class="blk"><div class="hero"><div class="lbl">Te deben en total</div><div class="big sol">'+M(toV(tot))+'</div><p>'+(nd?nd+(nd===1?' persona tiene':' personas tienen')+' plata pendiente con vos.':'Nadie te debe nada.')+'</p><div class="chips" style="margin-top:14px"><button class="cta" data-act="pnew">Agregar persona</button><button class="cta ghost" data-act="jnew">Nueva juntada</button><button class="cta ghost" data-act="vnew">Nuevo viaje</button></div></div></section>'
-  +blk('Personas',all.length?all.map(personRow).join(''):'<div class="empty">Sumá a tus amigos para anotar quién te debe.</div>')
+  +oweHTML()+blk('Personas',all.length?all.map(personRow).join(''):'<div class="empty">Sumá a tus amigos para anotar quién te debe.</div>')
   +blk('Juntadas y viajes',gr.length?gr.map(groupRow).join(''):'<div class="empty">Dividí un asado, un partido o un viaje entre varios.</div>')
   +blk('Gastos compartidos fijos',(sh.length?sh.map(sharedRow).join(''):'<p class="mute" style="margin:0;font-size:13.5px">Netflix, Spotify, el alquiler: lo que pagás vos todos los meses y se divide.</p>')+'<button class="btn ghost" data-act="shnew" style="margin-top:10px">Nuevo compartido fijo</button>','full')};
 V.ajustes=()=>{const c=S.cfg,pend=Object.keys(store.dirty).length,st=!API?(FB&&FB.user?(S.sync==='ok'?'Guardado en tu cuenta'+(pend?' ('+pend+' por subir)':'')+'.':'Sin conexión. Lo que cargues se sube solo cuando vuelva.'):'Entrá a tu cuenta para guardar tus datos.'):S.sync==='ok'?'Sincronizado con tu planilla'+(pend?' ('+pend+' por subir)':'')+'.':S.sync==='bad'?'El código de conexión no es válido.':'Sin conexión. Lo que cargues se sube solo cuando vuelva.';
@@ -1600,7 +1632,7 @@ V.ajustes=()=>{const c=S.cfg,pend=Object.keys(store.dirty).length,st=!API?(FB&&F
   +blk('Avisos por mail','<div class="field"><label for="s-mf">Gastos fijos por vencer<small>un mail el día anterior</small></label><input type="checkbox" id="s-mf" class="sw"'+(c.mailFijos!==false?' checked':'')+'></div><div class="field"><label for="s-ms">Resumen semanal<small>los lunes a la mañana</small></label><input type="checkbox" id="s-ms" class="sw"'+(c.mailSemana!==false?' checked':'')+'></div>')
   +blk('Movimiento','<p class="mute" style="margin:0 0 10px;font-size:13px">La tarjeta principal se inclina apenas cuando movés el celu, como si fuera de vidrio.</p><button class="btn'+(C().gyro===false?' ghost':'')+'" data-act="gyro">'+(C().gyro===false?'Activar movimiento':'Movimiento activado')+'</button>')
   +blk('Apariencia','<div class="themes">'+Object.keys(THX).map(k=>{const L=palette(k,isDark()),lock=!THX[k].free&&!(API?c.pro:can('temas'));return'<button class="th'+(themeKey()===k?' on':'')+(lock?' lock':'')+'" data-act="theme" data-id="'+k+'"><i style="background:'+(L.metal&&L.metal.indexOf('gradient')>0?L.metal:L.acc)+'"></i><i style="background:'+L.hero+'"></i><i style="background:'+L.bg+';border:1px solid var(--line)"></i><span>'+THX[k].n+(THX[k].free?'':' <em>'+(lock?'🔒 ':'')+'Premium</em>')+'</span></button>'}).join('')+'</div><div class="seg" style="grid-template-columns:1fr 1fr 1fr;margin:14px 0 0">'+[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(m=>'<button data-act="mode" data-id="'+m[0]+'" class="'+((c.mode||'auto')===m[0]?'on':'')+'">'+m[1]+'</button>').join('')+'</div>')
-  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 40.</p>')
+  +blk('Tus datos','<p style="margin:0 0 12px"><i class="dotst '+(API&&S.sync==='ok'?'ok':S.sync==='bad'?'bad':'')+'"></i>'+st+'</p>'+(API&&S.sync!=='bad'?'':'<div class="row2" style="margin-bottom:12px"><input class="in" id="s-code" placeholder="Pegá tu código de conexión" autocomplete="off" aria-label="Código de conexión"><button class="btn" data-act="connect">Conectar</button></div>')+'<div class="chips"><button class="btn" data-act="csv">Descargar CSV</button><button class="btn ghost" data-act="csvcopy">Copiar CSV</button>'+(API?'<button class="btn ghost" data-act="syncnow">Sincronizar ahora</button>':'')+'</div><p class="mute" style="margin:12px 0 0;font-size:12.5px">'+S.movs.length+' movimientos guardados. El CSV abre en Excel y Google Sheets. Vueltos, versión 41.</p>')
   +blk('Categorías','<p class="mute" style="margin:0 0 6px;font-size:12.5px">Tocá el ícono para cambiar ícono, color y subcategorías. El tope del mes va en pesos.</p>'
   +c.cats.map((k,i)=>'<div class="cedit" data-i="'+i+'"><button class="ico" style="--c:'+esc(PAL[k.k]||PAL[9])+'" data-act="cpick" data-id="'+i+'" aria-label="Cambiar ícono y color de '+esc(k.n)+'">'+ic(k.i)+'</button><input class="in" id="c-n-'+i+'" data-f="n" value="'+esc(k.n)+'" aria-label="Nombre"><input class="in num" id="c-b-'+i+'" data-f="b" inputmode="numeric" value="'+esc(nf(k.b))+'" placeholder="Tope" aria-label="Tope mensual"><button class="btn danger" data-act="cdel" data-id="'+i+'" aria-label="Borrar '+esc(k.n)+'" style="padding:6px">✕</button></div>').join('')
   +'<button class="btn ghost" data-act="cadd" style="margin-top:10px">Agregar categoría</button>','full')
@@ -1843,7 +1875,7 @@ function submitJunta(){readJ();const e=t=>{$('#j-err').textContent=t};if(J.peopl
     const sp=c.tr.filter(x=>x.to==='yo').map(x=>({p:(J.people.find(q=>q.id===x.from)||{}).pid||'_',amt:x.amt})),debt=sp.reduce((a,x)=>a+x.amt,0);
     for(const k in shC){const isMain=k===main,o=isMain?(old||olds.find(x=>x.cat===k)):olds.find(x=>x.cat===k&&x.id!==J.gid),amt=Math.round((shC[k]+(isMain&&P>Sh?P-Sh:0))*100)/100;if(!(amt>.5))continue;
       const g={...(o||{}),id:o?o.id:(isMain&&J.gid?J.gid:uid()),t:'g',amt,cur:'ARS',tc:o?o.tc||TC():TC(),cat:k,d:J.d,note:j.note,det:isMain?'Tu parte '+fmtC(Sh,'ARS')+' de '+fmtC(c.tot,'ARS'):'Parte de la juntada',pay:J.src||'efectivo',caja:'',cuotas:1,fijo:false,jid:j.id,ts:o?o.ts:now};
-      delete g.debt;delete g.ppl;delete g.sp;if(isMain&&sp.length){g.sp=sp;g.debt=debt}gs.push(g);if(isMain)j.gid=g.id}}
+      delete g.debt;delete g.ppl;delete g.sp;const ow0=(o&&o.owe)||[];delete g.owe;if(isMain){const ow=c.tr.filter(x=>x.from==='yo').map(x=>{const pp=(J.people.find(q=>q.id===x.to)||{}).pid||'_',z=ow0.find(y=>y.p===pp&&Math.abs(y.amt-x.amt)<1);return{p:pp,amt:x.amt,...(z&&z.paid?{paid:z.paid}:{})}});if(ow.length)g.owe=ow}if(isMain&&sp.length){g.sp=sp;g.debt=debt}gs.push(g);if(isMain)j.gid=g.id}}
   for(const o of olds)if(!gs.some(g=>g.id===o.id))dels.push(o.id);if(!gs.length)delete j.gid;
   const jd=j.d,trip=!!j.trip;closeSheet();if(ym(jd)!==S.month)S.month=ym(jd);saveMany([j,...gs],dels);
   toast(P-Sh>.5?(trip?'Viaje guardado':'Juntada guardada')+'. Te deben '+fmtC(P-Sh,'ARS')+'.':Sh-P>.5?'Juntada guardada. Tenés que transferir '+fmtC(Sh-P,'ARS')+'.':'Juntada guardada.')}
@@ -2552,7 +2584,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest('#viewer')){$('#view
   else if(a==='pall')payAll();
   else if(a==='pdel'){const x=PS.p,nm=pname(x),o=debts()[x];if(o&&o.tot>0&&S.pdelAsk!==x){S.pdelAsk=x;return toast(nm+' todavía te debe '+fmt(toV(o.tot))+'. Tocá Borrar otra vez para borrarla igual; sus gastos quedan con su nombre.')}S.pdelAsk='';closeSheet();
     /* los gastos viejos conservan el nombre aunque la persona ya no esté en la lista */
-    const tag='n:'+nm,ch=[];for(const m of S.movs){let hit=false;const sp=(m.sp||[]).map(z=>z.p===x?(hit=true,{...z,p:tag}):z),con=(m.con||[]).map(z=>z===x?(hit=true,tag):z);if(m.t==='c'&&m.who===x){ch.push({...m,who:tag});continue}if(hit)ch.push({...m,sp:m.sp?sp:m.sp,con:m.con?con:m.con})}
+    const tag='n:'+nm,ch=[];for(const m of S.movs){let hit=false;const sp=(m.sp||[]).map(z=>z.p===x?(hit=true,{...z,p:tag}):z),con=(m.con||[]).map(z=>z===x?(hit=true,tag):z),owe=(m.owe||[]).map(z=>z.p===x?(hit=true,{...z,p:tag}):z);if(m.t==='c'&&m.who===x){ch.push({...m,who:tag});continue}if(hit)ch.push({...m,...(m.sp?{sp}:{}),...(m.con?{con}:{}),...(m.owe?{owe}:{})})}
     if(ch.length)saveMany(ch,[]);patchCfg({people:people().filter(p=>p.id!==x)});toast('Persona borrada')}
   else if(a==='jnew')openJunta();
   else if(a==='vnew')openJunta(null,true);
@@ -2673,6 +2705,7 @@ document.addEventListener('click',ev=>{if(ev.target.closest('#viewer')){$('#view
   else if(a==='impfile'){if(need('importar'))pickImport()}
   else if(a==='impok')doImport();
   else if(a==='abal')openBal(id);
+  else if(a==='owepay')owePay(id,+el.dataset.i);
   else if(a==='cardpay'){closeSheet();setTimeout(()=>openCardPay(id),260)}
   else if(v3Act(a,id,el)){}
   else if(a==='mvopen')mvOpen(id||'');
@@ -2742,8 +2775,8 @@ addEventListener('hashchange',()=>{const t=location.hash.slice(1);if(V[t]&&t!==S
 /* ---------- arranque ---------- */
 function start(){loadCache();try{S.pcfg=JSON.parse(localStorage.getItem(LS+'.pcfg')||'null')}catch(e){}const qp=new URLSearchParams(location.search).get('plan');if(qp){const k=String(qp).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();if(PL[k])S.wantPlan=k==='pro'?'plus':k;AF.m='alta';try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}}const h=location.hash,solo=navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(h.slice(0,3)==='#c='){setCode(decodeURIComponent(h.slice(3)));if(solo){try{history.replaceState(null,'',location.pathname)}catch(e){}}else setTimeout(()=>toast('Conectado. Ahora tocá Compartir → Agregar a inicio.'),900)}
   const t=location.hash.slice(1);S.tab=V[t]?t:'inicio';setTimeout(()=>{if(alerts().length||(C().goals||[]).some(g=>g.cur==='USD'))getDol().then(()=>{if(S.tab==='inicio')render(true)})},1500);if(!API){S.acct=acctLS();if(!S.acct)showAuth();fbInit().catch(()=>{if(!S.acct)paintAuth()})}else if(acctLS())fbInit().catch(()=>{});if(hasPin())lockShow('unlock');render();enter();sync();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();S.showOc=false;if(cacheT)flush()}else{if(hasPin()&&!LK&&hidAt&&Date.now()-hidAt>60000)lockShow('unlock');queueSync(0)}});addEventListener('pagehide',()=>{if(cacheT)flush()});addEventListener('online',()=>queueSync(0));setInterval(()=>{if(!document.hidden)sync()},60000);
-  if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done&&!D&&!G&&!J&&!PS&&!SH&&!LK&&P===null){done=true;location.reload()}});navigator.serviceWorker.register('sw.js').catch(()=>{})}}
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){hidAt=Date.now();S.showOc=false;if(cacheT)flush()}else{if(hasPin()&&!LK&&hidAt&&Date.now()-hidAt>60000)lockShow('unlock');queueSync(0)}});addEventListener('pagehide',()=>{if(cacheT)flush()});addEventListener('online',()=>{fbRetry();queueSync(0)});setInterval(()=>{if(!document.hidden){if(!FB&&!API&&navigator.onLine!==false)fbRetry();sync()}},60000);
+  if('serviceWorker' in navigator&&location.protocol==='https:'){const had=!!navigator.serviceWorker.controller;let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!done&&!D&&!G&&!J&&!PS&&!SH&&!LK&&P===null&&$('#veil').hidden){done=true;location.reload()}});navigator.serviceWorker.register('sw.js').catch(()=>{})}}
 start();
 </script>
 </body>
