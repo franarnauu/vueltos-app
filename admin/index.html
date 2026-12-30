@@ -160,7 +160,7 @@ async function aprobar(pid){const p=S.pays.find(x=>x.id===pid);if(!p)return;cons
   await DB.log('Aprobó el pago de '+PLANES[p.plan]+' de '+p.nombre+' ('+money(p.informado||p.monto)+')');toast('Pago aprobado. '+p.nombre.split(' ')[0]+' tiene '+PLANES[p.plan]+' hasta el '+fd(base+dur)+'.');render()}
 async function rechazar(pid){const motivo=prompt('¿Por qué lo rechazás? (lo ve el cliente)','No encontramos la transferencia');if(motivo===null)return;const p=S.pays.find(x=>x.id===pid);
   await DB.pay(pid,{estado:'rechazado',motivo,aprobado:now(),por:S.me.email});await DB.log('Rechazó el pago de '+p.nombre+': '+motivo);toast('Pago rechazado.');render()}
-async function activar(uid,plan,per,registrar,monto){const u=S.users.find(x=>x.id===uid);const dur=(per==='a'?365:30)*DAY,base=Math.max(now(),u.pagoHasta||0);
+async function activar(uid,plan,per,registrar,monto){const u=S.users.find(x=>x.id===uid);const dur=(per==='a'?365:30)*DAY,base=Math.max(now(),u.pagoHasta||0,u.pruebaHasta||0);
   await DB.user(uid,{plan,periodo:per,pagoHasta:base+dur,suspendido:false});if(registrar)await DB.addPay({uid,nombre:u.nombre+' '+u.apellido,email:u.email,plan,periodo:per,monto,informado:monto,metodo:'manual',ref:'Cargado desde el panel',estado:'aprobado',creado:now(),aprobado:now(),por:S.me.email});
   await DB.log('Activó '+PLANES[plan]+(per==='a'?' anual':'')+' a '+u.nombre+' '+u.apellido+(registrar?' con pago de '+money(monto):' sin pago'));toast(PLANES[plan]+' activo hasta el '+fd(base+dur)+'.');openUser(uid);render()}
 async function accion(uid,a){const u=S.users.find(x=>x.id===uid),n=u.nombre+' '+u.apellido;
