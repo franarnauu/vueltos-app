@@ -81,6 +81,8 @@ label.f{display:block;font-size:12.5px;color:var(--mute);font-weight:600;margin:
 @media (max-width:1100px){.k4{grid-template-columns:repeat(2,1fr)}.k2,.k3{grid-template-columns:1fr}}
 @media (max-width:760px){.app{grid-template-columns:1fr}aside{display:none}main{padding:18px 14px 90px}.mob{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:color-mix(in srgb,var(--bg2) 92%,transparent);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:20px;padding:6px;justify-content:space-around}.mob .nav{flex-direction:column;gap:2px;font-size:10.5px;padding:7px 6px;width:auto;position:relative}.mob .nav .n{position:absolute;top:0;right:2px}
 .tbl .hm{display:none}.k4{gap:10px}.kpi .v{font-size:24px}h1{font-size:25px}.pay{grid-template-columns:1fr}.pay .rc{display:none}.price-ed{grid-template-columns:1fr 1fr}.price-ed b{grid-column:1/-1}}
+
+a.btn{text-decoration:none}.pay .rc{overflow:hidden;text-align:center;font-size:9.5px;line-height:1.15;padding:3px}@media (max-width:760px){.price-ed>span:first-child{display:none}.x{flex-wrap:wrap}.mob{padding-bottom:6px}}
 </style>
 </head>
 <body>
@@ -166,7 +168,7 @@ async function accion(uid,a){const u=S.users.find(x=>x.id===uid),n=u.nombre+' '+
   if(a==='gratis'){if(!confirm('¿Pasar a '+n+' al plan gratis ahora? Pierde las funciones pagas.'))return;await DB.user(uid,{pagoHasta:Math.min(u.pagoHasta||0,now()-1000),pruebaHasta:Math.min(u.pruebaHasta||0,now()-1000)});await DB.log('Pasó a gratis a '+n);toast('Pasó al plan gratis.')}
   if(a==='susp'){const s=!u.suspendido;if(s&&!confirm('¿Suspender a '+n+'? No va a poder entrar a la app.'))return;await DB.user(uid,{suspendido:s});await DB.log((s?'Suspendió':'Reactivó')+' a '+n);toast(s?'Cuenta suspendida.':'Cuenta reactivada.')}
   openUser(uid);render()}
-const msgCobro=u=>{const p=planEf(u)==='gratis'?(u.plan==='gratis'?'plus':u.plan):u.plan,pr=precio(p,u.periodo||'m');return'Hola '+u.nombre+'! Te escribimos de Vueltos 💚\n\n'+(estado(u)==='prueba'?'Tu prueba de Plus '+left(u.pruebaHasta)+'.':estado(u)==='activo'?'Tu plan '+PLANES[u.plan]+' '+left(u.pagoHasta)+'.':'Tu plan '+PLANES[p]+' está vencido y la app volvió al plan gratis.')+' Para seguir con '+PLANES[p]+' son '+money(pr)+(u.periodo==='a'?' por año':' por mes')+'.\n\nTransferí al alias '+S.cfg.alias+(S.cfg.titular?' ('+S.cfg.titular+')':'')+' y mandanos el comprobante por acá. Te lo activamos en el día.\n\n— Vueltos'};
+const msgCobro=u=>{const p=planEf(u)==='gratis'?(u.plan==='gratis'?'plus':u.plan):u.plan,pr=precio(p,u.periodo||'m');return'Hola '+u.nombre+'! Te escribimos de Vueltos 💚\n\n'+(estado(u)==='prueba'?'Tu prueba de Plus '+left(u.pruebaHasta)+'.':estado(u)==='activo'?'Tu plan '+PLANES[u.plan]+' '+left(u.pagoHasta)+'.':'Tu plan '+PLANES[p]+' está vencido y la app volvió al plan gratis.')+' Para seguir con '+PLANES[p]+' son '+money(pr)+(u.periodo==='a'?' por año':' por mes')+'.\n\nTransferí al alias '+S.cfg.alias+(S.cfg.titular?' ('+S.cfg.titular+')':'')+' y subí el comprobante en la app (Ajustes, Ver planes) o mandánoslo por acá. Te lo activamos en el día.\n\n— Vueltos'};
 const wa=(tel,txt)=>'https://wa.me/'+(String(tel).replace(/\D/g,'').replace(/^0/,'').replace(/^(?!54)/,'549'))+'?text='+encodeURIComponent(txt);
 
 /* ==== Vistas ==== */
