@@ -21,7 +21,7 @@
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 
-<link rel="preload" href="three.min.js" as="script"><link rel="preload" href="escena.js?v=5" as="script"><link rel="preload" href="p-inicio.jpg" as="image">
+<link rel="preload" href="three.min.js" as="script"><link rel="preload" href="escena.js?v=6" as="script"><link rel="preload" href="p-inicio.jpg?v=2" as="image">
 <style>
 :root{--paper:#F2F5EE;--card:#fff;--soft:#E6ECE1;--ink:#0F2B20;--mute:#4A6558;--line:rgba(15,43,32,.12);--green:#0E8A5A;--mint:#3DDC97;--no:#0A1F16;--no2:#143527;--nt:#A9BDB1;--pa:#FBFCFA;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",sans-serif;--ez:cubic-bezier(.2,.9,.25,1)}
@@ -274,8 +274,8 @@ function pinta(){if(document.documentElement.classList.contains('plano'))return;
 addEventListener('scroll',pinta,{passive:true});addEventListener('resize',pinta);pinta();
 const ver=(e,f,o)=>new IntersectionObserver(L=>f(L[L.length-1].isIntersecting),o||{}).observe(e);
 function carga(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
-(async()=>{if(RM)return plano();try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;await carga('three.min.js');await carga('escena.js?v=5')}catch(e){return plano()}
- const cv=$('gl');let lista=false;cine=CINE({canvas:cv,host:()=>cv.parentNode,pieF:()=>{const e=document.querySelector('.end .fine');return e.offsetTop+e.offsetHeight},pies:()=>caps.map(c=>{const e=c.querySelector('.sub');return e.offsetTop+e.offsetHeight}),N:NC,fotos:['inicio','anotar','importar','resumen','amigos','dolar'].map(n=>'p-'+n+'.jpg'),listo(){lista=true;cv.classList.add('on')}});if(!cine)return plano();window._cine=cine;setTimeout(()=>cv.classList.add('on'),1200);pinta();
+(async()=>{if(RM)return plano();try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;await carga('three.min.js');await carga('escena.js?v=6')}catch(e){return plano()}
+ const cv=$('gl');let lista=false;cine=CINE({canvas:cv,host:()=>cv.parentNode,pieF:()=>{const e=document.querySelector('.end .fine');return e.offsetTop+e.offsetHeight},pies:()=>caps.map(c=>{const e=c.querySelector('.sub');return e.offsetTop+e.offsetHeight}),N:NC,fotos:['inicio','anotar','importar','resumen','amigos','dolar'].map(n=>'p-'+n+'.jpg?v=2'),listo(){lista=true;cv.classList.add('on')}});if(!cine)return plano();window._cine=cine;setTimeout(()=>cv.classList.add('on'),1200);pinta();
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();plano()});
  /* la misma escena se muda al cierre de la página */
  let enC=true,enF=false;const mueve=()=>{if(!cine)return;if(enC&&cv.parentNode!==$('pant')){$('pant').prepend(cv);cine.final(0)}else if(!enC&&enF&&cv.parentNode!==$('end')){$('end').prepend(cv);cine.final(1)}cine.ver(enC||enF)};
