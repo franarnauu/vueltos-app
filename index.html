@@ -1914,7 +1914,7 @@ V.amigos=()=>{const Dm=debts(),list=people().map(p=>Dm[p.id]||{p:p.id,items:[],t
   +oweHTML()+(all.length?blk('Tus amigos',all.map(personRow).join('')):'')
   +(gr.length?blk('Lo que dividiste',mas(gr.map(groupRow),3)):'')+(sh.length?blk('Se divide todos los meses',sh.map(sharedRow).join('')):'')
   +'<section class="blk full lks"><button type="button" class="btn ghost" data-act="pnew">Agregar amigo</button><button type="button" class="btn ghost" data-act="vnew">Un viaje</button><button type="button" class="btn ghost" data-act="shnew">Netflix compartido</button></section>'};
-const APPV=55;Object.assign(ICONS,{cal:'<rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',drop:'<path d="M12 3.5c3.5 4 6 7 6 10.2A6 6 0 0 1 6 13.700C6 10.500 8.500 7.500 12 3.500z"/>'});
+const APPV=56;Object.assign(ICONS,{cal:'<rect x="4" y="5.500" width="16" height="15" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/>',trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>',info:'<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8v.01"/>',drop:'<path d="M12 3.5c3.5 4 6 7 6 10.2A6 6 0 0 1 6 13.700C6 10.500 8.500 7.500 12 3.500z"/>'});
 addEventListener('toggle',e=>{const k=e.target&&e.target.dataset&&e.target.dataset.set;if(!k)return;S.setOpen=S.setOpen||new Set();e.target.open?S.setOpen.add(k):S.setOpen.delete(k);if(k!=='_mas'){if(e.target.open){S.setY=scrollY;scrollTo(0,0);slide(1)}else{scrollTo(0,S.setY||0);slide(-1)}}},true);
 V.ajustes=()=>{const c=S.cfg,pend=Object.keys(store.dirty).length,st=!API?(FB&&FB.user?(S.sync==='ok'?'Guardado en tu cuenta'+(pend?' ('+pend+' por subir)':'')+'.':'Sin conexión. Lo que cargues se sube solo cuando vuelva.'):'Entrá a tu cuenta para guardar tus datos.'):S.sync==='ok'?'Sincronizado con tu planilla'+(pend?' ('+pend+' por subir)':'')+'.':S.sync==='bad'?'El código de conexión no es válido.':'Sin conexión. Lo que cargues se sube solo cuando vuelva.';
   const SI={'Tope del mes':['flag',c.budget?fmtC(c.budget,'ARS'):'Cuánto querés gastar'],'Dólar':['usd','Qué precio usamos'],Cuentas:['bank',(c.accts||[]).length+((c.accts||[]).length===1?' cuenta':' cuentas')],'Para que te paguen':['users',myAliases().length?'Tu alias para cobrar':'Agregá tu alias'],'Instalar la app':['phone','En tu pantalla de inicio'],Seguridad:['lock',hasPin()?'PIN activado':'PIN, Face ID o huella'],'Recordatorio diario':['bell',''],'Avisos por mail':['bell',''],Apariencia:['drop','Color, claro u oscuro'],'Tus datos':['box',S.movs.length+' anotaciones'],'Categorías':['tag',c.cats.length+' tipos de gasto'],'Traer tus datos de otra app':['up','Excel, CSV u otra app'],'Borrar todo':['trash','No se puede deshacer'],Ayuda:['book','Preguntas frecuentes'],'Acerca de Vueltos':['info','Versión '+APPV]};
@@ -2442,15 +2442,74 @@ function drawMv(){const sh=$('#sheet');let h='<div class="grab"></div><div id="m
      +(a?'<div class="mvg"><b>Cómo llegar en '+esc(a[1])+'</b><ol>'+a[2].split('|').map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+(a[3]?'<p><b>Resumen de la tarjeta.</b> '+esc(a[3])+'</p>':'')+'</div>':'')
      +'<div class="mvbt"><button type="button" class="btn acc" data-act="mvimg">'+ic('imp')+'Elegir capturas</button><button type="button" class="btn ghost" data-act="mvpdf">'+ic('cc')+'Resumen PDF</button></div>'
      +'<p class="hint mvpr">'+ic('eye')+'<span>Las leo y las descarto. No guardo tus capturas ni números de cuenta.</span></p><details class="mas"><summary>¿Qué capturas sirven?</summary><p class="hint">Las que muestran fecha y monto. Hasta 8 juntas. Si el PDF tiene contraseña, mandá capturas.</p></details>'}
-  else if(MV.step==='load'){h+=hd('Leyendo tus gastos',MV.nf+(MV.pdf?' archivo':MV.nf>1?' capturas':' captura'))+'<div class="mvload"><span class="mvsp" aria-hidden="true"></span><p>Esto tarda unos segundos'+(MV.pdf?', un resumen largo puede tardar hasta un minuto':'')+'. Podés seguir usando la app: te aviso cuando esté.</p></div><div class="acts"><button type="button" class="btn ghost" data-act="close" style="flex:1">Seguir usando la app</button></div>'}
+  else if(MV.step==='load'){h+=hd('Leyendo tus gastos',MV.nf+(MV.pdf?' archivo':MV.nf>1?' capturas':' captura'))+'<div class="mvload"><span class="mvsp" aria-hidden="true"></span><p>Esto tarda unos segundos'+(MV.pdf?', un resumen largo puede tardar unos minutos':'')+'. Podés seguir usando la app: te aviso cuando esté.</p></div><div class="acts"><button type="button" class="btn ghost" data-act="close" style="flex:1">Seguir usando la app</button></div>'}
   else if(MV.step==='err'){h+=hd('No pude leerlos',MV.err||'')+'<p class="mvp">'+esc(MV.msg||'Probá de nuevo con capturas más nítidas, donde se vean la fecha y el monto.')+'</p><div class="acts"><button type="button" class="btn ghost" data-act="mvback" style="flex:1">Volver</button></div>'}
   else h+=mvRevHTML();
   sh.innerHTML=h+'</div>';
   $$('#mvv select[data-k]').forEach(el=>el.onchange=()=>{const it=MV.L[+el.dataset.k];if(it){it.cat=el.value;it.ask=0}});}
+/* ---------- Resumen de tarjeta leído en el teléfono, sin mandarlo a ningún lado ---------- */
+let PJ=null;
+const pdfLib=()=>PJ||(PJ=new Promise((ok,no)=>{const s=document.createElement('script');s.src='pdf.min.js';s.onload=()=>{const L=window.pdfjsLib;if(!L)return no(new Error('pdf'));L.GlobalWorkerOptions.workerSrc='pdf.worker.min.js';ok(L)};s.onerror=()=>{PJ=null;no(new Error('pdf'))};document.head.appendChild(s)}));
+/* renglones del PDF; marca [US$] si el importe cae en la columna de dólares y saca los encabezados repetidos */
+async function pdfLineas(doc){const pag=[];
+  for(let p=1;p<=Math.min(doc.numPages,25);p++){const tc=await(await doc.getPage(p)).getTextContent(),R=[];
+    tc.items.forEach(i=>{const s=i.str;if(!s||!s.trim())return;const x=i.transform[4],y=i.transform[5];let r=R.find(r=>Math.abs(r.y-y)<2.5);if(!r)R.push(r={y,it:[]});r.it.push({x,r:x+(i.width||0),s:s.trim()})});
+    R.sort((a,b)=>b.y-a.y);const L=[];let us=0,ps=0;
+    R.forEach(r=>{r.it.sort((a,b)=>a.x-b.x);
+      r.it.forEach(i=>{if(/^(d[oó]lares|u\$s|usd|importe u\$s)$/i.test(i.s))us=i.r;else if(/^(pesos|\$|importe|importe \$|en pesos)$/i.test(i.s))ps=i.r});
+      const u=r.it[r.it.length-1];let t=r.it.map(i=>i.s).join(' ').replace(/\s+/g,' ').trim();
+      if(us&&ps&&/-?\d{1,3}(\.\d{3})*,\d\d-?$/.test(u.s)&&Math.abs(u.r-us)<Math.abs(u.r-ps))t+=' [US$]';L.push(t)});
+    pag.push(L)}
+  const cnt={},vis={},out=[];pag.forEach(L=>new Set(L).forEach(t=>cnt[t]=(cnt[t]||0)+1));
+  pag.forEach(L=>L.forEach(t=>{if(pag.length>2&&cnt[t]>=Math.max(3,pag.length*.5)){if(vis[t])return;vis[t]=1}out.push(t)}));return out}
+const RSM={ene:1,feb:2,mar:3,abr:4,may:5,jun:6,jul:7,ago:8,sep:9,set:9,oct:10,nov:11,dic:12},RSF='\\d{1,2}[-/.](?:\\d{1,2}|[A-Za-zÁ-ú]{3,10})[-/.]\\d{2,4}';
+function rsFecha(s){const m=/^(\d{1,2})[-/.](\d{1,2}|[A-Za-zÁ-ú]{3,10})[-/.](\d{2,4})$/.exec(s);if(!m)return'';const me=+m[2]||RSM[norm(m[2]).slice(0,3)],d=+m[1];let y=+m[3];if(y<100)y+=2000;return me>=1&&me<=12&&d>=1&&d<=31&&y>2015&&y<2060?y+'-'+pad(me)+'-'+pad(d):''}
+const rsNum=s=>{const n=/-/.test(s);return(n?-1:1)*(+s.replace(/[^\d,]/g,'').replace(',','.')||0)};
+const RSPRE=/^(merpago|mercpago|mercadopago|mp|dlo|cp|payu|payu ar|sq|cba|google|paypal|pp|dl|ebn|nave|getnet|viumi|ualabis|uala)\s?\*\s?/i;
+/* devuelve lo mismo que la lectura con IA, o null si los números no cierran con el total */
+function resumenLocal(L){const AM='-?\\d{1,3}(?:\\.\\d{3})*,\\d\\d-?',reT=new RegExp('^\\*?\\s*('+RSF+')\\s+(.+?)\\s+\\$?\\s*('+AM+')( \\[US\\$\\])?$'),reA=new RegExp('('+AM+')( \\[US\\$\\])?$'),two=new RegExp('('+AM+')\\s+('+AM+')( \\[US\\$\\])?$');
+  /* pesos y dólares del final de un renglón */
+  const ptas=t=>{let m=two.exec(t);if(m)return[rsNum(m[1]),rsNum(m[2])];m=reA.exec(t);return m?(m[2]?[0,rsNum(m[1])]:[rsNum(m[1]),0]):null};
+  const tp=L.find(t=>/^total a pagar\b/i.test(t)&&ptas(t))||L.find(t=>/^(saldo actual|total de este resumen)\b/i.test(t)&&ptas(t));if(!tp)return null;const T=ptas(tp);
+  let F=null;for(const t of L){const f=(t.match(new RegExp(RSF,'g'))||[]).map(rsFecha);if(f.length===6&&f.every((x,i)=>x&&(!i||x>=f[i-1]))){F=f;break}}
+  let ce='',ve='',pc='',pv='';if(F)[,,ce,ve,pc,pv]=F;else{const g=re=>{for(let i=0;i<L.length;i++){const m=re.exec(L[i]);if(m)return rsFecha(m[1])}return''};
+    ce=g(new RegExp('(?<!pr[oó]ximo |anterior )cierre(?: actual)?:?\\s+('+RSF+')','i'));ve=g(new RegExp('(?<!pr[oó]ximo |anterior )vencimiento(?: actual)?:?\\s+('+RSF+')','i'));pc=g(new RegExp('pr[oó]ximo cierre:?\\s+('+RSF+')','i'));pv=g(new RegExp('pr[oó]ximo vencimiento:?\\s+('+RSF+')','i'))}
+  if(!ce||!ve||ve<ce)return null;
+  const br=(/(mastercard|visa|american express|amex|cabal|naranja x?|maestro)/i.exec(L.slice(0,40).join(' '))||[])[1]||'',mar=capName(br.toLowerCase());
+  const tit=(L.slice(0,14).find(t=>/^[A-ZÁÉÍÓÚÑ]{2,}(,? [A-ZÁÉÍÓÚÑ]{2,}){1,4}$/.test(t)&&!/TARJETA|RESUMEN|CUIT|BANCO|PAGO|TASAS|CONSOLIDADO|INTERNACIONAL|DETALLE|CREDITO|CIERRE/.test(t))||'').trim();
+  const movs=[],mk=(f,d,n,us,x)=>{const m=Object.assign({f,h:'',d,lugar:'',monto:Math.abs(n),mon:us?'USD':'ARS',sentido:n<0?'entra':'sale',tipo:n<0?'devolucion':'compra',cuota:null,persona:'',medio:'',titular:tit,orig:null,cat:'',estado:'ok'},x);movs.push(m);return m};
+  let blq=[],sp=0,su=0,ini=L.findIndex(t=>/^saldo pendiente\b/i.test(t)),pend=ini>=0?ptas(L[ini])||[0,0]:[0,0],tots=[tit].filter(Boolean),fin=L.indexOf(tp);
+  L.forEach((t,i)=>{let m=reT.exec(t);
+    if(m&&!two.test(t)&&rsFecha(m[1])){let d=m[2].trim();if(/^(su pago|tu pago|pago en|pago tarjeta|transfer|saldo)/i.test(d))return;const n=rsNum(m[3]),us=!!m[4],x={};
+      d=d.replace(/\s+\d{4,8}[*]?$/,'').trim();
+      const o=/\(?\s*([A-Z]{3}),\s?([A-Z]{3}),\s*([\d.]+,\d\d)\)?/.exec(d);if(o){if(o[2]!==(us?'USD':'ARS'))x.orig={mon:o[2],monto:rsNum(o[3])};d=d.replace(o[0],'').trim()}
+      const q=/(?:^|\s)(?:cuota|cta|c)?\.?\s?(\d{1,2})\/(\d{1,2})$/i.exec(d);if(q&&+q[2]>1&&+q[2]<=72&&+q[1]>=1&&+q[1]<=+q[2]){x.cuota=[+q[1],+q[2]];d=d.slice(0,q.index).trim()}
+      let l=d;while(RSPRE.test(l)&&l.replace(RSPRE,'').trim())l=l.replace(RSPRE,'').trim();l=l.replace(/[*_]+/g,' ').replace(/\s+/g,' ').trim();x.lugar=capName(l.toLowerCase());
+      if(us)su+=n;else sp+=n;blq.push(mk(rsFecha(m[1]),d,n,us,x));return}
+    m=/^total (?:adicional|consumos|tarjeta)(?: de)? ([A-ZÁÉÍÓÚÑ,. ]{5,}?)\s+(?=[-\d])/i.exec(t);
+    if(m&&!/DEL MES|CONSUMOS/i.test(m[1])){const w=m[1].trim();if(!tots.includes(w))tots.push(w);blq.forEach(b=>b.titular=w);blq=[];return}
+    if(/^(subtotal|total)\b/i.test(t)){blq=[];return}
+    /* cargos del resumen: entre los saldos y el total a pagar */
+    if(i<fin&&i>0&&ini>=0&&!m&&!/^(saldo|\$|en pesos|pago)/i.test(t)&&/[a-z]\.?[a-z]/i.test(t)){const a=ptas(t);if(!a||(!a[0]&&!a[1]))return;const d=t.replace(two,'').replace(reA,'').trim(),dv=/^dev/i.test(d);if(i<ini&&!dv)return;if(d.length>45)return;
+      const ti=dv?'devolucion':/bonif/i.test(d)?'bonificacion':/interes/i.test(d)?'interes':/comis|manten|renov|mant /i.test(d)?'comision':'impuesto';
+      a.forEach((n,k)=>{if(!n)return;if(i>ini){if(k)su+=n;else sp+=n}mk(ce,d,n,k,{tipo:ti})})}});
+  const nC=movs.filter(m=>m.tipo==='compra'||m.tipo==='devolucion').length;
+  const ok=(s,p,t)=>Math.abs(s-t)<=1||Math.abs(s+p-t)<=1;
+  if(nC<1||!ok(sp,pend[0],T[0])||!ok(su,pend[1],T[1]))return null;
+  const cv=[],k=L.findIndex(t=>/^cuotas a vencer/i.test(t));if(k>=0&&L[k+2]){const ms=L[k+1].match(/[A-Za-z]{3,10}-\d\d/g)||[],vs=L[k+2].match(new RegExp(AM,'g'))||[];if(ms.length===vs.length)ms.forEach((x,i)=>{const[a,b]=x.split('-'),n=RSM[norm(a).slice(0,3)];if(n)cv.push({mes:'20'+b+'-'+pad(n),monto:rsNum(vs[i])})})}
+  return{origen:{tipo:'tarjeta',app:'',tarjeta:mar||'Tarjeta',moneda:'ARS'},resumen:{cierre:ce,vence:ve,prox_cierre:pc,prox_vence:pv,total_ars:T[0],total_usd:T[1],minimo:0,titulares:tots,cuotas_a_vencer:cv},movs}}
+async function pdfLocal(f){const L=await pdfLib(),doc=await L.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false,verbosity:0}).promise;try{return resumenLocal(await pdfLineas(doc))}finally{doc.destroy()}}
+/* mejora nombres y categorías después de mostrar la lista; si no se puede, queda lo que ya había */
+async function mvNombres(){const mv=MV,Z=mv.L.filter(z=>z.t==='g'&&!z.cost);if(!Z.length)return;try{const u=[...new Set(Z.map(z=>z.desc))].slice(0,250),j=await api('movs',{files:[],lineas:u,cats:C().cats.map(c=>({id:c.id,n:c.n})),hoy:today()});
+    if(MV!==mv||!Array.isArray(j.nombres))return;const by={};j.nombres.forEach(x=>{if(x&&u[x.i]!=null)by[u[x.i]]=x});let n=0;
+    for(const z of Z){const x=by[z.desc];if(!x)continue;if(x.l){z.shop=capName(String(x.l).slice(0,40));n++}if(z.ask&&x.c&&x.c!=='otros'&&cat(x.c).id){z.cat=x.c;z.ask=0;n++}}
+    if(n&&mvShown()&&MV.step==='rev'&&!(document.activeElement&&document.activeElement.matches&&document.activeElement.matches('#mvv select')))mvKeep()}catch(e){}}
 async function mvPick(pdf){const i=document.createElement('input');i.type='file';i.multiple=!pdf;i.accept=pdf?'application/pdf,.pdf':'image/*';
   i.onchange=async()=>{let fs=[...(i.files||[])];if(!fs.length)return;if(fs.length>8){toast('Subí hasta 8 capturas por vez. Tomé las primeras 8.');fs=fs.slice(0,8)}
     if(pdf&&fs[0].size>18e6)return toast('Ese PDF pesa demasiado. Probá con capturas del detalle.');
     MV={step:'load',app:MV&&MV.app||'',nf:fs.length,pdf,busy:1};drawMv();
+    if(pdf){let r=null;try{r=await pdfLocal(fs[0])}catch(e){if(/password/i.test((e&&e.name||'')+(e&&e.message||''))){MV.busy=0;MV.step='err';MV.err='El PDF tiene contraseña';MV.msg='Abrilo, guardalo sin contraseña y subilo de nuevo, o mandá capturas.';if(mvShown())drawMv();return}}
+      if(r){MV.busy=0;MV.loc=1;mvLoad(r);if(MV&&MV.L)mvNombres();return}}
     try{const files=[];for(const f of fs)files.push(pdf||/pdf/.test(f.type)?{m:'application/pdf',d:await fileB64(f)}:{m:'image/jpeg',d:await shrink(f,2000)});
       const a=MVAPPS.find(x=>x[0]===MV.app),j=await api('movs',{files,cats:C().cats.map(c=>({id:c.id,n:c.n})),hoy:today(),app:a&&a[0]!=='otro'?a[1]:''});
       MV.busy=0;mvLoad(j.r)}
