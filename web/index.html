@@ -21,7 +21,7 @@
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 
-<link rel="preload" href="three.min.js" as="script"><link rel="preload" href="escena.js?v=4" as="script"><link rel="preload" href="p-inicio.jpg" as="image" crossorigin="anonymous">
+<link rel="preload" href="three.min.js" as="script"><link rel="preload" href="escena.js?v=5" as="script"><link rel="preload" href="p-inicio.jpg" as="image">
 <style>
 :root{--paper:#F2F5EE;--card:#fff;--soft:#E6ECE1;--ink:#0F2B20;--mute:#4A6558;--line:rgba(15,43,32,.12);--green:#0E8A5A;--mint:#3DDC97;--no:#0A1F16;--no2:#143527;--nt:#A9BDB1;--pa:#FBFCFA;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",sans-serif;--ez:cubic-bezier(.2,.9,.25,1)}
@@ -163,6 +163,7 @@ footer .fl{display:flex;gap:4px 18px;flex-wrap:wrap}footer a{text-decoration:non
  .plano .cap .w{flex-direction:column;align-items:flex-start}.plano .cap .foto{width:min(260px,80%);margin:0 auto}.plano .cap0 .c{height:auto}.plano .cap0 .ctas{margin-top:24px}.plano .cap0::after{display:none}
 }
 @media (max-width:899px) and (max-height:700px){.cap h1{font-size:46px}.cap h2{font-size:36px}.cap .sub{font-size:16px}.cap .w{padding-top:calc(max(12px,env(safe-area-inset-top)) + 64px)}}
+@media (max-width:899px) and (min-aspect-ratio:13/10){.cap .w{justify-content:center;padding-top:60px}.cap.der .w{align-items:flex-end}.cap .c,.cap0 .c{width:48%;height:auto}.cap h1{font-size:44px}.cap h2{font-size:34px}.cap .sub{font-size:16px}.cap0::after{display:none}.cap0 .ctas{margin-top:14px;align-items:flex-start}.cap0 .ctas .btn{width:auto;min-height:48px}.cap0 .fine{text-align:left}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.su{opacity:1;transform:none}.ba i,.cu div{transform:none}.ll path{stroke-dashoffset:0}}
 </style>
 </head>
@@ -273,7 +274,7 @@ function pinta(){if(document.documentElement.classList.contains('plano'))return;
 addEventListener('scroll',pinta,{passive:true});addEventListener('resize',pinta);pinta();
 const ver=(e,f,o)=>new IntersectionObserver(L=>f(L[L.length-1].isIntersecting),o||{}).observe(e);
 function carga(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)})}
-(async()=>{if(RM)return plano();try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;await carga('three.min.js');await carga('escena.js?v=4')}catch(e){return plano()}
+(async()=>{if(RM)return plano();try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;await carga('three.min.js');await carga('escena.js?v=5')}catch(e){return plano()}
  const cv=$('gl');let lista=false;cine=CINE({canvas:cv,host:()=>cv.parentNode,pieF:()=>{const e=document.querySelector('.end .fine');return e.offsetTop+e.offsetHeight},pies:()=>caps.map(c=>{const e=c.querySelector('.sub');return e.offsetTop+e.offsetHeight}),N:NC,fotos:['inicio','anotar','importar','resumen','amigos','dolar'].map(n=>'p-'+n+'.jpg'),listo(){lista=true;cv.classList.add('on')}});if(!cine)return plano();window._cine=cine;setTimeout(()=>cv.classList.add('on'),1200);pinta();
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();plano()});
  /* la misma escena se muda al cierre de la página */
