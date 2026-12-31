@@ -42,7 +42,7 @@ window.CINE=function(o){
  sc.add(new T.HemisphereLight(0xffffff,0x2a4a3b,.45));const l=new T.DirectionalLight(0xffffff,.75);l.position.set(-4,7,9);sc.add(l);const l2=new T.PointLight(0x3ddc97,.7,30);l2.position.set(5,-3,5);sc.add(l2);
  const HV=2*Math.tan(15*Math.PI/180)*16;
  /* teléfono */
- const W=2,H=4.18,D=.2,ph=new T.Group(),TM=new T.TextureLoader();sc.add(ph);
+ const W=2,H=4.18,D=.2,ph=new T.Group(),TM=new T.TextureLoader();TM.crossOrigin=undefined;sc.add(ph);
  const CL=h=>new T.Color(h).convertSRGBToLinear(),met=new T.MeshStandardMaterial({color:CL(0x4A7361),metalness:.95,roughness:.28}),neg=new T.MeshStandardMaterial({color:0x020504,roughness:.12,metalness:.2});
  const cu=new T.Mesh(new T.ExtrudeGeometry(forma2(W,H,.34),{depth:D-.06,bevelEnabled:true,bevelSize:.03,bevelThickness:.03,bevelSegments:6,curveSegments:24}),met);cu.position.z=-(D-.06)/2;ph.add(cu);
  const vi=new T.Mesh(cara(W+.01,H+.01,.345),neg);vi.position.z=D/2+.002;ph.add(vi);
@@ -117,7 +117,7 @@ window.CINE=function(o){
  mide(1);addEventListener('resize',()=>{mide();sigue()});document.addEventListener('visibilitychange',sigue);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>mide(1));
  addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;if(barra.visible&&Math.abs(e.movementX)<200)col.forEach((c,j)=>{const x=(barra.position.x+(j-2)*.72*barra.scale.x)/HW;c.v+=e.movementX*.02*Math.max(0,1-Math.abs(x-mx)*2)})},{passive:true});
  let tx=0;addEventListener('touchmove',e=>{const x=e.touches[0].clientX;if(tx&&barra.visible)col.forEach(c=>c.v+=(x-tx)*.02);tx=x},{passive:true});addEventListener('touchend',()=>{tx=0;mx=my=0});
- return{va(p){obj=p;if(vis)sigue()},ver(v){vis=v;if(v)sigue()},anda(){if(!anda){anda=true;t0=0;P=obj;sigue()}},final(f){if(fin!==f){fin=f;if(f)t0=Math.max(t0,2);mide(1)}},mide,_:{fijo(p,t){vis=false;cancelAnimationFrame(raf);raf=0;P=obj=p;t0=t;mide(1);for(let i=0;i<3;i++)cuadro(t)},pinta(){r.render(sc,cam)},tex:()=>TX.filter(Boolean).length}}};
+ return{va(p){obj=p;if(vis)sigue()},ver(v){vis=v;if(v)sigue()},anda(t){if(!anda){anda=true;t0=t||0;P=obj;sigue();setTimeout(()=>{r.compile(sc,cam);sc.traverse(m=>{const x=m.material&&m.material.map;x&&x.image&&r.initTexture(x)})},t?60:1700)}},final(f){if(fin!==f){fin=f;if(f)t0=Math.max(t0,2);mide(1)}},mide,_:{fijo(p,t){vis=false;cancelAnimationFrame(raf);raf=0;P=obj=p;t0=t;mide(1);for(let i=0;i<3;i++)cuadro(t)},pinta(){r.render(sc,cam)},tex:()=>TX.filter(Boolean).length}}};
 
 /* ===== fajos de billetes de la calculadora ===== */
 window.FAJOS=function(host,canvas){

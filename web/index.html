@@ -21,7 +21,7 @@
 <link rel="icon" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 
-<link rel="preload" href="three.v.js" as="script"><link rel="preload" href="escena.js?v=8" as="script"><link rel="preload" href="p-inicio.jpg?v=3" as="image">
+<link rel="preload" href="three.v.js" as="script"><link rel="preload" href="escena.js?v=9" as="script"><link rel="preload" href="p-inicio.jpg?v=3" as="image">
 <style>
 :root{--paper:#F2F5EE;--card:#fff;--soft:#E6ECE1;--ink:#0F2B20;--mute:#4A6558;--line:rgba(15,43,32,.12);--green:#0E8A5A;--mint:#3DDC97;--no:#0A1F16;--no2:#143527;--nt:#A9BDB1;--pa:#FBFCFA;
 --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,"Helvetica Neue",sans-serif;--ez:cubic-bezier(.2,.9,.25,1)}
@@ -60,6 +60,8 @@ section{padding:clamp(84px,11vw,150px) 0}
 .ctas{display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:32px}.ctas a.t{font-weight:700;color:var(--mint);text-decoration:none;padding:12px 0}.cap .fine{margin-top:16px}
 .wd{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .06em .12em 0;margin-bottom:-.12em}.wd i{display:inline-block;font-style:normal;animation:sube .9s var(--ez) both;animation-delay:var(--d)}@keyframes sube{from{transform:translateY(110%) rotate(6deg)}}
 .apar{animation:apar .8s .55s both}@keyframes apar{from{opacity:0;transform:translateY(14px)}}
+/* mientras baja la escena 3D: ticket liviano, sin descargas */
+.espera{position:absolute;overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none}.espera.on{opacity:1}.espera::before{content:'';position:absolute;left:0;right:0;bottom:0;height:16px;border-radius:9px;background:linear-gradient(#3F6856,#27503F 6px,#030D08 6px,#030D08 10px,#2C5746 10px,#142F24);z-index:2}.espera p{position:absolute;left:14px;right:14px;top:0;bottom:8px;padding:26px 20px;background:var(--pa);color:var(--ink);font-weight:600;font-size:16px;-webkit-mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;mask:conic-gradient(from 135deg at top,#0000,#000 1deg 89deg,#0000 90deg) 50%/14px 100%;transform:translateY(102%)}.espera.on p{animation:sube2 1.500s cubic-bezier(.3,.1,.2,1) both}@keyframes sube2{25%,33%{transform:translateY(70%)}55%,63%{transform:translateY(34%)}100%{transform:none}}.espera span{display:flex;justify-content:space-between;padding:7px 0}.espera b{display:block;font-weight:800;font-size:34px;letter-spacing:-.055em;border-top:1px solid rgba(15,43,32,.14);margin-top:8px;padding-top:12px;white-space:nowrap}.plano .espera{display:none}
 .prog{position:absolute;right:26px;top:50svh;transform:translateY(-50%);display:grid;gap:9px}.prog i{width:5px;height:16px;border-radius:9px;background:rgba(255,255,255,.2);transition:height .4s var(--ez),background-color .3s}.prog i.on{height:34px;background:var(--mint)}
 .cap .foto{display:none}
 /* sin 3D (celular viejo o movimiento reducido): secciones comunes con la captura */
@@ -191,6 +193,7 @@ footer .fl{display:flex;gap:4px 18px;flex-wrap:wrap}footer a{text-decoration:non
 <main>
 <section class="cine" id="cine"><div class="pant" id="pant">
  <canvas id="gl" aria-hidden="true"></canvas>
+ <div class="espera" id="espera" aria-hidden="true"><p><span>Antojos<i style="font-style:normal">$ 1.095.000</i></span><span>Delivery<i style="font-style:normal">$ 1.300.000</i></span><span>Suscripciones<i style="font-style:normal">$ 288.000</i></span><b>$ 2.683.000</b></p></div>
  <div class="cap cap0" data-c="0" style="visibility:visible;opacity:1"><div class="w"><div class="c">
   <h1 aria-label="Tu plata se va de a poquito."><span class="wd" aria-hidden="true" style="--d:0.05s"><i>Tu</i></span> <span class="wd" aria-hidden="true" style="--d:0.12s"><i>plata</i></span> <span class="wd" aria-hidden="true" style="--d:0.19s"><i>se</i></span> <span class="wd" aria-hidden="true" style="--d:0.26s"><i>va</i></span> <b aria-hidden="true"><span class="wd" style="--d:0.40s"><i>de</i></span> <span class="wd" style="--d:0.47s"><i>a</i></span> <span class="wd" style="--d:0.54s"><i>poquito.</i></span></b></h1>
   <p class="sub apar">Mirá a dónde y hacé que vuelva.</p>
@@ -286,14 +289,15 @@ const caps=[...document.querySelectorAll('.cap')],pro=[...$('prog').children],NC
 /* lugar que deja libre el texto de cada capitulo, medido en la pantalla real */
 const ancho=e=>{const g=document.createRange();g.selectNodeContents(e);const R=[...g.getClientRects()].filter(r=>r.width);return[Math.min(...R.map(r=>r.left)),Math.max(...R.map(r=>r.right))]};
 const zonas=()=>{const W=$('pant').clientWidth;return caps.map((c,i)=>{const H=c.offsetHeight,q=c.querySelector('.c'),T=[...q.children],s=c.querySelector('.sub'),t=c.querySelector('.ctas');if(q.offsetWidth>W*.75)return{x0:8,x1:W-(W<900?22:44),y0:s.offsetTop+s.offsetHeight+16,y1:i?H-12:t.offsetTop+t.offsetHeight*.25};const L=T.map(ancho),a=Math.min(...L.map(x=>x[0])),b=Math.max(...L.map(x=>x[1])),n=W<900?66:92;return a>W*.4?{x0:20,x1:a-30,y0:n,y1:H-18}:{x0:b+30,x1:W-46,y0:n,y1:H-18}})};
+const esp_=setTimeout(()=>{if(RM||paso()>.2)return;const z=zonas()[0],e=$('espera'),w=Math.min(290,(z.x1-z.x0)*.8),hh=Math.min(300,(z.y1-z.y0)*.8);e.style.cssText='width:'+w+'px;height:'+hh+'px;left:'+((z.x0+z.x1-w)/2)+'px;top:'+((z.y0+z.y1-hh)/2)+'px';e.classList.add('on');e.d=performance.now()},450);
 const plano=()=>{document.documentElement.classList.add('plano');cine=null;pinta()};
 function paso(){const r=$('cine').getBoundingClientRect(),m=r.height-$('pant').offsetHeight;return m>0?Math.max(0,Math.min(1,-r.top/m))*(NC-1):0}
 function pinta(){if(document.documentElement.classList.contains('plano'))return;const p=paso();caps.forEach((c,i)=>{const d=p-i,o=Math.max(0,Math.min(1,1-(Math.abs(d)-.2)/.14));c.style.opacity=o;c.style.visibility=o>.01?'visible':'hidden';c.style.transform='translateY('+(-d*(1-o)*90).toFixed(1)+'px)'});const k=Math.round(p);pro.forEach((e,i)=>e.classList.toggle('on',i===k));$('pant').style.setProperty('--lx',(k===2||k===4?28:72)+'%');if(cine)cine.va(p)}
-addEventListener('scroll',pinta,{passive:true});addEventListener('resize',pinta);pinta();
+addEventListener('scroll',()=>{pinta();if(paso()>.2)$('espera').classList.remove('on')},{passive:true});addEventListener('resize',pinta);pinta();
 const ver=(e,f,o)=>new IntersectionObserver(L=>f(L[L.length-1].isIntersecting),o||{}).observe(e);
 function carga(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.async=false;s.onload=ok;s.onerror=no;document.head.append(s)})}
-(async()=>{if(RM)return plano();try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;await Promise.all([carga('three.v.js'),carga('escena.js?v=8')])}catch(e){return plano()}
- const cv=$('gl');let lista=false;cine=CINE({canvas:cv,host:()=>cv.parentNode,zonas,pie:()=>{const e=document.querySelector('.end .fine'),q=ancho(document.querySelector('.end h2'));return{b:e.offsetTop+e.offsetHeight+30,w:q[1]-q[0]}},N:NC,fotos:['inicio','anotar','importar','resumen','amigos','dolar'].map(n=>'p-'+n+'.jpg?v=3'),listo(){if(lista)return;lista=true;cine.anda();cv.classList.add('on')}});if(!cine)return plano();window._cine=cine;setTimeout(()=>{if(!lista){lista=true;cine.anda();cv.classList.add('on')}},1500);pinta();
+(async()=>{if(RM)return plano();try{const t=document.createElement('canvas');if(!(t.getContext('webgl2')||t.getContext('webgl')))throw 0;await Promise.all([carga('three.v.js'),carga('escena.js?v=9')])}catch(e){return plano()}
+ const cv=$('gl');let lista=false;const va=()=>{if(lista||!cine)return;lista=true;clearTimeout(esp_);const e=$('espera'),x=e.classList.contains('on'),f=()=>{cine.anda(x?1.7:0);cv.classList.add('on');e.classList.remove('on')};x?setTimeout(f,Math.max(0,1500-(performance.now()-e.d))):f()};cine=CINE({canvas:cv,host:()=>cv.parentNode,zonas,pie:()=>{const e=document.querySelector('.end .fine'),q=ancho(document.querySelector('.end h2'));return{b:e.offsetTop+e.offsetHeight+30,w:q[1]-q[0]}},N:NC,fotos:['inicio','anotar','importar','resumen','amigos','dolar'].map(n=>'p-'+n+'.jpg?v=3'),listo(){va()}});if(!cine)return plano();window._cine=cine;setTimeout(va,4000);pinta();
  cv.addEventListener('webglcontextlost',e=>{e.preventDefault();plano()});
  /* la misma escena se muda al cierre de la página */
  let enC=true,enF=false;const mueve=()=>{if(!cine)return;if(enC&&cv.parentNode!==$('pant')){$('pant').prepend(cv);cine.final(0)}else if(!enC&&enF&&cv.parentNode!==$('end')){$('end').prepend(cv);cine.final(1)}cine.ver(enC||enF)};
